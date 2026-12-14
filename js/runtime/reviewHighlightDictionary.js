@@ -612,7 +612,11 @@
             }
             event.preventDefault();
             event.stopPropagation();
-            openBubble(highlight);
+            // Let focus-induced scrolling finish before attaching the bubble's
+            // outside-scroll handler, otherwise the first click can close it.
+            const open = () => { if (isEnabled() && isManagedHighlight(highlight)) openBubble(highlight); };
+            if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(open);
+            else open();
         });
         enhance(options);
     }

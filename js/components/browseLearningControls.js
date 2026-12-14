@@ -198,7 +198,7 @@
     }
 
     function decorateCard(exam, title) {
-        if (!exam || exam.type !== 'reading') return;
+        if (!exam || exam.type !== 'reading' || exam.isCet6Reading) return;
         const key = global.BrowseLearningState.identity(exam, true);
         if (!key) return;
         const button = document.createElement('button');

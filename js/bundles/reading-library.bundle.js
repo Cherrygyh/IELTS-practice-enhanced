@@ -546,12 +546,14 @@
         renderExamCard(exam) {
             const formattedTime = this.formatFriendlyDate(exam.lastActivityAt);
             const wordsList = exam.sampleWords || [];
+            const cet6 = exam.source?.kind === 'builtin'
+                && (global.CET6View?.isCet6ExamId?.(exam.examId) || global.CET6View?.getReadingPayload(exam.examId));
 
             return `
                 <div class="bookshelf-card" data-exam-id="${this.escapeHtml(exam.examId)}" data-article-id="${this.escapeHtml(exam.articleId)}">
                     <div class="bookshelf-card__header">
                         <div class="bookshelf-card__tags">
-                            <span class="bookshelf-card__badge bookshelf-card__badge--category">${this.escapeHtml(exam.category || '雅思阅读')}</span>
+                            <span class="bookshelf-card__badge bookshelf-card__badge--category">${this.escapeHtml(cet6 ? '六级阅读' : exam.category || '雅思阅读')}</span>
                             ${exam.wordCount > 0
                                 ? `<span class="bookshelf-card__badge bookshelf-card__badge--vocab">🔥 ${exam.wordCount} 个生词</span>`
                                 : `<span class="bookshelf-card__badge bookshelf-card__badge--read">📖 已入精读</span>`
@@ -568,7 +570,7 @@
                         </h3>
                         <div class="bookshelf-card__meta">
                             <span class="bookshelf-card__time">🕒 ${formattedTime}</span>
-                            <span class="bookshelf-card__source">${this.escapeHtml(exam.sourceLabel)}</span>
+                            <span class="bookshelf-card__source">${this.escapeHtml(cet6 ? '六级题库' : exam.sourceLabel)}</span>
                             ${exam.sourceUnavailable ? '<span class="bookshelf-card__source-state">原题库内容不可用 · 可查看与导出生词</span>' : ''}
                         </div>
 
@@ -789,6 +791,10 @@
                 const openPracticeTrigger = e.target.closest('[data-action="open-exam-practice"]');
                 if (openPracticeTrigger) {
                     const examId = openPracticeTrigger.dataset.examId;
+                    if (article?.source?.kind === 'builtin' && global.CET6View?.isCet6ExamId?.(examId)) {
+                        await global.CET6View.ensureBankLoaded?.();
+                    }
+                    if (article?.source?.kind === 'builtin' && global.CET6View?.openExam(examId)) return;
                     if (!await this.canOpenOriginalSource(article)) return;
                     if (global.app && typeof global.app.openExam === 'function') {
                         global.app.openExam(examId);
@@ -1436,6 +1442,7 @@
                             </div>
                         </div>
                         <div class="reading-notebook-actions">
+                            <button type="button" class="shui-glass-btn" data-action="notebook-practice" ${disabled}>用 TypeWords 练习</button>
                             <button type="button" class="shui-glass-btn" data-action="notebook-export" ${disabled} title="导出全部精读生词 TXT">
                                 ↓ 导出全部精读生词 TXT
                             </button>
@@ -1556,6 +1563,10 @@
                 }
                 if (action === 'notebook-speak') {
                     speakWord(event.target.closest('[data-action="notebook-speak"]').dataset.word);
+                    return;
+                }
+                if (action === 'notebook-practice') {
+                    global.app?.navigateToView('vocab', { initialListId: 'reading-highlights', returnView: 'reading-notebook' });
                     return;
                 }
                 if (action === 'notebook-export') {

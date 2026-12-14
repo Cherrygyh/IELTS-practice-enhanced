@@ -1,6 +1,6 @@
 (function (global) {
   var targets = Object.freeze({
-    "mainNavigationViews": ["overview", "browse", "practice", "settings", "more"],
+    "mainNavigationViews": ["overview", "browse", "cet6", "practice", "settings", "more"],
     "settingsButtonIds": [
       "clear-cache-btn",
       "theme-switcher-btn-entry",

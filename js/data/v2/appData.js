@@ -3185,6 +3185,7 @@
             assertObject(command, 'vocab.mergeListWords requires a command');
             const listId = String(command.listId || 'default');
             const incoming = asArray(command.words);
+            const onlyAdd = command.onlyAdd === true;
             const logicalKey = listId === 'default' ? 'vocab.words' : 'vocab.lists';
             const mutation = optionsMutationOptions(options, 'vocab-words-merge', command);
             return retryVocabMutation(options, async () => {
@@ -3221,6 +3222,7 @@
                         addedCount += 1;
                         continue;
                     }
+                    if (onlyAdd) continue;
                     const index = positions.get(identity);
                     const existing = asObject(merged[index]);
                     const patch = {};
@@ -3232,6 +3234,7 @@
                     merged[index] = Object.assign({}, existing, patch, { updatedAt: nowIso() });
                     updatedCount += 1;
                 }
+                if (onlyAdd && !addedCount) return { committed: false, listId, words: merged, addedCount, updatedCount };
                 const data = listId === 'default'
                     ? merged
                     : Object.assign({}, collections, {
@@ -3317,6 +3320,16 @@
             await ready; assertObject(command, 'vocab.patchWord requires a command');
             const listId = String(command.listId || 'default'); const wordId = String(command.wordId || command.id || '');
             if (!wordId) throw new AppDataError('VALIDATION', 'vocab word id is required');
+            const entry = command.catalogEntry;
+            if (entry !== undefined) {
+                assertObject(entry, 'vocab catalog entry requires an object');
+                if (!/^typewords:\d+$/.test(listId) || typeof entry.word !== 'string' || !entry.word.trim()
+                    || typeof entry.meaning !== 'string' || !entry.meaning.trim()
+                    || typeof entry.listName !== 'string' || !entry.listName.trim()
+                    || !Number.isSafeInteger(entry.totalWords) || entry.totalWords <= 0) {
+                    throw new AppDataError('VALIDATION', 'Invalid vocab catalog entry');
+                }
+            }
             let review = null;
             if (command.review !== undefined) {
                 assertObject(command.review, 'vocab review requires an object');
@@ -3324,14 +3337,18 @@
                 const id = typeof source.id === 'string' ? source.id.trim() : '';
                 const reviewedAt = typeof source.reviewedAt === 'string' ? Date.parse(source.reviewedAt) : NaN;
                 const spellingAttempts = source.spellingAttempts === undefined ? 0 : source.spellingAttempts;
+                const typeWordsMode = source.typeWordsMode;
+                const selfAssessed = typeWordsMode === 'identify' && source.spellingCorrect === null;
                 if (!id || !Number.isFinite(reviewedAt) || !['easy', 'good', 'hard', 'wrong'].includes(source.quality)
                     || !Number.isSafeInteger(spellingAttempts) || spellingAttempts < 0
-                    || (source.spellingCorrect !== undefined && typeof source.spellingCorrect !== 'boolean')
+                    || (source.spellingCorrect !== undefined && typeof source.spellingCorrect !== 'boolean' && !selfAssessed)
+                    || (typeWordsMode !== undefined && !['follow', 'spell', 'listen', 'identify', 'dictation'].includes(typeWordsMode))
                     || (source.skipped !== undefined && typeof source.skipped !== 'boolean')) {
                     throw new AppDataError('VALIDATION', 'Invalid vocab review result');
                 }
                 review = { id, reviewedAt: new Date(reviewedAt).toISOString(), quality: source.quality,
-                    spellingAttempts, spellingCorrect: source.spellingCorrect === true, skipped: source.skipped === true };
+                    spellingAttempts, spellingCorrect: selfAssessed ? null : source.spellingCorrect === true, skipped: source.skipped === true };
+                if (typeWordsMode !== undefined) review.typeWordsMode = typeWordsMode;
             }
             const normalizedPatch = clone(asObject(command.patch));
             if (Object.prototype.hasOwnProperty.call(normalizedPatch, 'phonetic')) {
@@ -3355,13 +3372,28 @@
                     ? asArray(current.data)
                     : (Array.isArray(collectionValue) ? collectionValue : asArray(collection.words));
                 const index = list.findIndex((word) => idOf(word, ['id', 'word', 'key']) === wordId);
-                if (index < 0) throw new AppDataError('VALIDATION', `Unknown vocab word: ${wordId}`);
-                const updated = Object.assign({}, list[index], normalizedPatch, { id: list[index].id || wordId, updatedAt: nowIso() });
-                const next = list.slice(); next[index] = updated;
+                if (index < 0 && !entry) throw new AppDataError('VALIDATION', `Unknown vocab word: ${wordId}`);
+                // Official dictionary content is installed separately. Persist only words the learner touches.
+                const previousWord = index >= 0 ? list[index]
+                    : { id: wordId, word: entry.word, meaning: entry.meaning, createdAt: nowIso() };
+                let progression = previousWord;
+                // A word can appear in several TypeWords stages in one round.
+                // Record each completed stage and advance the review interval only when due.
+                const nextReview = Date.parse(previousWord.nextReview);
+                if (command.scheduleReview === true && review && !(nextReview > Date.parse(review.reviewedAt))) {
+                    const scheduler = global.VocabScheduler;
+                    const initialized = typeof previousWord.easeFactor === 'number'
+                        ? previousWord : scheduler.setInitialEaseFactor(previousWord, review.quality);
+                    progression = scheduler.scheduleAfterResult(initialized, review.quality, review.reviewedAt);
+                }
+                const updated = Object.assign({}, progression, normalizedPatch, { id: previousWord.id || wordId, updatedAt: nowIso() });
+                const next = list.slice();
+                if (index >= 0) next[index] = updated; else next.push(updated);
+                const metadata = entry ? { name: entry.listName, totalWords: entry.totalWords } : {};
                 const data = listId === 'default'
                     ? next
                     : Object.assign({}, collections, {
-                        [listId]: Object.assign({}, collection, { id: listId, words: next, updatedAt: nowIso() })
+                        [listId]: Object.assign({}, collection, metadata, { id: listId, words: next, updatedAt: nowIso() })
                     });
                 const changes = [{
                     logicalKey,

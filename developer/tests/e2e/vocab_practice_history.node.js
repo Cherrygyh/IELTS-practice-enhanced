@@ -52,7 +52,7 @@ async function seed(page) {
         const old = new Date(Date.now() - 2 * 86400000).toISOString();
         const future = new Date(Date.now() + 3 * 86400000).toISOString();
         await AppData.vocab.saveWords([
-            { id: 'fresh', word: 'orchard', meaning: '果园', correctCount: 0, repetitions: 0,
+            { id: 'fresh', word: 'orchard', meaning: '果园', correctCount: 0, repetitions: 0, freq: 1,
                 lastReviewed: null, nextReview: null },
             { id: 'mastered', word: 'beacon', meaning: '灯塔', correctCount: 4, repetitions: 4,
                 easeFactor: 2.5, lastReviewed: old, nextReview: future },
@@ -122,7 +122,13 @@ try {
             await navigate(page, 'more');
             await page.locator('#more-view [data-action="open-vocab"]').evaluate(button => button.click());
             await page.waitForSelector('#vocab-view.active');
-            await page.waitForFunction(() => window.VocabStore?.getWords().length === 3);
+            await page.frameLocator('.typewords-host iframe').getByRole('button', { name: '词表管理', exact: true }).click();
+            await page.waitForFunction(() => window.VocabStore?.getWords().some(word => word.id === 'fresh'));
+            const defaultWordCount = await page.evaluate(async () => {
+                const words = await AppData.vocab.listWords();
+                return words.length;
+            });
+            assert.ok(defaultWordCount >= 3);
             await page.locator('#vocab-view [data-action="primary-cta"]').click();
             await page.waitForSelector('#vocab-view [data-action="recognize-easy"]');
             assert.equal(await page.evaluate(() => VocabSessionView.state.currentWord.word), 'orchard');
@@ -170,7 +176,7 @@ try {
                 }
             });
             await page.selectOption('#vocab-history-list-filter', 'all');
-            await stat(page, 'total', 5);
+            await stat(page, 'total', defaultWordCount + 2);
             await page.waitForFunction(() => document.querySelectorAll('#vocab-review-history-body [data-review-id]').length === 20);
             assert.equal(await page.locator('#vocab-history-next').isEnabled(), true);
             await page.locator('#vocab-history-next').click();

@@ -364,6 +364,10 @@ function ensureSettings() {
             return;
         }
 
+        document.getElementById('kaoyan-part-filter')?.addEventListener('change', function () {
+            global.__renderBrowseResultsForState(null, null, { foreground: true });
+        });
+
         function isExamSearchTarget(target) {
             return !!(target && target.dataset && target.dataset.indexAction === 'search-exams');
         }

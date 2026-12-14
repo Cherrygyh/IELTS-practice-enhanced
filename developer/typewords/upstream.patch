@@ -1,0 +1,1918 @@
+diff --git a/app/components/setting/SoundSetting.vue b/app/components/setting/SoundSetting.vue
+index 55f17f6..943f15e 100644
+--- a/app/components/setting/SoundSetting.vue
++++ b/app/components/setting/SoundSetting.vue
+@@ -1,11 +1,11 @@
+ <script setup lang="ts">
+-import { computed, onMounted, ref } from 'vue'
++import { computed, onMounted, onUnmounted, ref } from 'vue'
+ import { Option, Select, Slider, Switch, VolumeIcon } from '@/base'
+ import SettingItem from './SettingItem.vue'
+ import SoundMasterControl from './SoundMasterControl.vue'
+ import { useSettingStore } from '@/core/stores/setting.ts'
+ import { ENV, SoundFileOptions } from '@/core/config/env.ts'
+-import { getBrowserKey, getAudioFileUrl, usePlayAudio } from '@/core/hooks/sound.ts'
++import { getBrowserKey, getAudioFileUrl, usePlayAudio, useTTsPlayAudio } from '@/core/hooks/sound.ts'
+ import {
+   useSoundMasterSettings,
+   SOUND_VOLUME_ITEMS,
+@@ -13,6 +13,7 @@ import {
+ } from '@/core/composables/useSoundMasterSettings.ts'
+ 
+ const settingStore = useSettingStore()
++const speak = useTTsPlayAudio()
+ const {
+   volumeExpanded,
+   volumeIsUnified,
+@@ -33,17 +34,22 @@ const showSpeedSubsInMaster = computed(() => speedExpanded.value)
+ const ttsVoiceList = ref<SpeechSynthesisVoice[]>([])
+ const ttsSelectKey = ref(0)
+ 
+-onMounted(() => {
++function loadVoices() {
+   if (typeof speechSynthesis === 'undefined') return
+-  const load = () => {
+-    ttsVoiceList.value = speechSynthesis
+-      .getVoices()
+-      .filter(v => v.lang.startsWith('en'))
+-      .sort((a, b) => (b.localService ? 0 : 1) - (a.localService ? 0 : 1))
+-    ttsSelectKey.value++
+-  }
+-  load()
+-  speechSynthesis.onvoiceschanged = load
++  ttsVoiceList.value = speechSynthesis
++    .getVoices()
++    .filter(v => /^en(-|$)/i.test(v.lang))
++    .sort((a, b) => Number(b.localService) - Number(a.localService))
++  ttsSelectKey.value++
++}
++
++onMounted(() => {
++  loadVoices()
++  window.speechSynthesis?.addEventListener('voiceschanged', loadVoices)
++})
++
++onUnmounted(() => {
++  window.speechSynthesis?.removeEventListener('voiceschanged', loadVoices)
+ })
+ 
+ const browserKey = getBrowserKey()
+@@ -67,15 +73,10 @@ const currentTtsVoice = computed({
+ const exampleText = 'How are you? I am fine, thank you. And you?'
+ 
+ function previewTtsVoice(voiceName: string) {
+-  if (typeof speechSynthesis === 'undefined') return
+-  speechSynthesis.cancel()
+-  const msg = new SpeechSynthesisUtterance(exampleText)
+-  msg.lang = 'en-US'
+-  msg.volume = settingStore.sentenceSoundVolume / 100
+-  msg.rate = settingStore.sentenceSoundSpeed
+-  const voice = ttsVoiceList.value.find(v => v.name === voiceName)
+-  if (voice) msg.voice = voice
+-  speechSynthesis.speak(msg)
++  speak(exampleText, {
++    voiceName, lang: settingStore.soundType === 'uk' ? 'en-GB' : 'en-US',
++    volume: settingStore.sentenceSoundVolume / 100, rate: settingStore.sentenceSoundSpeed,
++  })
+ }
+ </script>
+ 
+@@ -141,6 +142,7 @@ function previewTtsVoice(voiceName: string) {
+         :placeholder="ttsVoiceList.length ? $t('tts_select_placeholder') : $t('tts_no_voice_available')"
+         class="w-80!"
+       >
++        <Option label="自动选择英语音色" value="" />
+         <Option v-for="voice in ttsVoiceList" :key="voice.name" :label="voice.name" :value="voice.name">
+           <div class="flex justify-between items-center w-full">
+             <span class="truncate">{{
+@@ -152,9 +154,6 @@ function previewTtsVoice(voiceName: string) {
+       </Select>
+     </SettingItem>
+     <div>{{ $t('tts_voice_preview_sentence') }}{{ exampleText }}</div>
+-    <div v-if="!currentTtsVoice" class="text-sm text-orange-500 mt-1 mb-2">
+-      {{ $t('tts_no_voice_warning') }}
+-    </div>
+ 
+     <!-- 文章音效 -->
+     <div class="line"></div>
+diff --git a/app/components/word/Statistics.vue b/app/components/word/Statistics.vue
+index 9a16ed6..ef25ff1 100644
+--- a/app/components/word/Statistics.vue
++++ b/app/components/word/Statistics.vue
+@@ -6,61 +6,25 @@ import { ShortcutKey } from '@/core/types/enum.ts'
+ import { emitter, useEvents } from '@/core/utils/eventBus.ts'
+ import { useSettingStore } from '@/core/stores/setting.ts'
+ import { usePracticeStore } from '@/core/stores/practice.ts'
+-import dayjs from 'dayjs'
+-import isBetween from 'dayjs/plugin/isBetween'
+-import { defineAsyncComponent, inject, watch } from 'vue'
+-import isoWeek from 'dayjs/plugin/isoWeek'
++import { defineAsyncComponent, inject } from 'vue'
+ import { msToHourMinute } from '@/core/utils'
+-import ChannelIcons from '@/components/channel-icons/ChannelIcons.vue'
+ import { useI18n } from 'vue-i18n'
+ 
+-dayjs.extend(isoWeek)
+-dayjs.extend(isBetween)
+ const { t: $t } = useI18n()
+ const Dialog = defineAsyncComponent(() => import('@/base/dialog/Dialog.vue'))
+ 
+ const props = defineProps({
+   loading: Boolean,
++  answered: { type: Number, required: true },
++  mistakes: { type: Number, required: true },
+ })
++const emit = defineEmits<{ back: [] }>()
+ const store = useBaseStore()
+ const settingStore = useSettingStore()
+ const statStore = usePracticeStore()
+ const model = defineModel({ default: false })
+-let list = $ref<boolean[]>([])
+ const practiceData = inject<PracticeData>('practiceData')!
+ 
+-function calcWeekList() {
+-  // 获取本周的起止时间
+-  const startOfWeek = dayjs().startOf('isoWeek') // 周一
+-  const endOfWeek = dayjs().endOf('isoWeek') // 周日
+-  // 初始化 7 天的数组，默认 false
+-  const weekList = Array(7).fill(false)
+-
+-  store.sdict.statistics.forEach(item => {
+-    const date = dayjs(item.startDate)
+-    if (date.isBetween(startOfWeek, endOfWeek, null, '[]')) {
+-      let idx = date.day()
+-      // dayjs().day() 0=周日, 1=周一, ..., 6=周六
+-      // 需要转换为 0=周一, ..., 6=周日
+-      if (idx === 0) {
+-        idx = 6 // 周日放到最后
+-      } else {
+-        idx = idx - 1 // 其余前移一位
+-      }
+-      weekList[idx] = true
+-    }
+-  })
+-  list = weekList
+-}
+-
+-// 监听 model 弹窗打开时重新计算
+-watch([model, () => props.loading], ([open, loading]) => {
+-  if (open && !loading) {
+-    console.log('计算本周学习记录')
+-    calcWeekList() // 计算本周学习记录
+-  }
+-})
+-
+ const close = () => (model.value = false)
+ 
+ useEvents([
+@@ -83,13 +47,13 @@ const studyProgress = $computed(() => {
+ 
+ // 计算正确率
+ const accuracyRate = $computed(() => {
+-  if (statStore.total === 0) return 100
+-  return Math.round(((statStore.total - statStore.wrong) / statStore.total) * 100)
++  return props.answered ? Math.round((props.answered - props.mistakes) / props.answered * 100) : null
+ })
+ 
+ // 获取鼓励文案
+ const encouragementText = $computed(() => {
+   const rate = accuracyRate
++  if (rate === null) return '本轮暂无已提交的答案'
+   if (rate >= 95) return '🎉 ' + $t('encouragement_95')
+   if (rate >= 85) return '👍 ' + $t('encouragement_85')
+   if (rate >= 70) return '💪 ' + $t('encouragement_70')
+@@ -105,7 +69,7 @@ const encouragementText = $computed(() => {
+         <div
+           class="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-500 to-purple-700 bg-clip-text text-transparent"
+         >
+-          <div>🎉 {{ $t('daily_task_complete') }}</div>
++          <div>本轮练习完成</div>
+         </div>
+         <p class="font-medium text-lg">{{ encouragementText }}</p>
+       </div>
+@@ -122,7 +86,7 @@ const encouragementText = $computed(() => {
+             <div class="item">
+               <IconFluentTarget20Regular class="text-purple-500" />
+               <div class="text-sm mb-1 font-medium">{{ $t('accuracy_rate') }}</div>
+-              <div class="text-xl font-bold">{{ accuracyRate }}%</div>
++              <div class="text-xl font-bold">{{ accuracyRate === null ? '—' : accuracyRate + '%' }}</div>
+             </div>
+ 
+             <div class="item">
+@@ -158,27 +122,6 @@ const encouragementText = $computed(() => {
+           <div class="summary-main w-full gap-3 flex">
+             <div class="space-y-6 flex-1">
+               <!-- Weekly Progress -->
+-              <div class="bg-[--bg-card-secend] rounded-xl p-2">
+-                <div class="text-center mb-4">
+-                  <div class="text-xl font-semibold mb-1">{{ $t('weekly_record') }}</div>
+-                </div>
+-                <div class="flex justify-between gap-4">
+-                  <div
+-                    v-for="(item, i) in list"
+-                    :key="i"
+-                    class="flex-1 text-center px-2 py-3 rounded-lg"
+-                    :class="item ? 'bg-green-500 text-white shadow-lg' : 'bg-white text-gray-700'"
+-                  >
+-                    <div class="font-semibold mb-1">{{ i + 1 }}</div>
+-                    <div
+-                      class="w-2 h-2 rounded-full mx-auto mb-1"
+-                      :class="item ? 'bg-white bg-opacity-30' : 'bg-gray-300'"
+-                    ></div>
+-                  </div>
+-                </div>
+-              </div>
+-
+-              <!-- Progress Overview -->
+               <div class="bg-[var(--bg-card-secend)] rounded-xl py-2 px-6">
+                 <div class="flex justify-between items-center mb-3">
+                   <div class="text-xl font-semibold">{{ $t('study_progress') }}</div>
+@@ -191,7 +134,6 @@ const encouragementText = $computed(() => {
+                 </div>
+               </div>
+             </div>
+-            <ChannelIcons />
+           </div>
+           <!-- Action Buttons -->
+           <div class="summary-actions flex justify-center flex-wrap">
+@@ -213,10 +155,10 @@ const encouragementText = $computed(() => {
+                 {{ studyProgress === 100 ? $t('start_from_beginning') : $t('another_group') }}
+               </div>
+             </BaseButton>
+-            <BaseButton @click="$router.back">
++            <BaseButton @click="emit('back')">
+               <div class="center gap-2">
+                 <IconFluentHome20Regular />
+-                {{ $t('back_to_home') }}
++                练习记录
+               </div>
+             </BaseButton>
+           </div>
+diff --git a/app/components/word/TypeWord.vue b/app/components/word/TypeWord.vue
+index 2810ec1..edf81d7 100644
+--- a/app/components/word/TypeWord.vue
++++ b/app/components/word/TypeWord.vue
+@@ -20,13 +20,13 @@ import { useBaseStore } from '@/core/stores/base.ts'
+ import { useSettingStore } from '@/core/stores/setting.ts'
+ import { usePlayWordAudio } from '@/core/hooks/sound.ts'
+ import { useInjectedDisplayPolicy } from '@/core/composables/practice-words/usePracticeDisplayPolicy.ts'
+-import { EventKey, useEvents } from '@/core/utils/eventBus.ts'
++import { emitter, EventKey, useEvents } from '@/core/utils/eventBus.ts'
+ import { computed, ref, watch } from 'vue'
+ import WordLookupPopover from '@/components/word/WordLookupPopover.vue'
++import { saveField } from '@ielts/bridge'
+ import { BaseButton, BaseIcon, Textarea, Toast, ToastComponent, Tooltip, VolumeIcon } from '@/base'
+ import { useI18n } from 'vue-i18n'
+ import { useWordOptions } from '@/core/hooks/dict.ts'
+-import { openWordCollectPicker } from '@/core/hooks/useWordCollectPicker.ts'
+ import WordTypingCore from './WordTypingCore.vue'
+ import WordIdentifyPanel from './WordIdentifyPanel.vue'
+ import WordMetaPanel from './WordMetaPanel.vue'
+@@ -56,7 +56,6 @@ const emit = defineEmits<{
+   mastered: []
+   skip: []
+   toggleSimple: []
+-  quickMark: []
+ }>()
+ 
+ const settingStore = useSettingStore()
+@@ -131,7 +130,7 @@ function checkIsWrong() {
+ }
+ 
+ function onVolumeIconClick() {
+-  checkIsWrong()
++  if (props.practiceType !== WordPracticeType.Listen) checkIsWrong()
+   playWord(WordPlayTrigger.Manual)
+ }
+ 
+@@ -148,12 +147,12 @@ function hideWord() {
+ }
+ 
+ const wordWrapRef = useTemplateRef('word-wrap')
+-function onMouseEnter() {
+-  if (props.practiceType === WordPracticeType.Identify) return
+-  //解决：默写情况下，单词显示为下划线，而下划线的宽度比字母的宽度更宽，导致hover上去，单词立马显示，导致整个div的宽度变窄，这样又会立马触发mouseleave
+-  let rect = wordWrapRef.value.getBoundingClientRect()
+-  wordWrapRef.value.style.minWidth = rect.width + 'px'
+-  _nextTick(showWord)
++function focusTyping() {
++  document.getElementById('typing-listener')?.focus()
++}
++
++function confirmTyping() {
++  if (!window.disableEventListener) emitter.emit(EventKey.onTyping, { key: ' ', code: 'Space' })
+ }
+ 
+ // ============ 笔记 ============
+@@ -170,13 +169,15 @@ function editNote() {
+   }
+ }
+ 
+-function saveNote() {
+-  if (noteInputValue.trim()) {
+-    store.noteData[props.word.word] = noteInputValue
+-  } else {
+-    delete store.noteData[props.word.word]
+-  }
+-  editingNote = false
++async function saveNote() {
++  const word = props.word
++  const note = noteInputValue.trim()
++  try {
++    await saveField(word, 'note', note)
++    if (note) store.noteData[word.word] = note
++    else delete store.noteData[word.word]
++    if (props.word.id === word.id) editingNote = false
++  } catch { Toast.error('笔记保存失败，请重试') }
+ }
+ 
+ function cancelNote() {
+@@ -185,8 +186,8 @@ function cancelNote() {
+ }
+ 
+ function deleteNote() {
+-  delete store.noteData[props.word.word]
+-  editingNote = false
++  noteInputValue = ''
++  void saveNote()
+   noteInputValue = ''
+ }
+ 
+@@ -279,15 +280,6 @@ function onResetWord() {
+ // ============ 收藏 / 简词 ============
+ 
+ const { isWordCollect, toggleWordCollect, isWordSimple, toggleWordSimple } = useWordOptions()
+-const collectAnchorRef = ref<HTMLElement | null>(null)
+-
+-function openCollectPicker(e: MouseEvent) {
+-  e?.stopPropagation?.()
+-  openWordCollectPicker(props.word, e.currentTarget as HTMLElement, {
+-    excludeDictId: store.sdict.id ? String(store.sdict.id) : undefined,
+-  })
+-}
+-
+ const isCollect = $computed(() => isWordCollect(props.word))
+ const isSimple = $computed(() => isWordSimple(props.word))
+ const showNote = $computed(() => {
+@@ -307,7 +299,6 @@ useEvents([
+   //当默写时，执行 show 会标记为错误，并更新卡片
+   [ShortcutKey.ShowWord, throttle(showWord, 300)],
+   [ShortcutKey.ToggleCollect, collect],
+-  [ShortcutKey.CollectToDict, () => openCollectPicker({ currentTarget: collectAnchorRef.value } as any)],
+   [ShortcutKey.PlayWordPronunciation, play],
+ ])
+ </script>
+@@ -332,6 +323,7 @@ useEvents([
+           / {{ word.phonetic1 }} /
+         </div>
+         <VolumeIcon
++          data-action="say-word"
+           :title="`发音(${settingStore.shortcutKeyMap[ShortcutKey.PlayWordPronunciation]})`"
+           ref="volumeIconRef"
+           :cb="onVolumeIconClick"
+@@ -343,10 +335,9 @@ useEvents([
+         <div
+           id="word-wrap"
+           ref="word-wrap"
++          tabindex="0"
+           class="word my-1"
+           :style="{ fontSize: settingStore.fontSize.wordForeignFontSize + 'px' }"
+-          @mouseenter="onMouseEnter"
+-          @mouseleave="hideWord"
+         >
+           <WordTypingCore
+             ref="typingCoreRef"
+@@ -367,6 +358,7 @@ useEvents([
+       <!-- 操作按钮行 -->
+       <div class="mt-1 flex gap-4">
+         <BaseIcon
++          data-action="master-word"
+           @click="emit('toggleSimple')"
+           :title="
+             (!isSimple ? $t('mark_mastered') : $t('unmark_mastered')) +
+@@ -376,10 +368,11 @@ useEvents([
+           <IconFluentCheckmarkCircle16Regular v-if="!isSimple" />
+           <IconFluentCheckmarkCircle16Filled v-else />
+         </BaseIcon>
+-        <BaseIcon @click="editNote" :title="editingNote ? '完成编辑笔记' : '编辑笔记'">
++        <BaseIcon data-action="edit-note" @click="editNote" :title="editingNote ? '完成编辑笔记' : '编辑笔记'">
+           <IconFluentClipboardTextEdit20Regular />
+         </BaseIcon>
+         <BaseIcon
++          data-action="favorite-word"
+           @click="collect"
+           :title="
+             (!isCollect ? $t('collect') : $t('uncollect')) +
+@@ -389,20 +382,16 @@ useEvents([
+           <IconFluentStar20Regular v-if="!isCollect" />
+           <IconFluentStar20Filled v-else />
+         </BaseIcon>
+-        <span ref="collectAnchorRef" class="inline-flex">
+-          <BaseIcon
+-            class="word-collect-anchor"
+-            @click="openCollectPicker"
+-            :title="`${$t('collect_to_dict')}(${settingStore.shortcutKeyMap[ShortcutKey.CollectToDict]})`"
+-          >
+-            <IconFluentStarAdd16Regular />
+-          </BaseIcon>
+-        </span>
+         <BaseIcon @click="emit('skip')" :title="`${$t('skip_word')}(${settingStore.shortcutKeyMap[ShortcutKey.Next]})`">
+           <IconFluentArrowBounce20Regular class="transform-rotate-180" />
+         </BaseIcon>
+       </div>
+ 
++      <div class="ielts-input-actions mt-3">
++        <button type="button" @click="focusTyping">输入</button>
++        <button type="button" @click="confirmTyping">确认 / 下一词</button>
++      </div>
++
+       <!-- 笔记编辑区 -->
+       <template v-if="showNote">
+         <div class="flex flex-col gap-2 w-full mt-4">
+@@ -452,7 +441,6 @@ useEvents([
+         @wrong="onAnswerWrong"
+         @correct="onAnswerCorrect"
+         @complete="emit('complete')"
+-        @quickMark="emit('quickMark')"
+       />
+ 
+       <!-- WordMetaPanel: 翻译 + 例句 + 短语 + 词源 等展示 -->
+diff --git a/app/components/word/WordIdentifyPanel.vue b/app/components/word/WordIdentifyPanel.vue
+index 0079585..cb1e7fc 100644
+--- a/app/components/word/WordIdentifyPanel.vue
++++ b/app/components/word/WordIdentifyPanel.vue
+@@ -34,7 +34,6 @@ const emit = defineEmits<{
+   unknown: []
+   correct: []
+   wrong: []
+-  quickMark: []
+   complete: []
+ }>()
+ 
+@@ -127,7 +126,6 @@ const text = $computed(() => {
+                 `${$t('shortcut')}(${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseA]}/${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseB]}/${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseC]}/${settingStore.shortcutKeyMap[ShortcutKey.SelfTestingChooseD]})`
+               }}，或点击 A～D
+             </li>
+-            <li>批量标记：点击右侧按钮，可一次标记多个单词</li>
+           </ul>
+           <div class="opacity-50 flex items-center">
+             <span>提示：快捷键可在设置中修改</span>
+@@ -159,9 +157,7 @@ const text = $computed(() => {
+       <Tooltip :title="`${settingStore.showWordQuestion ? '关闭' : '开启'}答案选项`">
+         <Switch type="info" v-model="settingStore.showWordQuestion" />
+       </Tooltip>
+-      <BaseButton type="text" keyboard="批量标记" class="" @click="emit('quickMark')">
+-        <IconFluentMultiselectRtl20Regular />
+-      </BaseButton>
++
+     </div>
+   </div>
+ 
+diff --git a/app/components/word/WordLookupPopover.vue b/app/components/word/WordLookupPopover.vue
+index 4b36f66..8b2b2d7 100644
+--- a/app/components/word/WordLookupPopover.vue
++++ b/app/components/word/WordLookupPopover.vue
+@@ -1,47 +1,32 @@
+ <script setup lang="ts">
+-import { BaseIcon, Close, VolumeIcon } from '@/base'
++import { Close, Toast, VolumeIcon } from '@/base'
++import { collectLookup } from '@ielts/bridge'
+ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+ import { useI18n } from 'vue-i18n'
+ import { useSettingStore } from '@/core/stores/setting.ts'
+ import { usePlayWordAudio } from '@/core/hooks/sound.ts'
+ import { closeWordLookup, wordLookupState } from '@/core/hooks/useWordLookup.ts'
+-import { openWordCollectPicker } from '@/core/hooks/useWordCollectPicker.ts'
+-import { getDefaultWord } from '@/core/types/func.ts'
+ import TranslationList from './TranslationList.vue'
+ 
+ const { t: $t } = useI18n()
+ const settingStore = useSettingStore()
+ const playWordAudio = usePlayWordAudio()
+ const popover = ref<HTMLElement | null>(null)
+-const dictionaryTabs = [
+-  { value: 'youdao', label: '有道词典' },
+-  { value: 'iciba', label: '金山词霸' },
+-] as const
+-const activeDictionary = ref<(typeof dictionaryTabs)[number]['value']>('youdao')
+-const dictionaryLabel = computed(() => dictionaryTabs.find(tab => tab.value === activeDictionary.value)!.label)
+-const dictionaryUrl = computed(() => {
+-  const word = encodeURIComponent(wordLookupState.queryWord)
+-  return activeDictionary.value === 'iciba'
+-    ? `https://www.iciba.com/word?w=${word}`
+-    : `https://dict.youdao.com/result?word=${word}&lang=en`
+-})
+-
+-const isExternalLookup = computed(() => !wordLookupState.loading && wordLookupState.notFound)
+-const style = computed(() => ({
+-  left: isExternalLookup.value ? '50%' : `${wordLookupState.x}px`,
+-  top: isExternalLookup.value ? '50%' : `${wordLookupState.y}px`,
+-}))
+-
+-const collectTarget = computed(() => {
+-  if (wordLookupState.data) return wordLookupState.data
+-  if (wordLookupState.queryWord) return getDefaultWord({ word: wordLookupState.queryWord })
+-  return null
+-})
+-
+-function openCollect(e: MouseEvent) {
+-  e.stopPropagation()
+-  const target = collectTarget.value
+-  if (target) openWordCollectPicker(target, e.currentTarget as HTMLElement)
++const style = computed(() => ({ left: wordLookupState.x + 'px', top: wordLookupState.y + 'px' }))
++const saving = ref(false)
++
++async function collect() {
++  const word = wordLookupState.data?.word
++  if (!word || saving.value) return
++  saving.value = true
++  try {
++    await collectLookup(word)
++    Toast.success('已加入自定义词表')
++  } catch {
++    Toast.error('保存失败，请重试')
++  } finally {
++    saving.value = false
++  }
+ }
+ 
+ function onDocumentClick(e: MouseEvent) {
+@@ -57,33 +42,8 @@ function onKeydown(e: KeyboardEvent) {
+   }
+ }
+ 
+-function onDictionaryTabKeydown(e: KeyboardEvent) {
+-  const index = dictionaryTabs.findIndex(tab => tab.value === activeDictionary.value)
+-  let nextIndex: number
+-  switch (e.key) {
+-    case 'ArrowRight':
+-      nextIndex = (index + 1) % dictionaryTabs.length
+-      break
+-    case 'ArrowLeft':
+-      nextIndex = (index - 1 + dictionaryTabs.length) % dictionaryTabs.length
+-      break
+-    case 'Home':
+-      nextIndex = 0
+-      break
+-    case 'End':
+-      nextIndex = dictionaryTabs.length - 1
+-      break
+-    default:
+-      return
+-  }
+-  e.preventDefault()
+-  activeDictionary.value = dictionaryTabs[nextIndex].value
+-  const tabList = (e.currentTarget as HTMLElement).parentElement
+-  nextTick(() => tabList?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus())
+-}
+-
+ function updatePopoverPosition() {
+-  if (!wordLookupState.visible || !popover.value || isExternalLookup.value) return
++  if (!wordLookupState.visible || !popover.value) return
+   const el = popover.value
+   const rect = el.getBoundingClientRect()
+   const padding = 8
+@@ -110,25 +70,10 @@ onUnmounted(() => {
+ })
+ 
+ watch(
+-  () => [wordLookupState.visible, wordLookupState.loading, wordLookupState.queryWord],
+-  () => {
+-    activeDictionary.value = 'youdao'
+-  }
++  () => [wordLookupState.visible, wordLookupState.loading, wordLookupState.data],
++  () => { void nextTick(updatePopoverPosition) }
+ )
+ 
+-watch(
+-  () => [
+-    wordLookupState.visible,
+-    wordLookupState.x,
+-    wordLookupState.y,
+-    wordLookupState.loading,
+-    wordLookupState.notFound,
+-  ],
+-  () => {
+-    if (!wordLookupState.visible) return
+-    nextTick(updatePopoverPosition)
+-  }
+-)
+ </script>
+ 
+ <template>
+@@ -138,7 +83,6 @@ watch(
+         v-if="wordLookupState.visible"
+         ref="popover"
+         class="word-lookup-popover"
+-        :class="{ 'word-lookup-popover--external': isExternalLookup }"
+         :style="style"
+         @click.stop
+       >
+@@ -147,50 +91,7 @@ watch(
+         <template v-if="wordLookupState.loading">
+           <div class="text-sm color-gray py-2 pr-5">查询中...</div>
+         </template>
+-        <template v-else-if="wordLookupState.notFound">
+-          <div class="flex items-center gap-2 flex-wrap pr-5">
+-            <span class="text-lg font-medium">{{ wordLookupState.queryWord }}</span>
+-            <VolumeIcon :simple="true" :cb="() => playWordAudio(wordLookupState.queryWord)" />
+-            <BaseIcon v-if="collectTarget" @click="openCollect" :title="$t('collect_to_dict')">
+-              <IconFluentStarAdd16Regular />
+-            </BaseIcon>
+-          </div>
+-          <div class="mt-1 mb-3 flex items-center gap-3 flex-wrap text-sm">
+-            <span class="color-gray">暂未收录</span>
+-            <div role="tablist" aria-label="查词词典" class="dictionary-tabs ml-auto">
+-              <button
+-                v-for="tab in dictionaryTabs"
+-                :id="`word-lookup-tab-${tab.value}`"
+-                :key="tab.value"
+-                type="button"
+-                role="tab"
+-                :aria-selected="activeDictionary === tab.value"
+-                aria-controls="word-lookup-dictionary-panel"
+-                :tabindex="activeDictionary === tab.value ? 0 : -1"
+-                class="dictionary-tab"
+-                @click="activeDictionary = tab.value"
+-                @keydown="onDictionaryTabKeydown"
+-              >
+-                {{ tab.label }}
+-              </button>
+-            </div>
+-            <a :href="dictionaryUrl" target="_blank" rel="noopener noreferrer" class="text-link">在新窗口打开</a>
+-          </div>
+-          <div
+-            id="word-lookup-dictionary-panel"
+-            role="tabpanel"
+-            :aria-labelledby="`word-lookup-tab-${activeDictionary}`"
+-          >
+-            <iframe
+-              :key="dictionaryUrl"
+-              :src="dictionaryUrl"
+-              :title="`${dictionaryLabel}：${wordLookupState.queryWord}`"
+-              class="dictionary-frame"
+-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+-              referrerpolicy="no-referrer"
+-            />
+-          </div>
+-        </template>
++        <p v-else-if="wordLookupState.notFound" class="pr-5">本地词典暂无「{{ wordLookupState.queryWord }}」的释义</p>
+         <template v-else-if="wordLookupState.data">
+           <div class="flex items-center gap-1 flex-wrap pr-7">
+             <span class="text-lg font-medium">{{ wordLookupState.data.word }}</span>
+@@ -201,9 +102,7 @@ watch(
+               /{{ wordLookupState.data.phonetic1 }}/
+             </span>
+             <VolumeIcon :cb="() => playWordAudio(wordLookupState.data!.word)" />
+-            <BaseIcon @click="openCollect" :title="$t('collect_to_dict')">
+-              <IconFluentStarAdd16Regular />
+-            </BaseIcon>
++            <button class="ielts-collect-lookup" type="button" :disabled="saving" @click="collect">加入自定义词表</button>
+           </div>
+           <TranslationList
+             v-if="wordLookupState.data.trans?.length"
+@@ -236,62 +135,4 @@ watch(
+   pointer-events: auto;
+ }
+ 
+-.word-lookup-popover--external {
+-  transform: translate(-50%, -50%);
+-  width: min(64rem, calc(100vw - 16px));
+-  max-width: min(64rem, calc(100vw - 16px));
+-}
+-
+-.dictionary-tabs {
+-  display: flex;
+-  gap: 0.25rem;
+-  padding: 0.25rem;
+-  border: 1px solid var(--color-item-border);
+-  border-radius: 0.5rem;
+-}
+-
+-.dictionary-tab {
+-  padding: 0.25rem 0.75rem;
+-  border: 0;
+-  border-radius: 0.25rem;
+-  background: transparent;
+-  color: inherit;
+-  cursor: pointer;
+-
+-  &[aria-selected='true'] {
+-    background: var(--color-item-border);
+-    color: var(--color-main-text);
+-  }
+-
+-  &:focus-visible {
+-    outline: 2px solid currentColor;
+-    outline-offset: 2px;
+-  }
+-}
+-
+-.dictionary-frame {
+-  display: block;
+-  width: 100%;
+-  height: min(32rem, calc(100dvh - 10rem));
+-  border: 0;
+-  border-radius: 0.25rem;
+-  background: #fff;
+-}
+-
+-.close-btn {
+-  position: absolute;
+-  top: 1.1rem;
+-  right: 1rem;
+-  z-index: 1;
+-}
+-
+-.fade-enter-active,
+-.fade-leave-active {
+-  transition: opacity 0.15s ease;
+-}
+-
+-.fade-enter-from,
+-.fade-leave-to {
+-  opacity: 0;
+-}
+ </style>
+diff --git a/app/components/word/WordMetaPanel.vue b/app/components/word/WordMetaPanel.vue
+index b0b7391..561758f 100644
+--- a/app/components/word/WordMetaPanel.vue
++++ b/app/components/word/WordMetaPanel.vue
+@@ -14,7 +14,7 @@ import { getDefaultWord } from '@/core/types/func.ts'
+ import { useSettingStore } from '@/core/stores/setting.ts'
+ import ClickableEnglishText from '@/components/word/ClickableEnglishText.vue'
+ import ClickableWord from '@/components/word/ClickableWord.vue'
+-import { Toast, VolumeIcon } from '@/base'
++import { VolumeIcon } from '@/base'
+ import { useI18n } from 'vue-i18n'
+ import TranslationList from '@/components/word/TranslationList.vue'
+ import TypingSentence from '~/components/practice-sentences/TypingSentence.vue'
+@@ -24,8 +24,7 @@ import { SENTENCE_PLAY_SHORTCUT_KEYS, ShortcutKey } from '@/core'
+ import { WordPracticeType } from '@/core/types/enum.ts'
+ import { computed } from 'vue'
+ import { watch } from 'vue'
+-import { useRouter } from 'vue-router'
+-import { getBrowserKey, useTTsPlayAudio } from '@/core/hooks/sound.ts'
++import { useTTsPlayAudio } from '@/core/hooks/sound.ts'
+ 
+ const { t: $t } = useI18n()
+ 
+@@ -44,10 +43,8 @@ const emit = defineEmits<{
+ }>()
+ 
+ const settingStore = useSettingStore()
+-const router = useRouter()
+ const ttsPlayAudio = useTTsPlayAudio()
+ let highlightedSentenceIndex = $ref(-1)
+-let ttsVoiceHintShown = false
+ const showDetails = computed(
+   () =>
+     props.effective.revealAll ||
+@@ -79,28 +76,10 @@ function noticePlaySentence(index: number) {
+   sentenceRefMap.get(index)?.play?.()
+ }
+ 
+-function playTtsWithGuide(text: string, onEnd?: () => void) {
+-  if (!ttsVoiceHintShown) {
+-    const hasVoice = settingStore.ttsVoiceMap?.some(v => v.key === getBrowserKey() && v.voice)
+-    if (!hasVoice) {
+-      ttsVoiceHintShown = true
+-      const ins = Toast.warning(
+-        '例句默认使用浏览器内置 TTS 发音，若无声请前往「设置 → 音效设置 → TTS 声色」选择可用声色',
+-        {
+-          duration: 10000,
+-          action: {
+-            text: '设置',
+-            onClick: () => {
+-              router.push('/setting?index=4')
+-              ins.close()
+-            },
+-          },
+-        }
+-      )
+-    }
+-  }
++function speakExample(text: string, onEnd?: () => void) {
+   ttsPlayAudio(text, {
+     onEnd,
++    lang: settingStore.soundType === 'uk' ? 'en-GB' : 'en-US',
+     volume: settingStore.sentenceSoundVolume / 100,
+     rate: settingStore.sentenceSoundSpeed,
+   })
+@@ -112,7 +91,7 @@ function playSentence(index: number, options?: { highlight?: boolean }) {
+   const wordKey = props.word.word
+   const highlight = options?.highlight ?? false
+   if (highlight) highlightedSentenceIndex = index
+-  playTtsWithGuide(text, () => {
++  speakExample(text, () => {
+     if (props.word.word === wordKey && highlight && highlightedSentenceIndex === index) {
+       highlightedSentenceIndex = -1
+     }
+@@ -193,7 +172,7 @@ defineExpose({ startPracticeSentence, playSentence })
+             <div class="flex items-center gap-4" v-for="(item, index) in word.phrases" :key="index">
+               <div class="flex gap-space items-center">
+                 <ClickableEnglishText class="en" :text="item.c" :word="word.word" :dictation="effective.isWordMasked" />
+-                <VolumeIcon :simple="false" title="发音" @click.stop="() => playTtsWithGuide(item.c)" />
++                <VolumeIcon :simple="false" title="发音" @click.stop="() => speakExample(item.c)" />
+               </div>
+               <div class="anim" v-opacity="showTranslation">
+                 {{ item.cn }}
+diff --git a/app/core/apis/words.ts b/app/core/apis/words.ts
+index c664c2e..6aa3ca6 100644
+--- a/app/core/apis/words.ts
++++ b/app/core/apis/words.ts
+@@ -1,6 +1,12 @@
+-import http from '../utils/http.ts'
+-import type { Word } from '../types'
++import { lookup } from '@ielts/bridge'
++import { getDefaultWord } from '../types/func.ts'
+ 
+-export function queryWord(params?: { word: string }) {
+-  return http<Word>('public.word/query', null, params, 'get')
++export async function queryWord(params?: { word: string }) {
++  if (!params?.word) return { success: false, data: null }
++  const result = await lookup(params.word)
++  if (!result.found) return { success: false, data: null }
++  return { success: true, data: getDefaultWord({ word: result.term,
++    phonetic0: result.phonetic || '', phonetic1: result.phonetic || '',
++    trans: [{ pos: result.pos || '', cn: result.zh || result.en || '' }],
++    sentences: result.example ? [{ c: result.example, cn: '' }] : [] }) }
+ }
+diff --git a/app/core/composables/practice-words/usePracticeWordSession.ts b/app/core/composables/practice-words/usePracticeWordSession.ts
+index 6a9b754..738a02b 100644
+--- a/app/core/composables/practice-words/usePracticeWordSession.ts
++++ b/app/core/composables/practice-words/usePracticeWordSession.ts
+@@ -206,19 +206,20 @@ export function usePracticeWordSession(options: PracticeWordSessionOptions) {
+     resolveIdentifyCorrect()
+   }
+ 
+-  function toggleWordSimpleForCurrent() {
++  async function toggleWordSimpleForCurrent() {
+     const data = options.getPracticeData()
+     const word = currentWord.value
+-    if (!isWordSimple(word)) setTimeout(() => nav.next(false))
+-    toggleWordSimple(word)
++    const wasSimple = isWordSimple(word)
++    if (!await toggleWordSimple(word) || currentWord.value.id !== word.id) return false
+     const excludeIndex = data.excludeWords.findIndex(key => key === word.word)
+     if (excludeIndex >= 0) data.excludeWords.splice(excludeIndex, 1)
+     else data.excludeWords.push(word.word)
++    if (!wasSimple) setTimeout(() => { if (currentWord.value.id === word.id) nav.next(false) })
++    return true
+   }
+ 
+-  function onWordMastered() {
+-    toggleWordSimpleForCurrent()
+-    resolveIdentifyCorrect()
++  async function onWordMastered() {
++    if (await toggleWordSimpleForCurrent()) resolveIdentifyCorrect()
+   }
+ 
+   function skip() {
+diff --git a/app/core/composables/practice-words/usePracticeWordTyping.ts b/app/core/composables/practice-words/usePracticeWordTyping.ts
+index dab9403..12b84c2 100644
+--- a/app/core/composables/practice-words/usePracticeWordTyping.ts
++++ b/app/core/composables/practice-words/usePracticeWordTyping.ts
+@@ -235,7 +235,7 @@ export function usePracticeWordTyping(options: PracticeWordTypingOptions) {
+         if (isWholePracticeInputCorrect(input.value, target, settings.ignoreCase)) completeCurrentInput()
+         else {
+           options.playBeep()
+-          options.onPlay(WordPlayTrigger.Typo)
++          typo()
+         }
+       } else {
+         inputLock.value = false
+diff --git a/app/core/config/env.ts b/app/core/config/env.ts
+index 23d321e..6578490 100644
+--- a/app/core/config/env.ts
++++ b/app/core/config/env.ts
+@@ -16,7 +16,7 @@ const common = {
+ const map = {
+   DEV: {
+     API: 'http://localhost/',
+-    RESOURCE_URL: '',
++    RESOURCE_URL: '.',
+     LIBS_URL: '/libs/',
+   },
+ }
+diff --git a/app/core/hooks/dict.ts b/app/core/hooks/dict.ts
+index 9214a45..d59482b 100644
+--- a/app/core/hooks/dict.ts
++++ b/app/core/hooks/dict.ts
+@@ -9,6 +9,8 @@ import { useRuntimeStore } from '../stores/runtime.ts'
+ import { useRoute, useRouter } from 'vue-router'
+ import dayjs from 'dayjs'
+ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore'
++import { saveField } from '@ielts/bridge'
++import { Toast } from '@/base'
+ 
+ dayjs.extend(isSameOrBefore)
+ 
+@@ -19,11 +21,15 @@ export function useWordOptions() {
+     return !!store.collectWord.words.find(v => v.word.toLowerCase() === val.word.toLowerCase())
+   }
+ 
+-  function toggleWordCollect(val: Word) {
+-    let rIndex = store.collectWord.words.findIndex(v => v.word.toLowerCase() === val.word.toLowerCase())
+-    if (rIndex > -1) {
++  async function toggleWordCollect(val: Word) {
++    const dictId = store.sdict.id
++    const favorite = !isWordCollect(val)
++    try { await saveField(val, 'favorite', favorite) } catch { return Toast.error('收藏保存失败，请重试') }
++    if (store.sdict.id !== dictId) return
++    const rIndex = store.collectWord.words.findIndex(v => v.id === val.id)
++    if (!favorite && rIndex >= 0) {
+       store.collectWord.words.splice(rIndex, 1)
+-    } else {
++    } else if (favorite && rIndex < 0) {
+       store.collectWord.words.push(val)
+     }
+     store.collectWord.length = store.collectWord.words.length
+@@ -33,14 +39,19 @@ export function useWordOptions() {
+     return !!store.knownWordsSet.has(val.word.toLowerCase())
+   }
+ 
+-  function toggleWordSimple(val: Word) {
+-    let rIndex = store.knownWords.findIndex(v => v === val.word.toLowerCase())
+-    if (rIndex > -1) {
++  async function toggleWordSimple(val: Word) {
++    const dictId = store.sdict.id
++    const mastered = !isWordSimple(val)
++    try { await saveField(val, 'mastered', mastered) } catch { Toast.error('掌握状态保存失败，请重试'); return false }
++    if (store.sdict.id !== dictId) return false
++    const rIndex = store.known.words.findIndex(v => v.id === val.id)
++    if (!mastered && rIndex >= 0) {
+       store.known.words.splice(rIndex, 1)
+-    } else {
++    } else if (mastered && rIndex < 0) {
+       store.known.words.push(val)
+     }
+     store.known.length = store.known.words.length
++    return true
+   }
+ 
+   function delWrongWord(val: Word) {
+diff --git a/app/core/hooks/event.ts b/app/core/hooks/event.ts
+index bc9e151..d62b2e0 100644
+--- a/app/core/hooks/event.ts
++++ b/app/core/hooks/event.ts
+@@ -116,7 +116,6 @@ export function useEventListener(type: string, listener: EventListenerOrEventLis
+           input = document.createElement('input')
+           input.id = 'typing-listener'
+           input.type = 'text'
+-          input.autofocus = true
+           input.autocomplete = 'off'
+           input.autocapitalize = 'off'
+           input.autocorrect = false
+diff --git a/app/core/hooks/sound.ts b/app/core/hooks/sound.ts
+index 31fd01a..6c5c9ce 100644
+--- a/app/core/hooks/sound.ts
++++ b/app/core/hooks/sound.ts
+@@ -2,7 +2,7 @@ import { onMounted, watchEffect } from 'vue'
+ import { useSettingStore } from '../stores/setting'
+ import { ref } from 'vue'
+ 
+-import { ENV, PronunciationApi, SoundFileOptions } from '../config/env'
++import { ENV, SoundFileOptions } from '../config/env'
+ import { Toast } from '@/base'
+ 
+ /**
+@@ -149,47 +149,19 @@ export function resetActiveWordPlayCount(word: string) {
+   activeWordPlayCountMap.delete(word.trim().toLowerCase())
+ }
+ 
+-let cachedWordAudio: HTMLAudioElement | null = null
+-let wordPlaybackGeneration = 0
+ let ttsPlaybackGeneration = 0
+ 
+-function getCachedWordAudio(): HTMLAudioElement | null {
+-  if (!cachedWordAudio && typeof Audio !== 'undefined') {
+-    cachedWordAudio = new Audio()
+-  }
+-  return cachedWordAudio
+-}
+-
+ export function cancelWordPracticeAudio() {
+-  wordPlaybackGeneration++
+   ttsPlaybackGeneration++
+-  if (typeof speechSynthesis !== 'undefined') {
+-    speechSynthesis.pause()
+-    speechSynthesis.cancel()
+-  }
+-  const wordAudio = getCachedWordAudio()
+-  if (wordAudio) {
+-    wordAudio.onended = null
+-    wordAudio.onerror = null
+-    wordAudio.pause()
+-    wordAudio.currentTime = 0
+-  }
++  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+ }
+ 
+ export function usePlayWordAudio() {
+   const settingStore = useSettingStore()
+-
+-  onMounted(() => {
+-    // @ts-ignore SSR guard
+-    if (import.meta.server) return
+-    getCachedWordAudio()
+-  })
++  const ttsPlay = useTTsPlayAudio()
+ 
+   function playAudio(word: string, handle: boolean = true, onEnd?: () => void, onPlay?: () => void) {
+-    const wordAudio = getCachedWordAudio()
+-    if (!word || !wordAudio) return
+-    cancelWordPracticeAudio()
+-    const generation = ++wordPlaybackGeneration
++    if (!word) return
+     let playbackRate = settingStore.wordSoundSpeed
+     if (handle) {
+       const key = word.trim().toLowerCase()
+@@ -209,46 +181,23 @@ export function usePlayWordAudio() {
+       }, 5000)
+     }
+     // console.log('playAudio-handle', handle, playbackRate)
+-    let url = `${PronunciationApi}${word}&type=2`
+-    if (settingStore.soundType === 'uk') {
+-      url = `${PronunciationApi}${word}&type=1`
+-    }
+-    let onended = () => {
+-      if (generation !== wordPlaybackGeneration) return
+-      onEnd?.()
+-    }
+-    wordAudio.onended = onended
+-    wordAudio.onplay = () => onPlay?.()
+-    wordAudio.onerror = () => {
+-      if (generation !== wordPlaybackGeneration) return
+-      const ttsPlay = useTTsPlayAudio()
+-      ttsPlay(word, { rate: playbackRate, onEnd: onended })
+-    }
+-    wordAudio.src = url
+-    wordAudio.volume = settingStore.wordSoundVolume / 100
+-    wordAudio.playbackRate = playbackRate
+-    void wordAudio.play()
++    onPlay?.()
++    ttsPlay(word, {
++      rate: playbackRate,
++      lang: settingStore.soundType === 'uk' ? 'en-GB' : 'en-US',
++      onEnd,
++    })
+   }
+ 
+   return playAudio
+ }
+ 
+-function getVoicesAsync() {
+-  return new Promise(resolve => {
+-    const voices = speechSynthesis.getVoices()
+-    if (voices.length) return resolve(voices)
+-
+-    speechSynthesis.onvoiceschanged = () => {
+-      resolve(speechSynthesis.getVoices())
+-    }
+-  })
+-}
+-
+ export interface TTsPlayOptions {
+   rate?: number
+   volume?: number
+   pitch?: number
+   lang?: string
++  voiceName?: string
+   onEnd?: () => void
+ }
+ 
+@@ -256,7 +205,10 @@ export function useTTsPlayAudio() {
+   const settingStore = useSettingStore()
+ 
+   function play(text: string, options: TTsPlayOptions = {}) {
+-    if (!text || typeof speechSynthesis === 'undefined') return
++    if (!text || typeof speechSynthesis === 'undefined') {
++      options.onEnd?.()
++      return
++    }
+     const generation = ++ttsPlaybackGeneration
+     speechSynthesis.cancel() // 防止 Chrome 队列卡死
+     let msg = new SpeechSynthesisUtterance(text)
+@@ -264,28 +216,23 @@ export function useTTsPlayAudio() {
+     msg.volume = options.volume ?? settingStore.wordSoundVolume / 100
+     msg.pitch = options.pitch ?? 1
+     msg.lang = options.lang ?? 'en-US'
+-    msg.onend = () => options.onEnd?.()
+-    msg.onerror = () => options.onEnd?.()
+-    getVoicesAsync().then((voices: any[]) => {
+-      if (generation !== ttsPlaybackGeneration) return
+-      // 优先使用用户在当前浏览器配置的声色
+-      const browserKey = getBrowserKey()
+-      const savedVoiceName = settingStore?.ttsVoiceMap?.find(v => v.key === browserKey)?.voice
+-      if (savedVoiceName) {
+-        const savedVoice = voices.find(v => v.name === savedVoiceName)
+-        if (savedVoice) {
+-          msg.voice = savedVoice
+-          speechSynthesis.speak(msg)
+-          return
+-        }
+-      }
+-      // 回退：优先找 Emma / US，否则取第一个英文声色
+-      let voiceList = voices.filter(v => v.lang === 'en-US')
+-      if (voiceList && voiceList.length) {
+-        msg.voice = voiceList.find(v => v.name.includes('US') || v.name.includes('Emma')) ?? voiceList[0]
+-      }
+-      speechSynthesis.speak(msg)
+-    })
++    msg.onend = msg.onerror = () => {
++      if (generation === ttsPlaybackGeneration) options.onEnd?.()
++    }
++    const voices = speechSynthesis.getVoices()
++    const browserKey = getBrowserKey()
++    const savedVoiceName = options.voiceName ?? settingStore.ttsVoiceMap?.find(item => item.key === browserKey)?.voice
++    const matching = voices.filter(item => item.lang.toLowerCase() === msg.lang.toLowerCase())
++    const conversationalName = /^(Samantha|Ava|Allison|Tom|Daniel|Serena|Kate|Martha|Microsoft|Google|Emma)\b/i
++    const voice = voices.find(item => item.name === savedVoiceName && /^en(-|$)/i.test(item.lang)) ??
++      matching.find(item => item.localService && conversationalName.test(item.name)) ??
++      matching.find(item => item.default) ??
++      matching.find(item => conversationalName.test(item.name))
++    if (voice) {
++      msg.voice = voice
++      msg.lang = voice.lang
++    }
++    speechSynthesis.speak(msg)
+   }
+ 
+   return play
+diff --git a/app/core/hooks/useWordLookup.ts b/app/core/hooks/useWordLookup.ts
+index 8801c3c..537d62c 100644
+--- a/app/core/hooks/useWordLookup.ts
++++ b/app/core/hooks/useWordLookup.ts
+@@ -18,8 +18,12 @@ function updatePosition(target: HTMLElement) {
+   wordLookupState.y = rect.bottom + 8
+ }
+ 
++let requestId = 0
++
+ async function fetchWordData(rawWord: string) {
+-  const result = await resolveWordLookup(rawWord)
++  const id = ++requestId
++  const result = await resolveWordLookup(rawWord).catch(() => ({ query: rawWord, data: null }))
++  if (id !== requestId) return
+   if (!result.query) {
+     wordLookupState.notFound = true
+     wordLookupState.loading = false
+@@ -34,6 +38,7 @@ async function fetchWordData(rawWord: string) {
+ }
+ 
+ export function closeWordLookup() {
++  requestId++
+   wordLookupState.visible = false
+ }
+ 
+diff --git a/app/core/utils/wordLookup.ts b/app/core/utils/wordLookup.ts
+index 5bf2640..d095e75 100644
+--- a/app/core/utils/wordLookup.ts
++++ b/app/core/utils/wordLookup.ts
+@@ -80,7 +80,8 @@ export function buildHighlightedHtml(
+   highlightWord: string,
+   options: { highLight?: boolean; dictation?: boolean } = {}
+ ): string {
+-  if (!text || !highlightWord) return text
++  const escapeText = (value: string) => value.replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[char]!))
++  if (!text || !highlightWord) return escapeText(text)
+ 
+   const classNames = [
+     options.highLight !== false ? 'highlight-word' : '',
+@@ -88,7 +89,9 @@ export function buildHighlightedHtml(
+   ]
+     .filter(Boolean)
+     .join(' ')
+-  const wrap = (match: string) => `<span class="${classNames}">${match}</span>`
+-
+-  return getWordRegexes(highlightWord).reduce((result, regex) => result.replace(regex, wrap), text)
++  const pattern = getWordRegexes(highlightWord).map(regex => regex.source).join('|')
++  if (!pattern) return escapeText(text)
++  return text.split(new RegExp(`(${pattern})`, 'gi')).map((part, index) =>
++    index % 2 ? `<span class="${classNames}">${escapeText(part)}</span>` : escapeText(part)
++  ).join('')
+ }
+diff --git a/app/pages/(words)/practice-words/[id].vue b/app/pages/(words)/practice-words/[id].vue
+index e8e9c61..d6ff7c7 100644
+--- a/app/pages/(words)/practice-words/[id].vue
++++ b/app/pages/(words)/practice-words/[id].vue
+@@ -1,79 +1,61 @@
+ <script setup lang="ts">
+ import { nextTick, onMounted, onUnmounted, provide, ref, watch } from 'vue'
++import { nanoid } from 'nanoid'
++import { navigate, saveField, saveReview } from '@ielts/bridge'
+ import Statistics from '@/components/word/Statistics.vue'
+ import { emitter, EventKey, useEvents } from '@/core/utils/eventBus.ts'
+ import { useSettingStore } from '@/core/stores/setting.ts'
+-import { useRuntimeStore } from '@/core/stores/runtime.ts'
+-import type { Dict, TaskWords, Word } from '@/core/types/types.ts'
+-import { useStartKeyboardEventListener } from '@/core/hooks/event.ts'
++import type { TaskWords, Word } from '@/core/types/types.ts'
++import { useDisableEventListener, useStartKeyboardEventListener } from '@/core/hooks/event.ts'
+ import useTheme from '@/core/hooks/theme.ts'
+-import { _getDictDataByUrl, resourceWrap, shuffle, throttle } from '@/core/utils'
+-import { useRoute, useRouter } from 'vue-router'
++import { shuffle, throttle } from '@/core/utils'
+ import Footer from '@/components/word/Footer.vue'
+ import Panel from '@/components/Panel.vue'
+-import { BaseIcon, Dialog, Toast, ToastComponent } from '@/base'
++import { BaseIcon, Toast, ToastComponent } from '@/base'
+ import WordList from '@/components/list/WordList.vue'
+ import TypeWord from '@/components/word/TypeWord.vue'
+ import Empty from '@/components/Empty.vue'
+ import { useBaseStore } from '@/core/stores/base.ts'
+ import { usePracticeStore } from '@/core/stores/practice.ts'
+-import { getDefaultDict, getDefaultWord } from '@/core/types/func.ts'
++import { getDefaultWord } from '@/core/types/func.ts'
+ import PracticeLayout from '@/components/PracticeLayout.vue'
+-import PracticeOnboardingHost from '@/components/word/PracticeOnboardingHost.vue'
+-import { DICT_LIST } from '@/core/config/env.ts'
+-import GroupList from '@/components/word/GroupList.vue'
+ import {
+   getDefaultPracticeData,
+   type PracticeData,
+-  UnsupportedPracticeCacheVersionError,
+-  usePracticeWordPersistence,
+ } from '@/core/composables/practice-words/practice-word-session.ts'
+-import { useDataSyncPersistence } from '@/core/composables/useDataSyncPersistence.ts'
+-import { ShortcutKey, WordPracticeMode } from '@/core/types/enum.ts'
+-import WordMarkPickList, { type WordMarkPickResult } from '@/components/word/WordMarkPickList.vue'
++import { ShortcutKey, WordPracticeType } from '@/core/types/enum.ts'
+ import {
+   canAutoResumeVisibilityTimer,
+   usePracticeIdleTimer,
+ } from '@/core/composables/practice-words/usePracticeIdleTimer.ts'
+-import { createStudyTask } from '@/core/composables/practice-words/study-task.ts'
+ import PrevAndNextWord from '@/components/word/PrevAndNextWord.vue'
+ import type { PracticeNotifier } from '@/core/composables/practice-words/practice-flow-types.ts'
+ import { usePracticeWordSession } from '@/core/composables/practice-words/usePracticeWordSession.ts'
++import { cancelWordPracticeAudio } from '@/core/hooks/sound.ts'
+ 
++const props = defineProps<{ task: TaskWords }>()
++const emit = defineEmits<{ nextRound: []; saving: [value: boolean] }>()
+ const settingStore = useSettingStore()
+-const runtimeStore = useRuntimeStore()
+ const { toggleTheme } = useTheme()
+-const router = useRouter()
+-const route = useRoute()
+ const store = useBaseStore()
+ const statStore = usePracticeStore()
+-const dataSync = useDataSyncPersistence()
+-const wordPersistence = usePracticeWordPersistence()
+-const onboardingHostRef = ref<InstanceType<typeof PracticeOnboardingHost>>()
+-const notifyPractice: PracticeNotifier = (level, message) => {
+-  Toast[level](message)
+-}
++const notifyPractice: PracticeNotifier = (level, message) => { Toast[level](message) }
+ let isComplete = $ref(false)
+-let loading = $ref(false)
+-let settling = $ref(false)
+-let showRemoteReloadDialog = $ref(false)
+-let remoteCheckInProgress = false
+-let pendingRemoteUpdatedAt = 0
+-let knownCacheUpdatedAt = Date.now()
+-let visibilityResumeTimer: ReturnType<typeof setTimeout> | null = null
+-let pendingPracticeSaveTimer: ReturnType<typeof setTimeout> | null = null
+-let practiceSaveInProgress: Promise<void> | null = null
+-let isQuickMarkWordList = $ref(false)
+-
+-/** 仅用于 visibilitychange 内 fetch：与 `!document.hidden` 一致 */
+-const isFocus = ref(true)
++const isFocus = ref(!document.hidden)
++const saving = ref(false)
++const saveFailed = ref(false)
++const completed = new Set<string>()
++const doneCount = ref(0)
++const errorCount = ref(0)
++const attempts = new Map<string, number>()
++let pendingReview: { key: string; word: Word; result: Parameters<typeof saveReview>[1] } | null = null
++useDisableEventListener(() => saving.value || saveFailed.value || isComplete)
++
+ let taskWords = $ref<TaskWords>({
+   new: [],
+   review: [],
+ })
+ 
+-//watch 实例列表，用于本地代码修改hrm后，导致重复watch
+-let watchRefList = []
+ let data = $ref<PracticeData>(getDefaultPracticeData({}))
+ 
+ const word = $computed<Word>(() => {
+@@ -86,11 +68,11 @@ const session = usePracticeWordSession({
+   getTaskWords: () => taskWords,
+   getAllWords: () => allWords,
+   complete,
+-  scheduleSave: savePracticeData,
++  scheduleSave() {},
+   notify: notifyPractice,
+ })
+ const { nav } = session
+-const { activeFlowConfig, activeCursor, currentPhase, currentPracticeType, currentPhaseKey } = nav
++const { activeFlowConfig, activeCursor, currentPracticeType, currentPhaseKey } = nav
+ const { effective, toggleDictation, toggleTranslate } = session
+ 
+ const { bumpActivity, handleResumeTimer, startTimer, stopTimer } = usePracticeIdleTimer({
+@@ -117,334 +99,102 @@ watch([() => word.word, currentPhaseKey], async ([currentWord], [previousWord])
+   window.scrollTo({ top: 0, behavior: 'auto' })
+ })
+ 
+-watch(
+-  [() => store.load, () => loading],
+-  ([a, b]) => {
+-    if (a && b) loadDict()
+-  },
+-  { immediate: true }
+-)
+-
+-const onvisibilitychange = async () => {
++function onVisibilityChange() {
+   isFocus.value = !document.hidden
+-  if (isFocus.value) {
++  if (document.hidden) statStore.pauseTimer('auto_visibility')
++  else if (canAutoResumeVisibilityTimer(statStore)) {
+     bumpActivity()
+-    if (await checkRemotePracticeUpdate()) return
+-    scheduleVisibilityResume()
+-  } else {
+-    clearVisibilityResumeTimer()
+-    statStore.pauseTimer('auto_visibility')
+-    cancelScheduledPracticeSave()
+-    if (!showRemoteReloadDialog) await savePracticeDataIns()
+-  }
+-}
+-
+-function clearVisibilityResumeTimer() {
+-  if (visibilityResumeTimer) clearTimeout(visibilityResumeTimer)
+-  visibilityResumeTimer = null
+-}
+-
+-function scheduleVisibilityResume() {
+-  clearVisibilityResumeTimer()
+-  if (document.hidden || showRemoteReloadDialog) return
+-  if (canAutoResumeVisibilityTimer(statStore)) {
+-    // 特意延迟提示用户，让用户看到，免得用户焦虑，以为没暂停。
+-    visibilityResumeTimer = setTimeout(() => {
+-      visibilityResumeTimer = null
+-      if (document.hidden || showRemoteReloadDialog) return
+-      if (!canAutoResumeVisibilityTimer(statStore)) return
+-      statStore.resumeTimer()
+-      Toast.success('已自动恢复计时')
+-    }, 1500)
+-  }
+-}
+-
+-async function checkRemotePracticeUpdate(): Promise<boolean> {
+-  if (remoteCheckInProgress || showRemoteReloadDialog) return showRemoteReloadDialog
+-  remoteCheckInProgress = true
+-  try {
+-    // 切回页面时，先等待本机切出页面触发的保存完成。
+-    // 否则远端可能已经收到本机的新时间戳，而 knownCacheUpdatedAt 尚未更新，造成误报。
+-    if (practiceSaveInProgress) await practiceSaveInProgress
+-    const remoteUpdatedAt = await wordPersistence.getRemoteUpdateTime(knownCacheUpdatedAt)
+-    if (document.hidden || !remoteUpdatedAt) return false
+-    pendingRemoteUpdatedAt = remoteUpdatedAt
+-    showRemoteReloadDialog = true
+-    return true
+-  } catch (error) {
+-    if (error instanceof UnsupportedPracticeCacheVersionError) {
+-      Toast.error('远端练习缓存来自更高版本，请升级后再继续')
+-    } else {
+-      console.error('[practice] 检查远端练习进度失败', error)
+-    }
+-    return false
+-  } finally {
+-    remoteCheckInProgress = false
+-  }
+-}
+-
+-function keepCurrentPracticeSession() {
+-  knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, pendingRemoteUpdatedAt)
+-  pendingRemoteUpdatedAt = 0
+-}
+-
+-function onRemoteReloadDialogClosed() {
+-  showRemoteReloadDialog = false
+-  scheduleVisibilityResume()
+-}
+-
+-async function reloadRemotePracticeSession(): Promise<boolean> {
+-  if (runtimeStore.globalLoading) return false
+-  runtimeStore.globalLoading = true
+-  try {
+-    const previousWord = word
+-    const cache = await wordPersistence.load()
+-    knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, pendingRemoteUpdatedAt, Date.now())
+-    pendingRemoteUpdatedAt = 0
+-    if (!cache) {
+-      Toast.warning('远端练习已结束或缓存已清空')
+-      await router.push('/words')
+-      return true
+-    }
+-    if (!session.applyPracticeCache(cache)) {
+-      Toast.error('远端练习进度无效，无法重新加载')
+-      return false
+-    }
+-    resetSameWordAfterViewUpdate(previousWord)
+-    Toast.success('已加载其他设备的最新进度')
+-    return true
+-  } catch (error) {
+-    if (error instanceof UnsupportedPracticeCacheVersionError) {
+-      Toast.error('远端练习缓存来自更高版本，请升级后再继续')
+-    } else {
+-      console.error('[practice] 加载远端练习进度失败', error)
+-      Toast.error('远端进度加载失败，请稍后重试')
+-    }
+-    return false
+-  } finally {
+-    runtimeStore.globalLoading = false
++    statStore.resumeTimer()
+   }
+ }
+ 
+-onMounted(async () => {
+-  //如果是从单词学习主页过来的，就直接使用；否则等待加载
+-  if (runtimeStore.routeData) {
+-    await initData(null, true)
+-  } else {
+-    loading = true
+-  }
+-  document.removeEventListener('visibilitychange', onvisibilitychange)
+-  document.addEventListener('visibilitychange', onvisibilitychange)
++onMounted(() => {
++  initData(props.task)
++  document.addEventListener('visibilitychange', onVisibilityChange)
+ })
+ 
+ onUnmounted(() => {
+-  document.removeEventListener('visibilitychange', onvisibilitychange)
+-  clearVisibilityResumeTimer()
+-  cancelScheduledPracticeSave()
++  document.removeEventListener('visibilitychange', onVisibilityChange)
+   stopTimer()
+-  watchRefList.map(v => v?.stop())
+-  if (!showRemoteReloadDialog) void savePracticeDataIns()
++  cancelWordPracticeAudio()
+ })
+ 
+ let allWords: Word[] = []
+-let isIniting = ref(true)
+-
+-async function loadDict() {
+-  let dict = getDefaultDict()
+-  let dictId = route.params.id
+-  if (dictId) {
+-    //先在自己的词典列表里面找，如果没有再在资源列表里面找
+-    dict = store.word.bookList.find(v => v.id === dictId)
+-    let r = await fetch(resourceWrap(DICT_LIST.WORD.ALL))
+-    let dict_list = await r.json()
+-    if (!dict) dict = dict_list.flat().find(v => v.id === dictId) as Dict
+-    if (dict && dict.id) {
+-      //如果是不是自定义词典，就请求数据
+-      if (!dict.custom) dict = await _getDictDataByUrl(dict)
+-      if (!dict.words.length) {
+-        router.push('/words')
+-        return Toast.warning('没有单词可学习！')
+-      }
+-      store.changeDict(dict)
+-      await initData(null, true)
+-      loading = false
+-    } else {
+-      router.push('/words')
+-    }
+-  } else {
+-    router.push('/words')
+-  }
+-}
+ 
+-async function initData(initVal?: TaskWords, init: boolean = false) {
+-  isIniting.value = true
+-  //只有初始化时，才读取缓存（本地 + 可选 Supabase）
+-  if (init) {
+-    let d = runtimeStore.routeData
+-    if (!d) {
+-      try {
+-        d = await wordPersistence.load()
+-      } catch (error) {
+-        if (!(error instanceof UnsupportedPracticeCacheVersionError)) throw error
+-        Toast.error('练习缓存来自更高版本，请升级后再继续')
+-        await router.push('/words')
+-        return
+-      }
+-    }
+-    if (!d) {
+-      initData(createStudyTask().taskWords)
+-      return
+-    }
+-    if (!session.applyPracticeCache(d)) {
+-      initData(d.taskWords)
+-      return
+-    }
+-    console.log('initData')
+-  } else {
+-    console.log('initData')
+-    //不能直接赋值，会导致 inject 的数据为默认值
+-    if (!session.initializeTask(initVal)) {
+-      Toast.warning('没有可学习的单词！')
+-      router.push('/words')
+-      return
+-    }
++function initData(task: TaskWords) {
++  if (!session.initializeTask(task)) {
++    Toast.warning('没有可学习的单词')
++    return
+   }
+-
+-  // 初始化 Question
+-  let dictId: any = route.params.id
+-  let d = store.word.bookList.find(v => v.id === dictId)
+-  if (!d) d = store.sdict
+-  if (!d?.id) return router.push('/words')
+-  allWords = shuffle(d.words)
++  allWords = shuffle(store.sdict.words)
+   session.updateQuestion()
+-
+   startTimer()
+-  knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, Date.now())
+-  isIniting.value = false
+-  settling = isComplete = false
++  completed.clear()
++  attempts.clear()
++  doneCount.value = 0
++  errorCount.value = 0
++  isComplete = false
+ }
+ 
+-/**
+- * 会话切换后，新的 Word 引用会由 TypeWord 的 props watcher 自动重置。
+- * 若切换前后仍是同一个引用（如“重学一遍”），则等新会话 props 刷新后补发重置事件。
+- */
+-function resetSameWordAfterViewUpdate(previousWord: Word) {
+-  const targetWord = word
+-  if (targetWord !== previousWord) return
+-  nextTick(() => {
+-    if (word === targetWord) emitter.emit(EventKey.resetWord)
+-  })
++const stageByType = {
++  [WordPracticeType.FollowWrite]: 'follow',
++  [WordPracticeType.Spell]: 'spell',
++  [WordPracticeType.Listen]: 'listen',
++  [WordPracticeType.Identify]: 'identify',
++  [WordPracticeType.Dictation]: 'dictation',
+ }
+ 
+-// 显隐与阶段同步由 Registry applyPhase 负责（Phase 2）
+-async function complete() {
+-  if (!isComplete) {
+-    let start = Date.now()
+-    console.log('全完学完了')
+-    statStore.wrong = data.allWrongWords.length
+-    isComplete = true
+-    settling = true
+-    runtimeStore.globalLoading = true
+-    stopTimer()
+-
+-    // 先让结算弹框及“结算中”状态完成渲染，再执行统计、FSRS 和持久化。
+-    // 仅 nextTick 会在浏览器绘制前继续执行微任务；双 rAF 确保至少完成一帧绘制。
+-    await nextTick()
+-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+-
+-    try {
+-      session.settleLocalPractice()
+-
+-      try {
+-        await dataSync.saveDictState(store.$state, { pullWhenRemoteNewer: false })
+-      } catch (error) {
+-        console.error('[practice] 远端结算同步失败', error)
+-        Toast.error('本地结算已完成，远端同步失败，可稍后重试')
+-      }
+-
+-      await wordPersistence.clear()
+-
+-      let trackData = {
+-        funSpend: Date.now() - start,
+-        name: store.sdict.name,
+-        spend: Number(statStore.spend / 1000 / 60).toFixed(1),
+-        index: store.sdict.lastLearnIndex,
+-        per: store.sdict.perDayStudyNumber,
+-        custom: store.sdict.custom,
+-        complete: store.sdict.complete,
+-        str: '',
+-      }
+-      trackData.str = `name:${trackData.name},per:${trackData.per},spend:${trackData.spend},index:${trackData.index},funSpend:${trackData.funSpend}`
+-      window.umami?.track('endStudyWord', trackData)
+-    } catch (error) {
+-      console.error('[practice] 本地结算失败', error)
+-      Toast.error('结算失败，请重试')
+-    } finally {
+-      settling = false
+-      runtimeStore.globalLoading = false
+-    }
+-  }
++function currentKey() {
++  return JSON.stringify([word.id, currentPhaseKey.value])
+ }
+ 
+-async function savePracticeDataIns() {
+-  // cursor 在初始位置且 index=0 且还是跟写 → 尚未开始练习
+-  if (
+-    data.index === 0 &&
+-    activeCursor.value.nodeIndex === 0 &&
+-    activeCursor.value.stepIndex === 0 &&
+-    !activeCursor.value.inWrongWordClear &&
+-    activeCursor.value.loop === null
+-  ) {
+-    return
++function onTypeWrong(source?: 'identifyTyping') {
++  const key = currentKey()
++  const count = (attempts.get(key) ?? 0) + 1
++  attempts.set(key, count)
++  session.onTypeWrong(source)
++  if (count === 1) {
++    void saveField(word, 'wrong', true).catch(() => Toast.error('错词保存失败，完成本词后可再保存'))
+   }
+-  if (isComplete) return
+-  if (practiceSaveInProgress) return await practiceSaveInProgress
+-  if (runtimeStore.globalLoading) return
+-
+-  const saveTask = (async () => {
+-    runtimeStore.globalLoading = true
+-    try {
+-      // 若计时未暂停，将最后一条片段的 end 更新为当前时刻，确保保存内容最新
+-      if (!statStore.timerPaused && statStore.segments.length > 0) {
+-        statStore.segments[statStore.segments.length - 1][1] = Date.now()
+-      }
+-      session.reconcilePracticeTimer()
+-      await wordPersistence.save({
+-        taskWords,
+-        practiceData: data,
+-        statStoreData: statStore.$state,
+-        sessionSnapshot: {
+-          ...nav.buildSessionSnapshot(),
+-        },
+-      })
+-      knownCacheUpdatedAt = Math.max(knownCacheUpdatedAt, Date.now())
+-    } catch (error) {
+-      console.error('[practice] 保存练习缓存失败', error)
+-      Toast.error('练习进度保存失败，请稍后重试')
+-    } finally {
+-      runtimeStore.globalLoading = false
+-    }
+-  })()
++}
+ 
+-  practiceSaveInProgress = saveTask
++async function finishWord() {
++  if (!word.id || !word.word || saving.value || isComplete) return
++  const key = currentKey()
++  if (completed.has(key)) return nav.next()
++  const target = word
++  const wrongAttempts = attempts.get(key) ?? 0
++  pendingReview ??= { key, word: target, result: {
++    id: nanoid(),
++    stage: stageByType[currentPracticeType.value],
++    attempts: wrongAttempts,
++    reviewedAt: new Date().toISOString(),
++    selfAssessed: currentPracticeType.value === WordPracticeType.Identify && data.ratingMap[target.word] != null && wrongAttempts === 0,
++  } }
++  const pending = pendingReview
++  saving.value = true
++  emit('saving', true)
+   try {
+-    await saveTask
++    await saveReview(pending.word, pending.result)
++    completed.add(pending.key)
++    doneCount.value++
++    if (pending.result.attempts) errorCount.value++
++    pendingReview = null
++    saveFailed.value = false
++    if (currentKey() === pending.key) nav.next()
++  } catch {
++    saveFailed.value = true
+   } finally {
+-    if (practiceSaveInProgress === saveTask) practiceSaveInProgress = null
++    saving.value = false
++    emit('saving', false)
+   }
+ }
+ 
+-function cancelScheduledPracticeSave() {
+-  if (pendingPracticeSaveTimer) clearTimeout(pendingPracticeSaveTimer)
+-  pendingPracticeSaveTimer = null
+-}
+-
+-function savePracticeData() {
+-  cancelScheduledPracticeSave()
+-  pendingPracticeSaveTimer = setTimeout(() => {
+-    pendingPracticeSaveTimer = null
+-    void savePracticeDataIns()
+-  }, 500)
++function complete() {
++  if (isComplete) return
++  stopTimer()
++  session.settleLocalPractice()
++  isComplete = true
+ }
+ 
+ function toggleConciseMode() {
+@@ -453,32 +203,15 @@ function toggleConciseMode() {
+ }
+ 
+ async function repeat() {
+-  const previousWord = word
+-  console.log('重学一遍')
+-  wordPersistence.clear()
+-  await initData(session.createRepeatTask())
+-  resetSameWordAfterViewUpdate(previousWord)
+-}
+-
+-async function continueStudy() {
+-  const previousWord = word
+-  wordPersistence.clear()
+-  const temp = session.createNextTask(isComplete)
+-  if (!temp.new.length && !temp.review.length) {
+-    Toast.warning('当前没有可学习的单词')
+-    return
+-  }
+-  await initData(temp)
+-  resetSameWordAfterViewUpdate(previousWord)
++  if (saving.value || saveFailed.value) return
++  const previous = word
++  initData(session.createRepeatTask())
++  await nextTick()
++  if (previous === word) emitter.emit(EventKey.resetWord)
+ }
+ 
+-async function jumpToGroup(group: number) {
+-  const previousWord = word
+-  window?.umami?.track('jumpToGroup')
+-  wordPersistence.clear()
+-  console.log('没学完，强行跳过', group)
+-  await initData(session.createTaskFromGroup(group))
+-  resetSameWordAfterViewUpdate(previousWord)
++function continueStudy() {
++  if (!saving.value && !saveFailed.value) emit('nextRound')
+ }
+ 
+ function randomWrite() {
+@@ -487,41 +220,19 @@ function randomWrite() {
+   session.randomWrite()
+ }
+ 
+-watch(isIniting, n => {
+-  if (!n) {
+-    watchRefList = [
+-      watch(() => data.index, savePracticeData),
+-      // 监听 statStore.spend，每过10秒自动保存数据
+-      watch(
+-        () => statStore.spend,
+-        curr => {
+-          if (curr % (30 * 1000) === 0 && curr !== 0) {
+-            savePracticeData()
+-          }
+-        }
+-      ),
+-    ]
+-  }
+-})
+-
+-function onWordMarkPickComplete(result: WordMarkPickResult) {
+-  session.onWordMarkPickComplete(result)
+-  isQuickMarkWordList = false
+-}
+-
+ useStartKeyboardEventListener()
+ 
+ useEvents([
+   [EventKey.onTyping, handleResumeTimer],
+   [EventKey.repeatStudy, repeat],
+   [EventKey.continueStudy, continueStudy],
+-  [ShortcutKey.Previous, nav.prev],
+-  [ShortcutKey.Next, throttle(() => nav.next(false), 300)],
+-  [ShortcutKey.Ignore, throttle(session.skip, 300)],
++  [ShortcutKey.Previous, () => { if (!saveFailed.value) nav.prev() }],
++  [ShortcutKey.Next, throttle(() => { if (!saveFailed.value) nav.next(false) }, 300)],
++  [ShortcutKey.Ignore, throttle(() => { if (!saveFailed.value) session.skip() }, 300)],
+   [ShortcutKey.ToggleSimple, session.toggleWordSimpleForCurrent],
+   [ShortcutKey.RepeatChapter, repeat],
+   [ShortcutKey.NextChapter, continueStudy],
+-  [ShortcutKey.NextStep, nav.skipStep],
++  [ShortcutKey.NextStep, () => { if (!saveFailed.value) nav.skipStep() }],
+   [ShortcutKey.ToggleShowTranslate, toggleTranslate],
+   [ShortcutKey.ToggleDictation, toggleDictation],
+   [ShortcutKey.ToggleTheme, toggleTheme],
+@@ -533,7 +244,7 @@ useEvents([
+ </script>
+ 
+ <template>
+-  <PracticeLayout v-loading="loading" panelLeft="var(--word-panel-margin-left)">
++  <PracticeLayout panelLeft="var(--word-panel-margin-left)">
+     <template v-slot:practice>
+       <div
+         class="practice-word"
+@@ -552,33 +263,28 @@ useEvents([
+           />
+         </div>
+ 
+-        <WordMarkPickList
+-          v-if="isQuickMarkWordList"
+-          :words="data.words"
+-          @complete="onWordMarkPickComplete"
+-          @back="isQuickMarkWordList = false"
+-        />
+-
+-        <div class="mb-50 w-full" v-else>
++        <div class="mb-50 w-full">
++          <aside v-if="saveFailed" class="ielts-save-error" role="alert">
++            这次练习尚未保存
++            <button type="button" @click="finishWord">重试保存</button>
++          </aside>
+           <PrevAndNextWord
+             :data="data"
+             :isWordMasked="effective.isWordMasked"
+-            @next="nav.next(false)"
+-            @prev="nav.prev"
+-            @openNotice="onboardingHostRef?.openConflictNotice2"
++            @next="!saveFailed && !saving && nav.next(false)"
++            @prev="!saveFailed && !saving && nav.prev()"
+           />
+           <TypeWord
+             :word="word"
+             :question="data.question"
+             :practiceType="currentPracticeType"
+             :phaseKey="currentPhaseKey"
+-            @complete="nav.next"
+-            @wrong="session.onTypeWrong"
+-            @mastered="session.onWordMastered"
++            @complete="finishWord"
++            @wrong="onTypeWrong"
++            @mastered="!saveFailed && !saving && session.onWordMastered()"
+             @know="session.onWordKnow"
+-            @skip="session.skip"
+-            @quickMark="isQuickMarkWordList = true"
+-            @toggle-simple="session.toggleWordSimpleForCurrent"
++            @skip="!saveFailed && !saving && session.skip()"
++            @toggle-simple="!saveFailed && !saving && session.toggleWordSimpleForCurrent()"
+           />
+         </div>
+       </div>
+@@ -589,18 +295,6 @@ useEvents([
+           <div class="center gap-1">
+             <span>{{ store.sdict.name }}</span>
+ 
+-            <GroupList
+-              @click="jumpToGroup"
+-              v-if="taskWords.new.length && settingStore.wordPracticeMode !== WordPracticeMode.Shuffle"
+-            />
+-            <BaseIcon
+-              v-if="taskWords.new.length"
+-              @click="continueStudy"
+-              :title="`下一组(${settingStore.shortcutKeyMap[ShortcutKey.NextChapter]})`"
+-            >
+-              <IconFluentArrowRight16Regular class="arrow" width="22" />
+-            </BaseIcon>
+-
+             <BaseIcon @click="randomWrite" :title="`随机默写(${settingStore.shortcutKeyMap[ShortcutKey.RandomWrite]})`">
+               <IconFluentArrowShuffle16Regular class="arrow" width="22" />
+             </BaseIcon>
+@@ -617,7 +311,7 @@ useEvents([
+             :activeIndex="data.index"
+             :excludeWords="data.excludeWords"
+             :exclude-dict-id="store.sdict.id ? String(store.sdict.id) : undefined"
+-            @click="(val: any) => (data.index = val.index)"
++            @click="(val: any) => { if (!saving && !saveFailed) data.index = val.index }"
+           >
+           </WordList>
+           <Empty v-else />
+@@ -625,29 +319,10 @@ useEvents([
+       </Panel>
+     </template>
+     <template v-slot:footer>
+-      <Footer @skipStep="nav.skipStep" />
++      <Footer @skipStep="!saveFailed && !saving && nav.skipStep()" />
+     </template>
+   </PracticeLayout>
+-  <Statistics v-model="isComplete" :loading="settling" />
+-  <PracticeOnboardingHost
+-    ref="onboardingHostRef"
+-    :ready="data.words.length > 0"
+-    :dict-id="String(route.params.id ?? '')"
+-  />
+-  <Dialog
+-    v-model="showRemoteReloadDialog"
+-    title="检测到其他设备的新进度，是否重新加载？"
+-    content="重新加载将使用其他设备的最新练习进度；保留当前进度则继续本页练习。"
+-    confirm-button-text="重新加载"
+-    cancel-button-text="保留当前进度"
+-    :footer="true"
+-    :padding="true"
+-    :show-close="false"
+-    :close-on-click-bg="false"
+-    :on-confirm="reloadRemotePracticeSession"
+-    @cancel="keepCurrentPracticeSession"
+-    @close="onRemoteReloadDialogClosed"
+-  />
++  <Statistics v-model="isComplete" :answered="doneCount" :mistakes="errorCount" @back="navigate('practice')" />
+ </template>
+ 
+ <style scoped lang="scss">

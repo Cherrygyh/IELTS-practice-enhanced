@@ -1,4 +1,4 @@
-globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId":"sha256:3d823e20ad22ebe0248ccea452fcdd82be2594033ffbe9290e3e6c079b8892eb","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-192.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-051.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-058.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-192.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-051.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-058.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
+globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"2.0.0","buildId":"sha256:6ae75feb8f2b5639e12965f9fb34b7e24ae63f487266bdc594be62d75e33dff1","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-192.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-051.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-058.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-192.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-051.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-058.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
 /* Generated by scripts/build-bundles.mjs. Do not edit by hand. */
 
 /* ===== js/diagnostics/diagnosticContract.js ===== */
@@ -71,6 +71,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
         'js/diagnostics/practiceDiagnosticBootstrap.js', 'js/diagnostics/practiceDiagnostics.js',
         'assets/generated/reading-exams/reading-practice-unified.html',
         'assets/generated/listening-exams/listening-practice-unified.html',
+        'CET6Practice/bank.js',
         ...['runtime-entry', 'core-foundation', 'ui-shell', 'legacy-app', 'browse',
             'diagnostics', 'practice', 'session', 'reading-page', 'practice-page-enhancer',
             'listening-record-bridge', 'listening-wrapper', 'vocabulary', 'reading-tools',
@@ -9329,6 +9330,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
             assertObject(command, 'vocab.mergeListWords requires a command');
             const listId = String(command.listId || 'default');
             const incoming = asArray(command.words);
+            const onlyAdd = command.onlyAdd === true;
             const logicalKey = listId === 'default' ? 'vocab.words' : 'vocab.lists';
             const mutation = optionsMutationOptions(options, 'vocab-words-merge', command);
             return retryVocabMutation(options, async () => {
@@ -9365,6 +9367,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
                         addedCount += 1;
                         continue;
                     }
+                    if (onlyAdd) continue;
                     const index = positions.get(identity);
                     const existing = asObject(merged[index]);
                     const patch = {};
@@ -9376,6 +9379,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
                     merged[index] = Object.assign({}, existing, patch, { updatedAt: nowIso() });
                     updatedCount += 1;
                 }
+                if (onlyAdd && !addedCount) return { committed: false, listId, words: merged, addedCount, updatedCount };
                 const data = listId === 'default'
                     ? merged
                     : Object.assign({}, collections, {
@@ -9461,6 +9465,16 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
             await ready; assertObject(command, 'vocab.patchWord requires a command');
             const listId = String(command.listId || 'default'); const wordId = String(command.wordId || command.id || '');
             if (!wordId) throw new AppDataError('VALIDATION', 'vocab word id is required');
+            const entry = command.catalogEntry;
+            if (entry !== undefined) {
+                assertObject(entry, 'vocab catalog entry requires an object');
+                if (!/^typewords:\d+$/.test(listId) || typeof entry.word !== 'string' || !entry.word.trim()
+                    || typeof entry.meaning !== 'string' || !entry.meaning.trim()
+                    || typeof entry.listName !== 'string' || !entry.listName.trim()
+                    || !Number.isSafeInteger(entry.totalWords) || entry.totalWords <= 0) {
+                    throw new AppDataError('VALIDATION', 'Invalid vocab catalog entry');
+                }
+            }
             let review = null;
             if (command.review !== undefined) {
                 assertObject(command.review, 'vocab review requires an object');
@@ -9468,14 +9482,18 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
                 const id = typeof source.id === 'string' ? source.id.trim() : '';
                 const reviewedAt = typeof source.reviewedAt === 'string' ? Date.parse(source.reviewedAt) : NaN;
                 const spellingAttempts = source.spellingAttempts === undefined ? 0 : source.spellingAttempts;
+                const typeWordsMode = source.typeWordsMode;
+                const selfAssessed = typeWordsMode === 'identify' && source.spellingCorrect === null;
                 if (!id || !Number.isFinite(reviewedAt) || !['easy', 'good', 'hard', 'wrong'].includes(source.quality)
                     || !Number.isSafeInteger(spellingAttempts) || spellingAttempts < 0
-                    || (source.spellingCorrect !== undefined && typeof source.spellingCorrect !== 'boolean')
+                    || (source.spellingCorrect !== undefined && typeof source.spellingCorrect !== 'boolean' && !selfAssessed)
+                    || (typeWordsMode !== undefined && !['follow', 'spell', 'listen', 'identify', 'dictation'].includes(typeWordsMode))
                     || (source.skipped !== undefined && typeof source.skipped !== 'boolean')) {
                     throw new AppDataError('VALIDATION', 'Invalid vocab review result');
                 }
                 review = { id, reviewedAt: new Date(reviewedAt).toISOString(), quality: source.quality,
-                    spellingAttempts, spellingCorrect: source.spellingCorrect === true, skipped: source.skipped === true };
+                    spellingAttempts, spellingCorrect: selfAssessed ? null : source.spellingCorrect === true, skipped: source.skipped === true };
+                if (typeWordsMode !== undefined) review.typeWordsMode = typeWordsMode;
             }
             const normalizedPatch = clone(asObject(command.patch));
             if (Object.prototype.hasOwnProperty.call(normalizedPatch, 'phonetic')) {
@@ -9499,13 +9517,28 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
                     ? asArray(current.data)
                     : (Array.isArray(collectionValue) ? collectionValue : asArray(collection.words));
                 const index = list.findIndex((word) => idOf(word, ['id', 'word', 'key']) === wordId);
-                if (index < 0) throw new AppDataError('VALIDATION', `Unknown vocab word: ${wordId}`);
-                const updated = Object.assign({}, list[index], normalizedPatch, { id: list[index].id || wordId, updatedAt: nowIso() });
-                const next = list.slice(); next[index] = updated;
+                if (index < 0 && !entry) throw new AppDataError('VALIDATION', `Unknown vocab word: ${wordId}`);
+                // Official dictionary content is installed separately. Persist only words the learner touches.
+                const previousWord = index >= 0 ? list[index]
+                    : { id: wordId, word: entry.word, meaning: entry.meaning, createdAt: nowIso() };
+                let progression = previousWord;
+                // A word can appear in several TypeWords stages in one round.
+                // Record each completed stage and advance the review interval only when due.
+                const nextReview = Date.parse(previousWord.nextReview);
+                if (command.scheduleReview === true && review && !(nextReview > Date.parse(review.reviewedAt))) {
+                    const scheduler = global.VocabScheduler;
+                    const initialized = typeof previousWord.easeFactor === 'number'
+                        ? previousWord : scheduler.setInitialEaseFactor(previousWord, review.quality);
+                    progression = scheduler.scheduleAfterResult(initialized, review.quality, review.reviewedAt);
+                }
+                const updated = Object.assign({}, progression, normalizedPatch, { id: previousWord.id || wordId, updatedAt: nowIso() });
+                const next = list.slice();
+                if (index >= 0) next[index] = updated; else next.push(updated);
+                const metadata = entry ? { name: entry.listName, totalWords: entry.totalWords } : {};
                 const data = listId === 'default'
                     ? next
                     : Object.assign({}, collections, {
-                        [listId]: Object.assign({}, collection, { id: listId, words: next, updatedAt: nowIso() })
+                        [listId]: Object.assign({}, collection, metadata, { id: listId, words: next, updatedAt: nowIso() })
                     });
                 const changes = [{
                     logicalKey,
@@ -21963,6 +21996,1842 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.2-fix","buildId
       ],
       "summary-completion": [
         "option_mapping"
+      ]
+    }
+  },
+  "ky1-2026-1": {
+    "examId": "ky1-2026-1",
+    "dataKey": "ky1-2026-1",
+    "title": "2026 考研英语一 · Text 1 · 驴的驯化史",
+    "script": "./ky1-2026-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2026-2": {
+    "examId": "ky1-2026-2",
+    "dataKey": "ky1-2026-2",
+    "title": "2026 考研英语一 · Text 2 · 好莱坞的困境",
+    "script": "./ky1-2026-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2026-3": {
+    "examId": "ky1-2026-3",
+    "dataKey": "ky1-2026-3",
+    "title": "2026 考研英语一 · Text 3 · 广播与倾听",
+    "script": "./ky1-2026-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2026-4": {
+    "examId": "ky1-2026-4",
+    "dataKey": "ky1-2026-4",
+    "title": "2026 考研英语一 · Text 4 · 森林火灾与计划烧除",
+    "script": "./ky1-2026-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2026-b": {
+    "examId": "ky1-2026-b",
+    "dataKey": "ky1-2026-b",
+    "title": "2026 考研英语一 · Part B · 段落排序 · 阅读与想象力",
+    "script": "./ky1-2026-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2026-c": {
+    "examId": "ky1-2026-c",
+    "dataKey": "ky1-2026-c",
+    "title": "2026 考研英语一 · Part C · 英译汉 · 科学素养与教育",
+    "script": "./ky1-2026-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2025-1": {
+    "examId": "ky1-2025-1",
+    "dataKey": "ky1-2025-1",
+    "title": "2025 考研英语一 · Text 1 · 莎士比亚进课堂",
+    "script": "./ky1-2025-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2025-2": {
+    "examId": "ky1-2025-2",
+    "dataKey": "ky1-2025-2",
+    "title": "2025 考研英语一 · Text 2 · 科研的碳成本",
+    "script": "./ky1-2025-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2025-3": {
+    "examId": "ky1-2025-3",
+    "dataKey": "ky1-2025-3",
+    "title": "2025 考研英语一 · Text 3 · 流媒体与盗版",
+    "script": "./ky1-2025-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2025-4": {
+    "examId": "ky1-2025-4",
+    "dataKey": "ky1-2025-4",
+    "title": "2025 考研英语一 · Text 4 · 数字档案保存",
+    "script": "./ky1-2025-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2025-b": {
+    "examId": "ky1-2025-b",
+    "dataKey": "ky1-2025-b",
+    "title": "2025 考研英语一 · Part B · 段落排序 · 蝴蝶摄影",
+    "script": "./ky1-2025-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2025-c": {
+    "examId": "ky1-2025-c",
+    "dataKey": "ky1-2025-c",
+    "title": "2025 考研英语一 · Part C · 英译汉 · 公众参与科学研究",
+    "script": "./ky1-2025-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2024-1": {
+    "examId": "ky1-2024-1",
+    "dataKey": "ky1-2024-1",
+    "title": "2024 考研英语一 · Text 1 · 铁钉的启示",
+    "script": "./ky1-2024-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2024-2": {
+    "examId": "ky1-2024-2",
+    "dataKey": "ky1-2024-2",
+    "title": "2024 考研英语一 · Text 2 · 共同育儿",
+    "script": "./ky1-2024-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2024-3": {
+    "examId": "ky1-2024-3",
+    "dataKey": "ky1-2024-3",
+    "title": "2024 考研英语一 · Text 3 · 艺术家与 AI 绘画",
+    "script": "./ky1-2024-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2024-4": {
+    "examId": "ky1-2024-4",
+    "dataKey": "ky1-2024-4",
+    "title": "2024 考研英语一 · Text 4 · 湿地保护",
+    "script": "./ky1-2024-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2024-b": {
+    "examId": "ky1-2024-b",
+    "dataKey": "ky1-2024-b",
+    "title": "2024 考研英语一 · Part B · 人物观点匹配 · 博物馆文物归还",
+    "script": "./ky1-2024-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "matching-people-ideas"
+    ],
+    "questionTypeDetails": {
+      "matching-people-ideas": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2024-c": {
+    "examId": "ky1-2024-c",
+    "dataKey": "ky1-2024-c",
+    "title": "2024 考研英语一 · Part C · 英译汉 · 大象如何寻找食物",
+    "script": "./ky1-2024-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2023-1": {
+    "examId": "ky1-2023-1",
+    "dataKey": "ky1-2023-1",
+    "title": "2023 考研英语一 · Text 1 · 气候教育之争",
+    "script": "./ky1-2023-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2023-2": {
+    "examId": "ky1-2023-2",
+    "dataKey": "ky1-2023-2",
+    "title": "2023 考研英语一 · Text 2 · 短租与住房供应",
+    "script": "./ky1-2023-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2023-3": {
+    "examId": "ky1-2023-3",
+    "dataKey": "ky1-2023-3",
+    "title": "2023 考研英语一 · Text 3 · 书店与出版商",
+    "script": "./ky1-2023-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2023-4": {
+    "examId": "ky1-2023-4",
+    "dataKey": "ky1-2023-4",
+    "title": "2023 考研英语一 · Text 4 · 论文引用操纵",
+    "script": "./ky1-2023-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2023-b": {
+    "examId": "ky1-2023-b",
+    "dataKey": "ky1-2023-b",
+    "title": "2023 考研英语一 · Part B · 段落排序 · 黄石公园与摄影",
+    "script": "./ky1-2023-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2023-c": {
+    "examId": "ky1-2023-c",
+    "dataKey": "ky1-2023-c",
+    "title": "2023 考研英语一 · Part C · 英译汉 · 人工智能与数字营销",
+    "script": "./ky1-2023-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2022-1": {
+    "examId": "ky1-2022-1",
+    "dataKey": "ky1-2022-1",
+    "title": "2022 考研英语一 · Text 1 · 塑料藏品修复",
+    "script": "./ky1-2022-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2022-2": {
+    "examId": "ky1-2022-2",
+    "dataKey": "ky1-2022-2",
+    "title": "2022 考研英语一 · Text 2 · 大学学位的价值",
+    "script": "./ky1-2022-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2022-3": {
+    "examId": "ky1-2022-3",
+    "dataKey": "ky1-2022-3",
+    "title": "2022 考研英语一 · Text 3 · 艺术与科学合作",
+    "script": "./ky1-2022-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2022-4": {
+    "examId": "ky1-2022-4",
+    "dataKey": "ky1-2022-4",
+    "title": "2022 考研英语一 · Text 4 · 雇佣保护的边界",
+    "script": "./ky1-2022-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2022-b": {
+    "examId": "ky1-2022-b",
+    "dataKey": "ky1-2022-b",
+    "title": "2022 考研英语一 · Part B · 人物观点匹配 · 动物园与保护教育",
+    "script": "./ky1-2022-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "matching-people-ideas"
+    ],
+    "questionTypeDetails": {
+      "matching-people-ideas": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2022-c": {
+    "examId": "ky1-2022-c",
+    "dataKey": "ky1-2022-c",
+    "title": "2022 考研英语一 · Part C · 英译汉 · 密码破译与战争史",
+    "script": "./ky1-2022-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2021-1": {
+    "examId": "ky1-2021-1",
+    "dataKey": "ky1-2021-1",
+    "title": "2021 考研英语一 · Text 1 · 铁路票价上涨",
+    "script": "./ky1-2021-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2021-2": {
+    "examId": "ky1-2021-2",
+    "dataKey": "ky1-2021-2",
+    "title": "2021 考研英语一 · Text 2 · 扶贫与森林保护",
+    "script": "./ky1-2021-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2021-3": {
+    "examId": "ky1-2021-3",
+    "dataKey": "ky1-2021-3",
+    "title": "2021 考研英语一 · Text 3 · 维多利亚时代的微笑",
+    "script": "./ky1-2021-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2021-4": {
+    "examId": "ky1-2021-4",
+    "dataKey": "ky1-2021-4",
+    "title": "2021 考研英语一 · Text 4 · 网络中立",
+    "script": "./ky1-2021-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2021-b": {
+    "examId": "ky1-2021-b",
+    "dataKey": "ky1-2021-b",
+    "title": "2021 考研英语一 · Part B · 引语补全 · 人工智能在企业中的应用",
+    "script": "./ky1-2021-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2021-c": {
+    "examId": "ky1-2021-c",
+    "dataKey": "ky1-2021-c",
+    "title": "2021 考研英语一 · Part C · 英译汉 · 高等教育的扩张",
+    "script": "./ky1-2021-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2020-1": {
+    "examId": "ky1-2020-1",
+    "dataKey": "ky1-2020-1",
+    "title": "2020 考研英语一 · Text 1 · 小城文化奖",
+    "script": "./ky1-2020-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2020-2": {
+    "examId": "ky1-2020-2",
+    "dataKey": "ky1-2020-2",
+    "title": "2020 考研英语一 · Text 2 · 学术出版的利润",
+    "script": "./ky1-2020-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2020-3": {
+    "examId": "ky1-2020-3",
+    "dataKey": "ky1-2020-3",
+    "title": "2020 考研英语一 · Text 3 · 董事会性别配额",
+    "script": "./ky1-2020-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2020-4": {
+    "examId": "ky1-2020-4",
+    "dataKey": "ky1-2020-4",
+    "title": "2020 考研英语一 · Text 4 · 数字服务税",
+    "script": "./ky1-2020-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2020-b": {
+    "examId": "ky1-2020-b",
+    "dataKey": "ky1-2020-b",
+    "title": "2020 考研英语一 · Part B · 小标题匹配 · 眼神接触的含义",
+    "script": "./ky1-2020-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "heading-matching"
+    ],
+    "questionTypeDetails": {
+      "heading-matching": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2020-c": {
+    "examId": "ky1-2020-c",
+    "dataKey": "ky1-2020-c",
+    "title": "2020 考研英语一 · Part C · 英译汉 · 文艺复兴与理性",
+    "script": "./ky1-2020-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2019-1": {
+    "examId": "ky1-2019-1",
+    "dataKey": "ky1-2019-1",
+    "title": "2019 考研英语一 · Text 1 · 银行与长期主义",
+    "script": "./ky1-2019-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2019-2": {
+    "examId": "ky1-2019-2",
+    "dataKey": "ky1-2019-2",
+    "title": "2019 考研英语一 · Text 2 · 大学成绩膨胀",
+    "script": "./ky1-2019-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2019-3": {
+    "examId": "ky1-2019-3",
+    "dataKey": "ky1-2019-3",
+    "title": "2019 考研英语一 · Text 3 · 人工智能的伦理选择",
+    "script": "./ky1-2019-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2019-4": {
+    "examId": "ky1-2019-4",
+    "dataKey": "ky1-2019-4",
+    "title": "2019 考研英语一 · Text 4 · 网购销售税",
+    "script": "./ky1-2019-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2019-b": {
+    "examId": "ky1-2019-b",
+    "dataKey": "ky1-2019-b",
+    "title": "2019 考研英语一 · Part B · 段落排序 · 如何赢得争论",
+    "script": "./ky1-2019-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2019-c": {
+    "examId": "ky1-2019-c",
+    "dataKey": "ky1-2019-c",
+    "title": "2019 考研英语一 · Part C · 英译汉 · 科研发表与评价",
+    "script": "./ky1-2019-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2018-1": {
+    "examId": "ky1-2018-1",
+    "dataKey": "ky1-2018-1",
+    "title": "2018 考研英语一 · Text 1 · 自动化与中产就业",
+    "script": "./ky1-2018-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2018-2": {
+    "examId": "ky1-2018-2",
+    "dataKey": "ky1-2018-2",
+    "title": "2018 考研英语一 · Text 2 · 社交媒体与新闻判断",
+    "script": "./ky1-2018-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2018-3": {
+    "examId": "ky1-2018-3",
+    "dataKey": "ky1-2018-3",
+    "title": "2018 考研英语一 · Text 3 · 医疗数据的使用权",
+    "script": "./ky1-2018-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2018-4": {
+    "examId": "ky1-2018-4",
+    "dataKey": "ky1-2018-4",
+    "title": "2018 考研英语一 · Text 4 · 邮政改革",
+    "script": "./ky1-2018-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2018-b": {
+    "examId": "ky1-2018-b",
+    "dataKey": "ky1-2018-b",
+    "title": "2018 考研英语一 · Part B · 段落排序 · 艾森豪威尔行政办公楼",
+    "script": "./ky1-2018-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2018-c": {
+    "examId": "ky1-2018-c",
+    "dataKey": "ky1-2018-c",
+    "title": "2018 考研英语一 · Part C · 英译汉 · 英国戏剧的发展",
+    "script": "./ky1-2018-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2017-1": {
+    "examId": "ky1-2017-1",
+    "dataKey": "ky1-2017-1",
+    "title": "2017 考研英语一 · Text 1 · 机场排队时间",
+    "script": "./ky1-2017-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2017-2": {
+    "examId": "ky1-2017-2",
+    "dataKey": "ky1-2017-2",
+    "title": "2017 考研英语一 · Text 2 · 夏威夷天文台",
+    "script": "./ky1-2017-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2017-3": {
+    "examId": "ky1-2017-3",
+    "dataKey": "ky1-2017-3",
+    "title": "2017 考研英语一 · Text 3 · GDP 与幸福感",
+    "script": "./ky1-2017-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2017-4": {
+    "examId": "ky1-2017-4",
+    "dataKey": "ky1-2017-4",
+    "title": "2017 考研英语一 · Text 4 · 公职行为的界限",
+    "script": "./ky1-2017-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2017-b": {
+    "examId": "ky1-2017-b",
+    "dataKey": "ky1-2017-b",
+    "title": "2017 考研英语一 · Part B · 段落排序 · 狄更斯的创作生涯",
+    "script": "./ky1-2017-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2017-c": {
+    "examId": "ky1-2017-c",
+    "dataKey": "ky1-2017-c",
+    "title": "2017 考研英语一 · Part C · 英译汉 · 英语的全球地位",
+    "script": "./ky1-2017-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2016-1": {
+    "examId": "ky1-2016-1",
+    "dataKey": "ky1-2016-1",
+    "title": "2016 考研英语一 · Text 1 · 时尚业的审美标准",
+    "script": "./ky1-2016-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2016-2": {
+    "examId": "ky1-2016-2",
+    "dataKey": "ky1-2016-2",
+    "title": "2016 考研英语一 · Text 2 · 英国乡村规划",
+    "script": "./ky1-2016-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2016-3": {
+    "examId": "ky1-2016-3",
+    "dataKey": "ky1-2016-3",
+    "title": "2016 考研英语一 · Text 3 · 企业社会责任",
+    "script": "./ky1-2016-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2016-4": {
+    "examId": "ky1-2016-4",
+    "dataKey": "ky1-2016-4",
+    "title": "2016 考研英语一 · Text 4 · 纸质报纸的未来",
+    "script": "./ky1-2016-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2016-b": {
+    "examId": "ky1-2016-b",
+    "dataKey": "ky1-2016-b",
+    "title": "2016 考研英语一 · Part B · 小标题匹配 · 职场形象管理",
+    "script": "./ky1-2016-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "heading-matching"
+    ],
+    "questionTypeDetails": {
+      "heading-matching": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2016-c": {
+    "examId": "ky1-2016-c",
+    "dataKey": "ky1-2016-c",
+    "title": "2016 考研英语一 · Part C · 英译汉 · 心理健康的恢复",
+    "script": "./ky1-2016-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2015-1": {
+    "examId": "ky1-2015-1",
+    "dataKey": "ky1-2015-1",
+    "title": "2015 考研英语一 · Text 1 · 欧洲王室的处境",
+    "script": "./ky1-2015-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2015-2": {
+    "examId": "ky1-2015-2",
+    "dataKey": "ky1-2015-2",
+    "title": "2015 考研英语一 · Text 2 · 手机与隐私权",
+    "script": "./ky1-2015-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2015-3": {
+    "examId": "ky1-2015-3",
+    "dataKey": "ky1-2015-3",
+    "title": "2015 考研英语一 · Text 3 · 论文统计审查",
+    "script": "./ky1-2015-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2015-4": {
+    "examId": "ky1-2015-4",
+    "dataKey": "ky1-2015-4",
+    "title": "2015 考研英语一 · Text 4 · 新闻编辑的职业伦理",
+    "script": "./ky1-2015-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2015-b": {
+    "examId": "ky1-2015-b",
+    "dataKey": "ky1-2015-b",
+    "title": "2015 考研英语一 · Part B · 七选五 · 阅读理解的过程",
+    "script": "./ky1-2015-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2015-c": {
+    "examId": "ky1-2015-c",
+    "dataKey": "ky1-2015-c",
+    "title": "2015 考研英语一 · Part C · 英译汉 · 移民与美国社会",
+    "script": "./ky1-2015-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2014-1": {
+    "examId": "ky1-2014-1",
+    "dataKey": "ky1-2014-1",
+    "title": "2014 考研英语一 · Text 1 · 失业福利与求职",
+    "script": "./ky1-2014-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2014-2": {
+    "examId": "ky1-2014-2",
+    "dataKey": "ky1-2014-2",
+    "title": "2014 考研英语一 · Text 2 · 美国法律教育",
+    "script": "./ky1-2014-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2014-3": {
+    "examId": "ky1-2014-3",
+    "dataKey": "ky1-2014-3",
+    "title": "2014 考研英语一 · Text 3 · 科学奖项",
+    "script": "./ky1-2014-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2014-4": {
+    "examId": "ky1-2014-4",
+    "dataKey": "ky1-2014-4",
+    "title": "2014 考研英语一 · Text 4 · 通识教育与改革",
+    "script": "./ky1-2014-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2014-b": {
+    "examId": "ky1-2014-b",
+    "dataKey": "ky1-2014-b",
+    "title": "2014 考研英语一 · Part B · 段落排序 · 考古遗址的发现",
+    "script": "./ky1-2014-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2014-c": {
+    "examId": "ky1-2014-c",
+    "dataKey": "ky1-2014-c",
+    "title": "2014 考研英语一 · Part C · 英译汉 · 贝多芬与音乐表达",
+    "script": "./ky1-2014-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2013-1": {
+    "examId": "ky1-2013-1",
+    "dataKey": "ky1-2013-1",
+    "title": "2013 考研英语一 · Text 1 · 快时尚",
+    "script": "./ky1-2013-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2013-2": {
+    "examId": "ky1-2013-2",
+    "dataKey": "ky1-2013-2",
+    "title": "2013 考研英语一 · Text 2 · 网络广告与隐私",
+    "script": "./ky1-2013-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2013-3": {
+    "examId": "ky1-2013-3",
+    "dataKey": "ky1-2013-3",
+    "title": "2013 考研英语一 · Text 3 · 人类的未来",
+    "script": "./ky1-2013-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2013-4": {
+    "examId": "ky1-2013-4",
+    "dataKey": "ky1-2013-4",
+    "title": "2013 考研英语一 · Text 4 · 联邦与州的权限",
+    "script": "./ky1-2013-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2013-b": {
+    "examId": "ky1-2013-b",
+    "dataKey": "ky1-2013-b",
+    "title": "2013 考研英语一 · Part B · 七选五 · 社会科学与全球挑战",
+    "script": "./ky1-2013-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2013-c": {
+    "examId": "ky1-2013-c",
+    "dataKey": "ky1-2013-c",
+    "title": "2013 考研英语一 · Part C · 英译汉 · 无家者的花园",
+    "script": "./ky1-2013-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2012-1": {
+    "examId": "ky1-2012-1",
+    "dataKey": "ky1-2012-1",
+    "title": "2012 考研英语一 · Text 1 · 同伴压力",
+    "script": "./ky1-2012-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2012-2": {
+    "examId": "ky1-2012-2",
+    "dataKey": "ky1-2012-2",
+    "title": "2012 考研英语一 · Text 2 · 核电站的承诺",
+    "script": "./ky1-2012-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2012-3": {
+    "examId": "ky1-2012-3",
+    "dataKey": "ky1-2012-3",
+    "title": "2012 考研英语一 · Text 3 · 科学发现如何获得认可",
+    "script": "./ky1-2012-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2012-4": {
+    "examId": "ky1-2012-4",
+    "dataKey": "ky1-2012-4",
+    "title": "2012 考研英语一 · Text 4 · 公共部门工会",
+    "script": "./ky1-2012-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2012-b": {
+    "examId": "ky1-2012-b",
+    "dataKey": "ky1-2012-b",
+    "title": "2012 考研英语一 · Part B · 七选五 · 互联网与文化创造",
+    "script": "./ky1-2012-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2012-c": {
+    "examId": "ky1-2012-c",
+    "dataKey": "ky1-2012-c",
+    "title": "2012 考研英语一 · Part C · 英译汉 · 语言与文化的共性",
+    "script": "./ky1-2012-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2011-1": {
+    "examId": "ky1-2011-1",
+    "dataKey": "ky1-2011-1",
+    "title": "2011 考研英语一 · Text 1 · 古典乐团的挑战",
+    "script": "./ky1-2011-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2011-2": {
+    "examId": "ky1-2011-2",
+    "dataKey": "ky1-2011-2",
+    "title": "2011 考研英语一 · Text 2 · 高管离职潮",
+    "script": "./ky1-2011-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2011-3": {
+    "examId": "ky1-2011-3",
+    "dataKey": "ky1-2011-3",
+    "title": "2011 考研英语一 · Text 3 · 营销媒介的变化",
+    "script": "./ky1-2011-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2011-4": {
+    "examId": "ky1-2011-4",
+    "dataKey": "ky1-2011-4",
+    "title": "2011 考研英语一 · Text 4 · 名人与育儿观",
+    "script": "./ky1-2011-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2011-b": {
+    "examId": "ky1-2011-b",
+    "dataKey": "ky1-2011-b",
+    "title": "2011 考研英语一 · Part B · 段落排序 · 大学人文学科的专业化",
+    "script": "./ky1-2011-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2011-c": {
+    "examId": "ky1-2011-c",
+    "dataKey": "ky1-2011-c",
+    "title": "2011 考研英语一 · Part C · 英译汉 · 思想与自我掌控",
+    "script": "./ky1-2011-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
+      ]
+    }
+  },
+  "ky1-2010-1": {
+    "examId": "ky1-2010-1",
+    "dataKey": "ky1-2010-1",
+    "title": "2010 考研英语一 · Text 1 · 报纸艺术评论的变迁",
+    "script": "./ky1-2010-1.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2010-2": {
+    "examId": "ky1-2010-2",
+    "dataKey": "ky1-2010-2",
+    "title": "2010 考研英语一 · Text 2 · 商业方法专利",
+    "script": "./ky1-2010-2.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2010-3": {
+    "examId": "ky1-2010-3",
+    "dataKey": "ky1-2010-3",
+    "title": "2010 考研英语一 · Text 3 · 观念如何传播",
+    "script": "./ky1-2010-3.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2010-4": {
+    "examId": "ky1-2010-4",
+    "dataKey": "ky1-2010-4",
+    "title": "2010 考研英语一 · Text 4 · 银行与会计准则",
+    "script": "./ky1-2010-4.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2010-b": {
+    "examId": "ky1-2010-b",
+    "dataKey": "ky1-2010-b",
+    "title": "2010 考研英语一 · Part B · 段落排序 · 欧洲食品批发市场",
+    "script": "./ky1-2010-b.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "multiple-choice"
+    ],
+    "questionTypeDetails": {
+      "multiple-choice": [
+        "single_choice"
+      ]
+    }
+  },
+  "ky1-2010-c": {
+    "examId": "ky1-2010-c",
+    "dataKey": "ky1-2010-c",
+    "title": "2010 考研英语一 · Part C · 英译汉 · 生态保护与经济价值",
+    "script": "./ky1-2010-c.js",
+    "category": "考研英语一",
+    "hasHtml": true,
+    "hasPdf": false,
+    "sourceKind": "generated-reading",
+    "questionTypes": [
+      "short-answer"
+    ],
+    "questionTypeDetails": {
+      "short-answer": [
+        "short_answer"
       ]
     }
   }

@@ -1,21 +1,25 @@
-# IELTS Practice Enhanced · 个人改良版
+# IELTS Practice Enhanced V2.0 · 完整离线版
 
-这是 [Cherrygyh](https://github.com/Cherrygyh) 基于 [sallowayma-git/IELTS-practice](https://github.com/sallowayma-git/IELTS-practice) 整理的个人改良版，并非上游官方发布。改良说明更新于 **2026-11-03**。
+[下载 V2.0 完整版](https://github.com/Cherrygyh/IELTS-practice-enhanced/archive/refs/tags/v2.0.zip) · [版本说明](https://github.com/Cherrygyh/IELTS-practice-enhanced/releases/tag/v2.0) · [English](README.md)
 
-- 修复听力错题被误认作正确、统计始终显示满分的问题，并在证据完整时修正旧记录的显示。
-- 听力播放结束或提交评分后，可展开查看原文；原文标注“自动转写，可能有误”。
-- 在现有“练习记录”内加入背单词进度与复习历史，支持词表筛选、分页及备份；旧进度保留，详细历史从更新后开始记录。
-- 随仓库提供本地已有的 40 段听力音频、40 个听力分节、配套转写文本与阅读题库。项目目录内没有 PDF 文件。
+这是 [Cherrygyh](https://github.com/Cherrygyh) 基于 [IELTS Practice](https://github.com/sallowayma-git/IELTS-practice) 制作的个人版本，集成了 [TypeWords](https://github.com/zyronon/TypeWords) 的单词练习。V2.0 是本仓库的版本号。
 
-**使用：**点击 GitHub 的 **Code → Download ZIP**，解压后打开根目录 `index.html`。练习与背词记录保存在自己的浏览器中，不随仓库共享。
+**开始练习**　下载并完整解压 ZIP，用 Chrome 或 Edge 打开根目录的 `index.html`，允许弹出练习窗口。题库、音频和词库已随包提供，无需安装开发环境。
 
-**许可与来源：**代码沿用 [GPL v3](LICENSE)，词典保留原 [MIT 授权通知](assets/wordlists/ECDICT_LICENSE.txt)。资源按发布者确认的“均可二次转发”声明纳入，版权及来源说明见 [RESOURCE-NOTICE.md](RESOURCE-NOTICE.md)；第三方素材不因随代码发布而自动改用 GPL。
+| 入口 | 内容 |
+| --- | --- |
+| 题库浏览 → 考研英语一 | 2010—2026 年 Part A、B、C，共 102 篇、510 题。支持分题型筛选、计时、高亮、订正、原文定位和背题。英译汉对照参考译文自评。 |
+| 六级练习 | 246 个阅读单元、40 套含音频的听力和 70 篇翻译。各考次收录范围见[六级说明](CET6Practice/README.md)。 |
+| 背单词 | 194 个 TypeWords 词库可切换。阅读复盘时可以把高亮单词加入生词本，在练习记录查看背词进度与历史。 |
+| 雅思练习 | 保留阅读题库、40 段听力音频及对应原文。听力原文由本地音频自动转写，可能有误。 |
 
-查看 [完整改良与验证说明](ENHANCEMENTS.md) · [English](README.md)
+**升级前请先导出备份。** 练习记录和背词进度保存在浏览器中。切换目录、浏览器、设备或访问地址后，如果看不到原记录，请在设置中导入备份。例句朗读效果取决于系统提供的语音。
+
+[改良与验证说明](ENHANCEMENTS.md) · [资源来源与许可](RESOURCE-NOTICE.md) · [GPL v3](LICENSE) · [TypeWords 许可](TypeWords/LICENSE) · [ECDICT 许可](assets/wordlists/ECDICT_LICENSE.txt)
 
 ---
 
-以下保留上游项目的使用与开发说明；其中默认不附带本地听力资源的描述针对上游标准发行版。
+以下保留上游项目的使用与开发说明。上游版本号及默认打包规则仅描述上游发行版。
 
 # IELTS Atlas / IELTS Practice
 

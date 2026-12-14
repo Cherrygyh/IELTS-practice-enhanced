@@ -328,6 +328,11 @@
 
     async function loadReadingExamPayload(examId) {
         if (!examId) return null;
+        if (global.CET6View?.isCet6ExamId?.(examId)) {
+            await global.CET6View.ensureBankLoaded?.();
+        }
+        const cet6 = global.CET6View?.getReadingPayload(examId);
+        if (cet6) return cet6;
 
         const examRegistry = getExamRegistry();
         const manifest = (typeof window !== 'undefined' && window.__READING_EXAM_MANIFEST__) || global.__READING_EXAM_MANIFEST__ || {};
@@ -373,6 +378,11 @@
 
     async function resolveReadingArticle(examId, source) {
         if (source.kind === 'builtin' && source.id === 'default') {
+            if (global.CET6View?.isCet6ExamId?.(examId)) {
+                await global.CET6View.ensureBankLoaded?.();
+            }
+            const cet6 = global.CET6View?.getReadingPayload(examId);
+            if (cet6) return { exam: cet6.meta, sourceLabel: '六级题库', generatedKey: examId };
             return { exam: manifestEntryFor(examId) || {}, sourceLabel: '内置题库', generatedKey: examId };
         }
         if (source.kind !== 'imported') throw new Error('原题库来源不可用，已保存的生词仍可查看或导出');

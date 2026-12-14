@@ -1853,9 +1853,7 @@ async function run() {
         await moreHooks.handleVocabEntry({ preventDefault() {} });
 
         assert.strictEqual(navigatedTo, 'vocab');
-        assert.ok(!vocabView.hidden);
-        assert.ok(moreWindow.VocabSessionView._mounted);
-        assert.ok(navButton.classList.contains('active'));
+        assert.ok(!moreWindow.VocabSessionView._mounted, 'the app activates the vocabulary view');
     });
 
     await record('more view fallback without app', async () => {

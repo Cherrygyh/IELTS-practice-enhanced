@@ -125,6 +125,7 @@ window.__APP_INDEX_HTML_SNAPSHOT__ = `<!doctype html>
                 >
                     📚 题库浏览
                 </button>
+                <button class="nav-btn hero-nav__btn" type="button" data-view="cet6">📘 六级练习</button>
                 <button
                     class="nav-btn hero-nav__btn"
                     type="button"
@@ -147,6 +148,11 @@ window.__APP_INDEX_HTML_SNAPSHOT__ = `<!doctype html>
                     ⚙️ 设置
                 </button>
             </nav>
+
+            <section id="cet6-view" class="view hero-panel hero-section" aria-labelledby="cet6-title">
+                <div class="hero-panel__header"><h2 id="cet6-title" class="hero-panel__title">📘 六级练习</h2></div>
+                <div id="cet6-practice"></div>
+            </section>
 
             <!-- 总览页面 -->
             <div id="overview-view" class="view active hero-panel hero-section">
@@ -997,6 +1003,7 @@ window.__APP_INDEX_HTML_SNAPSHOT__ = `<!doctype html>
         <script src="js/bundles/core-foundation.bundle.js"></script>
 
         <!-- 工具库与基础视图 -->
+        <script src="CET6Practice/bank.js"></script>
         <script src="js/bundles/ui-shell.bundle.js"></script>
 
         <!-- 入口与懒加载代理 -->

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TypeWords 单词练习 · IELTS Atlas</title>
+    <script>
+    (function syncIeltsTheme() {
+        var allowed = { 'floral-bloom': 1, 'misty-mountain': 1, 'teal-ocean': 1, 'newjeans': 1, 'ascii-flower': 1 };
+        if (window.parent !== window) {
+            document.documentElement.classList.add('ielts-embedded');
+        }
+        function apply(name) {
+            var theme = allowed[name] ? name : 'floral-bloom';
+            document.documentElement.dataset.ieltsTheme = theme;
+        }
+        try {
+            var params = new URLSearchParams(location.search);
+            apply(params.get('bgTheme') || 'floral-bloom');
+        } catch (_) {
+            apply('floral-bloom');
+        }
+        window.addEventListener('message', function (event) {
+            if (event.source !== window.parent) return;
+            var data = event.data;
+            if (data && data.type === 'ielts-theme-sync' && typeof data.bgTheme === 'string') {
+                apply(data.bgTheme);
+            }
+        });
+    })();
+    </script>
+    <link rel="stylesheet" href="typewords.css">
+    <link rel="stylesheet" href="ielts-theme.css">
+</head>
+<body>
+    <div id="typewords"></div>
+    <script src="typewords.js"></script>
+</body>
+</html>

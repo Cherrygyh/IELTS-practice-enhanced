@@ -20,8 +20,8 @@ const sources = ['js/diagnostics/diagnosticContract.js', 'js/diagnostics/bootstr
     'js/diagnostics/diagnosticReporter.js', 'js/diagnostics/diagnosticExport.js', 'js/presentation/incident-center.js',
     'js/presentation/message-center.js', 'js/components/diagnosticSettingsPanel.js', 'js/presentation/app-actions.js'];
 const entry = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/<section class="hero-panel hero-section diagnostic-settings-panel">[\s\S]*?<\/section>/)[0];
-const styles = fs.readFileSync(path.join(root, 'css/main.css'), 'utf8')
-    .replace('@import url("./incident-center.css");', fs.readFileSync(path.join(root, 'css/incident-center.css'), 'utf8'));
+const styles = fs.readFileSync(path.join(root, 'css/incident-center.css'), 'utf8') + '\n'
+    + fs.readFileSync(path.join(root, 'css/main.css'), 'utf8').replace('@import url("./incident-center.css");', '');
 const html = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>Diagnostic settings fixture</title><style>' + styles
     + '</style><body><main style="max-width:960px;margin:auto;padding:16px"><h1>系统设置</h1>' + entry + '</main>'

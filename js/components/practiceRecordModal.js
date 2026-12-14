@@ -204,7 +204,9 @@ class PracticeRecordModal {
         const metadata = record.metadata || {};
         const examTitle = metadata.examTitle || record.title || record.examId || '\u672a\u77e5\u9898\u76ee';
         const category = record.category || metadata.category || '\u672a\u77e5\u5206\u7c7b';
-        const frequencyLabel = this.getFrequencyLabel(record);
+        const englishPart = this.getKaoyanPart(record);
+        const translation = englishPart === 'c';
+        const heading = englishPart ? examTitle : `${category} - ${this.getFrequencyLabel(record)} - ${examTitle}`;
         const startTimestamp = record.startTime || record.date;
         const formattedStart = this.formatDate(startTimestamp);
         const durationSeconds = this.resolveDuration(record);
@@ -243,7 +245,7 @@ class PracticeRecordModal {
                     <div class="modal-body">
                         <div class="record-summary">
                             <h4 class="record-summary-replay-trigger" role="button" tabindex="0" aria-label="打开该练习记录回放">
-                                ${this.escapeHtml(category)} - ${this.escapeHtml(frequencyLabel)} - ${this.escapeHtml(examTitle)}
+                                ${this.escapeHtml(heading)}
                             </h4>
                             <div class="record-meta">
                                 <div class="meta-item">
@@ -255,15 +257,15 @@ class PracticeRecordModal {
                                     <span class="meta-value">${this.escapeHtml(formattedDuration)}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">\u5f97\u5206\uff1a</span>
+                                    <span class="meta-label">${translation ? '自评得分' : '得分'}：</span>
                                     <span class="meta-value score-highlight">${this.escapeHtml(score)}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">\u51c6\u786e\u7387\uff1a</span>
+                                    <span class="meta-label">${translation ? '得分率' : '准确率'}：</span>
                                     <span class="meta-value">${accuracyPercent != null ? `${accuracyPercent}%` : '\u672a\u77e5'}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">\u9519\u9898\u6570\uff1a</span>
+                                    <span class="meta-label">${translation ? '已答未满分' : '错题数'}：</span>
                                     <span class="meta-value error-count">${incorrectCount}</span>
                                 </div>
                                 <div class="meta-item">
@@ -503,6 +505,10 @@ class PracticeRecordModal {
         return this.generateLegacyAnswerTableForSingle(preparedRecord);
     }
 
+    getKaoyanPart(record) {
+        return /^ky1-\d{4}-([1-4bc])$/.exec(record?.examId)?.[1];
+    }
+
     getNormalizedEntries(record) {
         const cache = this.displayRenderCache?.normalizedEntries;
         if (cache && record && typeof record === 'object' && cache.has(record)) {
@@ -511,7 +517,26 @@ class PracticeRecordModal {
         const entries = window.AnswerComparisonUtils && typeof window.AnswerComparisonUtils.getNormalizedEntries === 'function'
             ? window.AnswerComparisonUtils.getNormalizedEntries(record)
             : [];
-        const normalized = Array.isArray(entries) ? entries : [];
+        let normalized = Array.isArray(entries) ? entries : [];
+        const part = this.getKaoyanPart(record);
+        if (part) {
+            const offset = part === 'b' ? 40 : part === 'c' ? 45 : 15 + 5 * Number(part);
+            normalized = normalized.map(entry => {
+                const id = entry.canonicalKey;
+                const detail = record.scoreInfo?.details?.[id];
+                // The legacy score breakdown represents unanswered rows with a dash.
+                const answer = record.answers?.[id] ?? record.answerComparison?.[id]?.userAnswer ?? entry.userAnswer;
+                const hasUserAnswer = Boolean(answer && answer !== '-' && answer !== 'No Answer');
+                return {
+                    ...entry,
+                    displayNumber: String(offset + entry.questionNumber),
+                    hasUserAnswer,
+                    userAnswer: hasUserAnswer ? answer : '未作答',
+                    isCorrect: detail?.isCorrect ?? entry.isCorrect,
+                    translationScore: part === 'c' ? Number(detail?.partialCorrectCount) || 0 : null
+                };
+            });
+        }
         if (cache && record && typeof record === 'object') {
             cache.set(record, normalized);
         }
@@ -606,6 +631,7 @@ class PracticeRecordModal {
             return '<div class="answers-table-container"><p class="no-details">\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
         }
 
+        const translation = entries[0].translationScore != null;
         const rows = entries
             .map((entry) => {
                 const questionLabel = this.escapeHtml(entry.displayNumber || '');
@@ -615,7 +641,10 @@ class PracticeRecordModal {
                 let resultIcon = '\u2753';
                 let resultClass = 'unknown';
 
-                if (entry.isCorrect === true) {
+                if (translation) {
+                    resultIcon = `${entry.translationScore}/2`;
+                    resultClass = entry.translationScore === 2 ? 'correct' : entry.translationScore ? 'partial' : 'incorrect';
+                } else if (entry.isCorrect === true) {
                     resultIcon = '\u2705';
                     resultClass = 'correct';
                 } else if (entry.isCorrect === false) {
@@ -640,9 +669,9 @@ class PracticeRecordModal {
                     <thead>
                         <tr>
                             <th>\u9898\u53f7</th>
-                            <th>\u6b63\u786e\u7b54\u6848</th>
-                            <th>\u6211\u7684\u7b54\u6848</th>
-                            <th>\u5bf9\u9519</th>
+                            <th>${translation ? '参考译文' : '正确答案'}</th>
+                            <th>${translation ? '我的译文' : '我的答案'}</th>
+                            <th>${translation ? '自评' : '对错'}</th>
                         </tr>
                     </thead>
                     <tbody>

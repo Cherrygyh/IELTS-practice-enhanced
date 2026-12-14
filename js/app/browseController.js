@@ -144,7 +144,9 @@
                 ? 'default'
                 : mode;
             this.currentMode = nextMode;
-            this.activeFilter = isReadingMemorizeBrowseMode() ? 'reading' : 'all';
+            this.activeFilter = isReadingMemorizeBrowseMode()
+                ? (['cet6-reading', 'kaoyan-reading'].includes(this.activeFilter) ? this.activeFilter : 'reading')
+                : 'all';
 
             // 保存到全局状态
             this.saveMode();
@@ -254,17 +256,19 @@
 
         getVisibleFilters(config, examIndex = []) {
             const normalized = config || this.getCurrentModeConfig();
-            const filters = Array.isArray(normalized.filters) ? normalized.filters : [];
-            if (isReadingMemorizeBrowseMode()) {
-                return BROWSE_MODES.default.filters.filter((filter) => filter.type === 'reading');
+            const memorize = isReadingMemorizeBrowseMode();
+            const listening = hasActiveListeningLibrary(examIndex);
+            if (!memorize && normalized.id !== 'default' && !(isListeningMode(normalized.id) && !listening)) {
+                return (normalized.filters || []).slice();
             }
-            if (normalized.id === 'default' && !hasActiveListeningLibrary(examIndex)) {
-                return filters.filter((filter) => filter.type !== 'listening');
+            const filters = memorize ? [
+                { id: 'reading', label: '雅思阅读', type: 'reading' },
+                { id: 'cet6-reading', label: '六级阅读', type: 'cet6-reading' }
+            ] : BROWSE_MODES.default.filters.filter(filter => listening || filter.type !== 'listening');
+            if (examIndex.some(exam => exam?.category === '考研英语一' && exam.type === 'reading')) {
+                filters.push({ id: 'kaoyan-reading', label: '考研英语一', type: 'reading' });
             }
-            if (isListeningMode(normalized.id) && !hasActiveListeningLibrary(examIndex)) {
-                return BROWSE_MODES.default.filters.filter((filter) => filter.type !== 'listening');
-            }
-            return filters.slice();
+            return filters;
         }
 
         /**
@@ -527,7 +531,8 @@
             }
 
             if (isReadingMemorizeBrowseMode()) {
-                titleElement.textContent = '阅读背题选题';
+                titleElement.textContent = this.activeFilter === 'kaoyan-reading' ? '考研英语一背题'
+                    : (this.activeFilter === 'cet6-reading' ? '六级阅读背题' : '阅读背题选题');
                 return;
             }
 

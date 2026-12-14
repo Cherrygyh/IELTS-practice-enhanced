@@ -361,30 +361,116 @@
         `
     };
 
-    function createBackground(theme = 'misty-mountain') {
-        if (!THREE) {
-            document.body.classList.add('three-bg-fallback');
-            return null;
+    const nativeVertexShader = `
+        attribute vec2 aPosition;
+        varying vec2 vUv;
+        void main() {
+            vUv = aPosition * 0.5 + 0.5;
+            gl_Position = vec4(aPosition, 0.0, 1.0);
         }
-        if (!global.WebGLRenderingContext) {
-            document.body.classList.add('three-bg-fallback');
-            return null;
+    `;
+
+    function createNativeWebGLBackend(fragmentShader) {
+        if (typeof document.createElement !== 'function') return null;
+        const canvas = document.createElement('canvas');
+        const options = {
+            antialias: false,
+            alpha: false,
+            depth: false,
+            stencil: false,
+            preserveDrawingBuffer: true,
+            powerPreference: 'low-power'
+        };
+        const gl = canvas.getContext('webgl', options) || canvas.getContext('experimental-webgl', options);
+        if (!gl) return null;
+
+        function compile(type, source) {
+            const shader = gl.createShader(type);
+            if (!shader) throw new Error('WebGL shader creation failed');
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                const info = gl.getShaderInfoLog(shader) || 'shader compile error';
+                gl.deleteShader(shader);
+                throw new Error(info);
+            }
+            return shader;
         }
 
+        const vs = compile(gl.VERTEX_SHADER, nativeVertexShader);
+        let fs = null;
+        let program = null;
+        let buffer = null;
+        try {
+            fs = compile(gl.FRAGMENT_SHADER, fragmentShader);
+            program = gl.createProgram();
+            if (!program) throw new Error('WebGL program creation failed');
+            gl.attachShader(program, vs);
+            gl.attachShader(program, fs);
+            gl.linkProgram(program);
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                const info = gl.getProgramInfoLog(program) || 'program link error';
+                throw new Error(info);
+            }
+            buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const positionLoc = gl.getAttribLocation(program, 'aPosition');
+            if (positionLoc < 0) throw new Error('aPosition attribute unavailable');
+            gl.enableVertexAttribArray(positionLoc);
+            gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
+            gl.disable(gl.DEPTH_TEST);
+            gl.depthMask(false);
+            gl.clearColor(0xf5 / 255, 0xf6 / 255, 0xf8 / 255, 1);
+            gl.useProgram(program);
+        } catch (error) {
+            if (buffer) gl.deleteBuffer(buffer);
+            if (program) gl.deleteProgram(program);
+            if (fs) gl.deleteShader(fs);
+            gl.deleteShader(vs);
+            throw error;
+        }
+
+        const uTimeLoc = gl.getUniformLocation(program, 'uTime');
+        const uResolutionLoc = gl.getUniformLocation(program, 'uResolution');
+        let pixelWidth = 1;
+        let pixelHeight = 1;
+
+        return {
+            domElement: canvas,
+            renderer: { domElement: canvas, gl },
+            resize(width, height, ratio) {
+                pixelWidth = Math.max(1, Math.floor(width * ratio));
+                pixelHeight = Math.max(1, Math.floor(height * ratio));
+                canvas.width = pixelWidth;
+                canvas.height = pixelHeight;
+                gl.viewport(0, 0, pixelWidth, pixelHeight);
+            },
+            render(timeSeconds) {
+                gl.useProgram(program);
+                if (uTimeLoc !== null) gl.uniform1f(uTimeLoc, timeSeconds);
+                if (uResolutionLoc !== null) gl.uniform2f(uResolutionLoc, pixelWidth, pixelHeight);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            },
+            dispose() {
+                gl.deleteBuffer(buffer);
+                gl.deleteProgram(program);
+                gl.deleteShader(vs);
+                gl.deleteShader(fs);
+                const loseExt = typeof gl.getExtension === 'function' ? gl.getExtension('WEBGL_lose_context') : null;
+                if (loseExt && typeof loseExt.loseContext === 'function') loseExt.loseContext();
+            }
+        };
+    }
+
+    function createThreeBackend(fragmentShader) {
         const renderer = new THREE.WebGLRenderer({
             antialias: false,
             alpha: false,
             preserveDrawingBuffer: true,
             powerPreference: 'low-power'
         });
-        renderer.domElement.id = 'shui-three-bg';
-        renderer.domElement.setAttribute('aria-hidden', 'true');
         renderer.setClearColor(0xf5f6f8, 1);
-        
-        // Remove existing canvas if any
-        const existing = document.getElementById('shui-three-bg');
-        if (existing) existing.remove();
-        document.body.prepend(renderer.domElement);
 
         const scene = new THREE.Scene();
         const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -392,9 +478,6 @@
             uTime: { value: 0 },
             uResolution: { value: new THREE.Vector2(1, 1) }
         };
-        
-        const fragmentShader = shaders[theme] || shaders['misty-mountain'];
-
         const material = new THREE.ShaderMaterial({
             uniforms,
             vertexShader,
@@ -404,6 +487,49 @@
         });
         const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
         scene.add(mesh);
+
+        return {
+            domElement: renderer.domElement,
+            renderer,
+            resize(width, height, ratio) {
+                renderer.setPixelRatio(ratio);
+                renderer.setSize(width, height, false);
+                uniforms.uResolution.value.set(width * ratio, height * ratio);
+            },
+            render(timeSeconds) {
+                uniforms.uTime.value = timeSeconds;
+                renderer.render(scene, camera);
+            },
+            dispose() {
+                renderer.dispose();
+                material.dispose();
+                mesh.geometry.dispose();
+            }
+        };
+    }
+
+    function createBackground(theme = 'misty-mountain') {
+        if (!global.WebGLRenderingContext) {
+            document.body.classList.add('three-bg-fallback');
+            return null;
+        }
+
+        const fragmentShader = shaders[theme] || shaders['misty-mountain'];
+        const backend = THREE
+            ? createThreeBackend(fragmentShader)
+            : createNativeWebGLBackend(fragmentShader);
+        if (!backend) {
+            document.body.classList.add('three-bg-fallback');
+            return null;
+        }
+
+        backend.domElement.id = 'shui-three-bg';
+        backend.domElement.setAttribute('aria-hidden', 'true');
+
+        // Remove existing canvas if any
+        const existing = document.getElementById('shui-three-bg');
+        if (existing) existing.remove();
+        document.body.prepend(backend.domElement);
 
         let rafId = 0;
         let lastFrame = 0;
@@ -428,9 +554,7 @@
             const width = Math.max(1, global.innerWidth || 1);
             const height = Math.max(1, global.innerHeight || 1);
             const ratio = Math.min(global.devicePixelRatio || 1, 1.5);
-            renderer.setPixelRatio(ratio);
-            renderer.setSize(width, height, false);
-            uniforms.uResolution.value.set(width * ratio, height * ratio);
+            backend.resize(width, height, ratio);
             render(performance.now(), true);
         }
 
@@ -442,8 +566,7 @@
                 return;
             }
             lastFrame = now;
-            uniforms.uTime.value = (now - startedAt) / 1000;
-            renderer.render(scene, camera);
+            backend.render((now - startedAt) / 1000);
             if (!force) scheduleFrame();
         }
 
@@ -469,7 +592,7 @@
         document.body.classList.add('three-bg-active');
 
         return {
-            renderer,
+            renderer: backend.renderer,
             refresh: () => render(performance.now(), true),
             destroy() {
                 destroyed = true;
@@ -482,11 +605,9 @@
                 if (motionQuery && typeof motionQuery.removeEventListener === 'function') {
                     motionQuery.removeEventListener('change', handleVisibility);
                 }
-                renderer.dispose();
-                material.dispose();
-                mesh.geometry.dispose();
-                if (renderer.domElement.parentNode) {
-                    renderer.domElement.remove();
+                backend.dispose();
+                if (backend.domElement.parentNode) {
+                    backend.domElement.remove();
                 }
             }
         };

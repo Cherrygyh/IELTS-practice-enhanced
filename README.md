@@ -1,21 +1,23 @@
-# IELTS Practice Enhanced
+# IELTS Practice Enhanced V2.0
 
-A personal enhanced edition by [Cherrygyh](https://github.com/Cherrygyh), based on [sallowayma-git/IELTS-practice](https://github.com/sallowayma-git/IELTS-practice). This is not an official upstream release. Modification notice: **2026-11-03**.
+[简体中文](README.zh-CN.md) · [Download V2.0 for offline use](https://github.com/Cherrygyh/IELTS-practice-enhanced/archive/refs/tags/v2.0.zip) · [Release notes](https://github.com/Cherrygyh/IELTS-practice-enhanced/releases/tag/v2.0)
 
-- Fixes listening accuracy incorrectly showing 100%, with evidence-based correction of affected historical results.
-- Adds transcript review after audio playback ends or answers are submitted. Transcripts are automatically generated and may contain errors.
-- Integrates vocabulary progress and paginated review history into the existing Practice Records view. Existing progress is retained; detailed history starts after this update.
-- Includes 40 local listening audio files, 40 listening sections, their generated transcripts, and the existing reading question bank. No PDF files are present in this project directory.
+This personal edition by [Cherrygyh](https://github.com/Cherrygyh) builds on [IELTS Practice](https://github.com/sallowayma-git/IELTS-practice) and integrates [TypeWords](https://github.com/zyronon/TypeWords). The V2.0 label applies to this edition.
 
-**Use:** select **Code → Download ZIP**, extract the archive, and open the root `index.html`. Your practice data remains in your own browser and is not shared through this repository.
+Extract the entire ZIP and open `index.html` in Chrome or Edge. Allow practice windows to open. The offline data files are included. No Node.js or Python installation is needed to practice.
 
-Code retains [GPL v3](LICENSE); the dictionary retains its [MIT notice](assets/wordlists/ECDICT_LICENSE.txt). Resources are included based on the publisher's statement that they may be redistributed; see [RESOURCE-NOTICE.md](RESOURCE-NOTICE.md). Third-party materials do not automatically become GPL-licensed.
+- **English I** covers Parts A, B and C from 2010 through 2026. Choose a section in the library, practise under a timer, review the evidence or study with answers visible. Translations use a reference and self-assessment.
+- **CET-6** includes 246 reading units, 40 listening sets with audio and 70 translation exercises. See [coverage and gaps](CET6Practice/README.md).
+- **Vocabulary** offers 194 TypeWords lists, typing practice and review history. Add highlighted words to your notebook after reading.
+- **IELTS** retains the reading bank and 40 listening tracks. Automatic transcripts may contain errors.
 
-[改良与验证说明](ENHANCEMENTS.md) · [简体中文](README.zh-CN.md)
+Progress lives in your browser. Export a backup before moving to a different folder, browser, device or web address. Restore it from the app if your previous records are missing. Speech playback depends on the voices available on your system.
+
+[Changes and verification](ENHANCEMENTS.md) · [Resource credits](RESOURCE-NOTICE.md) · [GPL v3](LICENSE) · [TypeWords license](TypeWords/LICENSE) · [ECDICT notice](assets/wordlists/ECDICT_LICENSE.txt)
 
 ---
 
-The upstream usage and development documentation is preserved below. Its statements about omitted local listening resources describe the upstream standard distribution.
+The upstream documentation follows. Its version numbers and default packaging rules refer to the upstream project.
 
 # IELTS Atlas / IELTS Practice
 

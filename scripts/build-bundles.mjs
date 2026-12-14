@@ -57,6 +57,9 @@ const bundles = {
         'js/utils/practiceTimerPreferences.js',
         'js/components/practiceSettingsPanel.js',
         'js/components/libraryManagerPanel.js',
+        'js/runtime/dictionaryLoader.js',
+        'js/runtime/reviewHighlightDictionary.js',
+        'js/components/cet6View.js',
         'js/app/main-entry.js',
         'js/presentation/indexInteractions.js',
         'js/presentation/emojiIconizer.js'
@@ -221,7 +224,8 @@ const bundles = {
         'js/core/vocabStore.js',
         'js/app/vocabListSwitcher.js',
         'js/components/vocabDashboardCards.js',
-        'js/components/vocabSessionView.js'
+        'js/components/vocabSessionView.js',
+        'js/components/typeWordsView.js'
     ],
     'js/bundles/reading-tools.bundle.js': [
         'js/components/readingVocabContent.js',

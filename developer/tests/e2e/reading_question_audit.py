@@ -896,6 +896,12 @@ async def _audit_single_exam_ui(
                 })
 
         await frame.click("#submit-btn")
+        if dataset.get("meta", {}).get("selfAssessment") == "translation":
+            dialog = frame.locator(".translation-review[open]")
+            await dialog.wait_for()
+            for question_id in question_order:
+                await dialog.locator(f'select[name="{question_id}"]').select_option("2")
+            await dialog.locator('button[type="submit"]').click()
         await frame.wait_for_function(
             "() => { const el = document.getElementById('results'); return !!(el && el.style.display !== 'none' && el.querySelectorAll('tbody tr').length > 0); }",
             timeout=5000,

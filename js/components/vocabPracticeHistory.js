@@ -12,6 +12,7 @@
         'reading-highlights': '阅读高亮生词'
     };
     const QUALITY_NAMES = { easy: '熟悉', good: '认识', hard: '困难', wrong: '遗忘' };
+    const TYPEWORDS_MODES = { follow: '跟写', spell: '拼写', listen: '听写', identify: '自测', dictation: '默写' };
     let snapshot = null;
     let selectedList = null;
     let page = 0;
@@ -35,7 +36,8 @@
         Object.entries(collections || {}).forEach(([id, collection]) => {
             if (id === 'default') return;
             lists.push({ id, name: collection?.name || LIST_NAMES[id] || id,
-                words: Array.isArray(collection) ? collection : collection?.words });
+                words: Array.isArray(collection) ? collection : collection?.words,
+                totalWords: collection?.totalWords });
         });
         const reviews = (Array.isArray(history) ? history : [])
             .filter(row => row && Number.isFinite(timestamp(row.reviewedAt)))
@@ -48,13 +50,13 @@
         });
         const progress = lists.map(list => {
             const entries = (Array.isArray(list.words) ? list.words : []).filter(word => word && typeof word === 'object');
-            const learned = word => Number.isFinite(timestamp(word.lastReviewed))
+            const learned = word => word.typeWordsMastered === true || Number.isFinite(timestamp(word.lastReviewed))
                 || positive(word.correctCount) || positive(word.repetitions);
-            const total = entries.length;
+            const total = Number.isSafeInteger(list.totalWords) ? Math.max(entries.length, list.totalWords) : entries.length;
             const studied = entries.filter(learned).length;
             return { id: list.id, name: String(list.name), total, learned: studied,
-                mastered: entries.filter(word => positive(word.correctCount) && Number(word.correctCount) >= masteryCount).length,
-                due: entries.filter(word => learned(word) && Number.isFinite(timestamp(word.nextReview))
+                mastered: entries.filter(word => word.typeWordsMastered === true || (positive(word.correctCount) && Number(word.correctCount) >= masteryCount)).length,
+                due: entries.filter(word => word.typeWordsMastered !== true && learned(word) && Number.isFinite(timestamp(word.nextReview))
                     && timestamp(word.nextReview) <= nowTime).length,
                 today: reviews.filter(row => row.listId === list.id && new Date(row.reviewedAt).toDateString() === today).length,
                 percent: total ? Math.round(studied / total * 100) : 0 };
@@ -184,9 +186,11 @@
             const word = create('td'); word.appendChild(create('strong', '', row.word || '未命名单词'));
             if (row.meaning) word.appendChild(create('small', '', row.meaning));
             tr.appendChild(word);
-            tr.appendChild(create('td', '', row.listName));
+            const list = create('td', '', row.listName);
+            if (TYPEWORDS_MODES[row.typeWordsMode]) list.appendChild(create('small', '', 'TypeWords · ' + TYPEWORDS_MODES[row.typeWordsMode]));
+            tr.appendChild(list);
             tr.appendChild(create('td', '', QUALITY_NAMES[row.quality] || '未记录'));
-            const spelling = row.skipped ? '已跳过' : row.spellingCorrect === true ? '拼写正确'
+            const spelling = row.skipped ? '已跳过' : row.spellingCorrect === null && row.typeWordsMode === 'identify' ? '自测认识' : row.spellingCorrect === true ? '拼写正确'
                 : row.spellingCorrect === false ? `拼写有误（${Number(row.spellingAttempts) || 0} 次）` : '未记录';
             tr.appendChild(create('td', '', spelling)); body.appendChild(tr);
         });
@@ -222,7 +226,7 @@
             ]);
             if (request !== generation) return;
             snapshot = summarize({ words, collections, config, history });
-            if (selectedList === null) selectedList = config?.activeListId || 'default';
+            if (selectedList === null) selectedList = config?.typeWordsListId || config?.activeListId || 'default';
             if (selectedList !== 'all' && !snapshot.lists.some(list => list.id === selectedList)) selectedList = 'default';
             render(container);
         } catch (error) {

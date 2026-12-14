@@ -174,3 +174,65 @@ test('a theme selected before DOM readiness is not replaced by startup initializ
     assert.equal(h.attributes.get('data-bg-theme'), 'teal-ocean');
     assert.equal(h.frames.size, 1);
 });
+
+test('native WebGL1 backend renders, resizes, and disposes cleanly without THREE', async () => {
+    const frames = new Map();
+    const timers = new Map();
+    let frameId = 0;
+    let drawCalls = 0;
+    let disposed = 0;
+    let lostContext = 0;
+    const viewportCalls = [];
+    const gl = {
+        VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, COMPILE_STATUS: 3, LINK_STATUS: 4,
+        ARRAY_BUFFER: 5, STATIC_DRAW: 6, FLOAT: 7, DEPTH_TEST: 8, TRIANGLE_STRIP: 9,
+        createShader: () => ({}), shaderSource() {}, compileShader() {},
+        getShaderParameter: () => true, getShaderInfoLog: () => '',
+        deleteShader() { disposed++; },
+        createProgram: () => ({}), attachShader() {}, linkProgram() {},
+        getProgramParameter: () => true, getProgramInfoLog: () => '',
+        deleteProgram() { disposed++; },
+        createBuffer: () => ({}), bindBuffer() {}, bufferData() {},
+        deleteBuffer() { disposed++; },
+        getAttribLocation: () => 0, enableVertexAttribArray() {}, vertexAttribPointer() {},
+        disable() {}, depthMask() {}, clearColor() {}, useProgram() {},
+        getUniformLocation: () => ({}), uniform1f() {}, uniform2f() {},
+        viewport(x, y, w, h) { viewportCalls.push([w, h]); },
+        drawArrays() { drawCalls++; },
+        getExtension: () => ({ loseContext() { lostContext++; } })
+    };
+    const canvas = {
+        setAttribute() {},
+        getContext(kind) { return kind === 'webgl' ? gl : null; },
+        remove() { this.parentNode = null; }
+    };
+    const document = {
+        readyState: 'complete', hidden: false,
+        body: { classList: { add() {}, remove() {} }, setAttribute() {}, prepend(node) { node.parentNode = this; } },
+        createElement: (tag) => (tag === 'canvas' ? canvas : null),
+        querySelector: () => null, getElementById: () => null,
+        addEventListener() {}, removeEventListener() {}
+    };
+    const window = {
+        WebGLRenderingContext: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
+        matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+        requestAnimationFrame(fn) { const id = ++frameId; frames.set(id, fn); return id; },
+        cancelAnimationFrame: id => frames.delete(id),
+        setTimeout(fn) { const id = ++frameId; timers.set(id, fn); return id; },
+        clearTimeout: id => timers.delete(id),
+        addEventListener() {}, removeEventListener() {},
+        AppData: { ready: Promise.resolve(), preferences: { getThreeBackground: async () => 'floral-bloom', setThreeBackground: async () => {} } }
+    };
+    vm.runInNewContext(source, { window, document, performance: { now: () => 100 }, console, Float32Array });
+    await ready();
+    for (const fn of [...frames.values()]) { frames.clear(); fn(100); }
+    for (const fn of [...timers.values()]) { timers.clear(); fn(); }
+    assert.equal(drawCalls, 1);
+    assert.deepEqual(viewportCalls, [[800, 600]]);
+    assert.equal(canvas.id, 'shui-three-bg');
+    window.SHUIThreeBackground.refresh();
+    assert.equal(drawCalls, 2);
+    window.SHUIThreeBackground.destroy();
+    assert.equal(disposed, 4);
+    assert.equal(lostContext, 1);
+});

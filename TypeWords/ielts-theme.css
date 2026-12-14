@@ -1,0 +1,814 @@
+/* IELTS Atlas × TypeWords — HeroUI Liquid Glass Theme
+ * Visual styling layer only; preserves all TypeWords functionality and DOM semantics.
+ */
+
+:root {
+    --ielts-bar-height: 78px;
+    --toolbar-width: min(52rem, calc(100vw - 2.5rem));
+
+    /* IELTS Atlas Light Glass Palette (default: floral-bloom / misty-mountain / teal-ocean / newjeans) */
+    --atlas-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --atlas-accent: #536dcc;
+    --atlas-accent-alt: #6366f1;
+    --atlas-accent-gradient: linear-gradient(135deg, #6366f1 0%, #38bdf8 58%, #34d399 100%);
+    --atlas-accent-soft: rgba(83, 109, 204, 0.14);
+    --atlas-accent-ring: rgba(99, 102, 241, 0.28);
+
+    --atlas-nav-bg: rgba(255, 255, 255, 0.62);
+    --atlas-card-bg: rgba(255, 255, 255, 0.68);
+    --atlas-card-bg-strong: rgba(255, 255, 255, 0.84);
+    --atlas-control-bg: rgba(255, 255, 255, 0.72);
+    --atlas-control-hover: rgba(255, 255, 255, 0.94);
+    --atlas-surface-subtle: rgba(248, 250, 252, 0.68);
+    --atlas-glass-border: rgba(255, 255, 255, 0.74);
+    --atlas-line: rgba(148, 163, 184, 0.34);
+
+    --atlas-ink: #0f172a;
+    --atlas-ink-secondary: #334155;
+    --atlas-ink-muted: #64748b;
+    --atlas-correct: #15803d;
+    --atlas-wrong: #e11d48;
+
+    --atlas-nav-shadow:
+        0 12px 32px rgba(15, 23, 42, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.88),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+    --atlas-card-shadow:
+        0 20px 44px rgba(15, 23, 42, 0.09),
+        inset 0 1px 1px rgba(255, 255, 255, 0.82),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.16);
+    --atlas-control-shadow:
+        0 3px 10px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --atlas-blur: 26px;
+
+    /* Map TypeWords internal CSS tokens to IELTS Atlas palette */
+    --color-primary: transparent;
+    --color-primary2: var(--atlas-control-bg);
+    --color-second: var(--atlas-card-bg);
+    --color-third: var(--atlas-surface-subtle);
+    --color-fourth: rgba(226, 232, 240, 0.72);
+    --color-fifth: rgba(226, 232, 240, 0.88);
+    --color-card-bg: var(--atlas-card-bg-strong);
+    --color-card-active: rgba(238, 242, 255, 0.88);
+    --color-main-text: var(--atlas-ink);
+    --color-sub-text: var(--atlas-ink-muted);
+    --color-translate-main: var(--atlas-ink);
+    --color-translate-second: var(--atlas-ink-secondary);
+    --color-font-1: var(--atlas-ink);
+    --color-font-2: var(--atlas-ink-secondary);
+    --color-font-3: var(--atlas-ink-muted);
+    --color-line: var(--atlas-line);
+    --color-item-border: var(--atlas-line);
+    --color-input-bg: rgba(255, 255, 255, 0.88);
+    --color-input-border: rgba(148, 163, 184, 0.45);
+    --color-input-color: var(--atlas-ink);
+    --color-textarea-bg: rgba(255, 255, 255, 0.86);
+    --color-tooltip-bg: rgba(255, 255, 255, 0.94);
+    --color-select-bg: var(--atlas-accent);
+    --color-progress-bar: rgba(148, 163, 184, 0.28) !important;
+    --color-scrollbar: rgba(100, 116, 139, 0.36);
+    --bg-book: rgba(255, 255, 255, 0.82);
+    --book-border: rgba(148, 163, 184, 0.35);
+    --btn-primary: var(--atlas-accent);
+    --btn-primary-hover: var(--atlas-accent-alt);
+    --btn-primary-disabled: rgba(148, 163, 184, 0.65);
+    --btn-info: rgba(255, 255, 255, 0.85);
+    --btn-info-hover: rgba(255, 255, 255, 0.98);
+}
+
+/* Subtle per-theme accent tuning to harmonize with each outer IELTS Atlas background */
+html[data-ielts-theme="teal-ocean"] {
+    --atlas-accent: #0f766e;
+    --atlas-accent-alt: #0284c7;
+    --atlas-accent-gradient: linear-gradient(135deg, #0d9488 0%, #0ea5e9 100%);
+    --atlas-accent-soft: rgba(13, 148, 136, 0.14);
+    --atlas-accent-ring: rgba(13, 148, 136, 0.28);
+}
+
+html[data-ielts-theme="misty-mountain"] {
+    --atlas-accent: #3b5598;
+    --atlas-accent-alt: #6366f1;
+    --atlas-accent-gradient: linear-gradient(135deg, #435ea8 0%, #e07a5f 100%);
+}
+
+html[data-ielts-theme="newjeans"] {
+    --atlas-accent: #4f7df3;
+    --atlas-accent-alt: #60a5fa;
+    --atlas-accent-gradient: linear-gradient(135deg, #4f7df3 0%, #38bdf8 100%);
+}
+
+/* Dark Glassmorphism — matches IELTS Atlas "墨染字花 (ascii-flower)" & TypeWords dark mode */
+html[data-ielts-theme="ascii-flower"],
+html.dark {
+    --atlas-accent: #a5b4fc;
+    --atlas-accent-alt: #818cf8;
+    --atlas-accent-gradient: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
+    --atlas-accent-soft: rgba(165, 180, 252, 0.16);
+    --atlas-accent-ring: rgba(165, 180, 252, 0.32);
+
+    --atlas-nav-bg: rgba(24, 24, 28, 0.66);
+    --atlas-card-bg: rgba(22, 22, 26, 0.72);
+    --atlas-card-bg-strong: rgba(28, 28, 34, 0.9);
+    --atlas-control-bg: rgba(39, 39, 46, 0.68);
+    --atlas-control-hover: rgba(58, 58, 68, 0.85);
+    --atlas-surface-subtle: rgba(34, 34, 40, 0.74);
+    --atlas-glass-border: rgba(255, 255, 255, 0.14);
+    --atlas-line: rgba(255, 255, 255, 0.13);
+
+    --atlas-ink: #f4f4f5;
+    --atlas-ink-secondary: #d4d4d8;
+    --atlas-ink-muted: #a1a1aa;
+    --atlas-correct: #4ade80;
+    --atlas-wrong: #fb7185;
+
+    --atlas-nav-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    --atlas-card-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.46),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    --atlas-control-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    --color-primary: transparent;
+    --color-primary2: var(--atlas-control-bg);
+    --color-second: var(--atlas-card-bg);
+    --color-third: var(--atlas-surface-subtle);
+    --color-fourth: rgba(63, 63, 70, 0.76);
+    --color-fifth: rgba(82, 82, 91, 0.85);
+    --color-card-bg: var(--atlas-card-bg-strong);
+    --color-card-active: rgba(99, 102, 241, 0.24);
+    --color-main-text: var(--atlas-ink);
+    --color-sub-text: var(--atlas-ink-muted);
+    --color-translate-main: var(--atlas-ink);
+    --color-translate-second: var(--atlas-ink-secondary);
+    --color-font-1: var(--atlas-ink);
+    --color-font-2: var(--atlas-ink-secondary);
+    --color-font-3: var(--atlas-ink-muted);
+    --color-line: var(--atlas-line);
+    --color-item-border: var(--atlas-line);
+    --color-input-bg: rgba(39, 39, 46, 0.88);
+    --color-input-border: rgba(255, 255, 255, 0.18);
+    --color-input-color: var(--atlas-ink);
+    --color-textarea-bg: rgba(34, 34, 40, 0.88);
+    --color-tooltip-bg: rgba(28, 28, 34, 0.96);
+    --color-select-bg: var(--atlas-accent);
+    --color-progress-bar: rgba(255, 255, 255, 0.14) !important;
+    --color-scrollbar: rgba(161, 161, 170, 0.34);
+    --bg-book: rgba(34, 34, 40, 0.86);
+    --book-border: rgba(255, 255, 255, 0.14);
+    --btn-primary: #6366f1;
+    --btn-primary-hover: #818cf8;
+    --btn-info: rgba(39, 39, 46, 0.82);
+    --btn-info-hover: rgba(63, 63, 70, 0.92);
+}
+
+/* Base Canvas: transparent over live outer WebGL/theme background when embedded */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--atlas-font-sans);
+    color: var(--atlas-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html.ielts-embedded,
+html.ielts-embedded body {
+    background: transparent !important;
+}
+
+/* Standalone fallback background if opened directly outside IELTS Atlas */
+html:not(.ielts-embedded) body {
+    background: linear-gradient(135deg, #fce7d6 0%, #e6eefb 50%, #d9f3ef 100%);
+    min-height: 100vh;
+}
+
+html:not(.ielts-embedded)[data-ielts-theme="ascii-flower"] body,
+html:not(.ielts-embedded).dark body {
+    background: radial-gradient(circle at 20% 20%, #1e1e26 0%, #0d0d10 100%);
+}
+
+#typewords {
+    min-height: 100vh;
+    padding-top: var(--ielts-bar-height);
+    box-sizing: border-box;
+    background: transparent;
+}
+
+/* ============================================================================
+ * Floating Liquid-Glass Top Navigation Bar (mirrors IELTS Atlas .hero-nav)
+ * ========================================================================== */
+.ielts-bar {
+    position: fixed;
+    z-index: 990;
+    top: 12px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(1180px, calc(100vw - 28px));
+    min-height: 54px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--atlas-nav-bg);
+    border: 1px solid var(--atlas-glass-border);
+    box-shadow: var(--atlas-nav-shadow);
+    backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.ielts-bar__left,
+.ielts-bar__filters,
+.ielts-bar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ielts-bar__left,
+.ielts-bar__right {
+    flex-shrink: 0;
+}
+
+.ielts-bar__filters {
+    min-width: 0;
+}
+
+.ielts-bar strong {
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--atlas-ink);
+    padding: 0 4px;
+    white-space: nowrap;
+}
+
+.ielts-bar button,
+.ielts-bar select,
+.ielts-state button,
+.ielts-save-error button,
+.ielts-input-actions button,
+.ielts-collect-lookup {
+    font-family: var(--atlas-font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--atlas-ink);
+    background: var(--atlas-control-bg);
+    border: 1px solid var(--atlas-glass-border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: var(--atlas-control-shadow);
+    cursor: pointer;
+    transition: background 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.ielts-bar button:hover:not(:disabled),
+.ielts-bar select:hover:not(:disabled),
+.ielts-state button:hover:not(:disabled),
+.ielts-save-error button:hover:not(:disabled),
+.ielts-input-actions button:hover:not(:disabled),
+.ielts-collect-lookup:hover:not(:disabled) {
+    background: var(--atlas-control-hover);
+    border-color: var(--atlas-accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.ielts-bar :is(button, select):focus-visible,
+.ielts-state button:focus-visible,
+.library-picker :is(button, input):focus-visible {
+    outline: none;
+    border-color: var(--atlas-accent);
+    box-shadow: 0 0 0 3px var(--atlas-accent-ring);
+}
+
+.ielts-book-switch {
+    background: var(--atlas-accent-soft) !important;
+    border-color: color-mix(in srgb, var(--atlas-accent) 34%, var(--atlas-glass-border)) !important;
+    max-width: 19rem;
+}
+
+.ielts-book-switch:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--atlas-accent) 22%, var(--atlas-control-hover)) !important;
+}
+
+.ielts-bar select {
+    padding-right: 12px;
+}
+
+/* ============================================================================
+ * Main Practice Workspace — HeroUI Frosted-Glass Stage
+ * ========================================================================== */
+#PracticeArea {
+    background: transparent !important;
+}
+
+#PracticeArea .practice-wrapper {
+    background: transparent !important;
+}
+
+#PracticeArea .practice-word {
+    width: var(--toolbar-width);
+}
+
+/* Previous / Next word floating hint bar */
+#PracticeArea .practice-word > div > .fixed.top-4 {
+    top: calc(var(--ielts-bar-height) + 0.5rem) !important;
+}
+
+#PracticeArea .practice-word > div > .fixed.top-4 .center.gap-2.cursor-pointer {
+    background: var(--atlas-nav-bg);
+    border: 1px solid var(--atlas-glass-border);
+    border-radius: 999px;
+    padding: 6px 14px !important;
+    min-height: 36px !important;
+    box-shadow: var(--atlas-control-shadow);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    color: var(--atlas-ink-secondary);
+    transition: background 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+#PracticeArea .practice-word > div > .fixed.top-4 .center.gap-2.cursor-pointer:hover {
+    background: var(--atlas-control-hover);
+    color: var(--atlas-ink);
+    transform: translateY(-1px);
+}
+
+/* Central word & context glass card — cleanly bounded above the floating footer dock */
+#PracticeArea .typing-word {
+    margin: 2.85rem auto 0;
+    max-height: calc(100vh - var(--ielts-bar-height) - 10rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1.35rem, 2.6vw, 2.15rem) clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 26px;
+    background: var(--atlas-card-bg);
+    border: 1px solid var(--atlas-glass-border);
+    box-shadow: var(--atlas-card-shadow);
+    backdrop-filter: blur(var(--atlas-blur)) saturate(170%);
+    -webkit-backdrop-filter: blur(var(--atlas-blur)) saturate(170%);
+    color: var(--atlas-ink-secondary);
+    box-sizing: border-box;
+}
+
+#PracticeArea .typing-word > div > .mt-10 {
+    margin-top: 0.5rem !important;
+}
+
+#PracticeArea #word-wrap {
+    color: var(--atlas-ink);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#PracticeArea .typing-word .input,
+#PracticeArea .typing-word .right,
+#PracticeArea .typing-core .input,
+#PracticeArea .typing-core .right {
+    color: var(--atlas-correct) !important;
+}
+
+#PracticeArea .typing-word .wrong,
+#PracticeArea .typing-core .wrong {
+    color: var(--atlas-wrong) !important;
+}
+
+#PracticeArea .typing-word .phonetic {
+    color: var(--atlas-ink-muted);
+    font-size: 1.05rem;
+}
+
+/* Subtle section dividers inside word details (translations, sentences, phrases, etymology) */
+#PracticeArea .typing-word .sentence,
+#PracticeArea .typing-word .note-content {
+    color: var(--atlas-ink-secondary);
+    line-height: 1.65;
+}
+
+#PracticeArea .typing-word .clickable-word {
+    border-radius: 6px;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+#PracticeArea .typing-word .clickable-word:hover,
+.clickable-word:hover {
+    background-color: var(--atlas-accent-soft) !important;
+    color: var(--atlas-ink) !important;
+}
+
+/* Toast notifications & inline hint pills (e.g., "输入完成后按空格键继续") */
+.toast-container {
+    top: calc(var(--ielts-bar-height) + 10px) !important;
+}
+
+.message {
+    border-radius: 14px !important;
+    background: var(--atlas-control-bg) !important;
+    border: 1px solid var(--atlas-glass-border) !important;
+    color: var(--atlas-ink-secondary) !important;
+    box-shadow: var(--atlas-control-shadow) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.message.info {
+    background: var(--atlas-surface-subtle) !important;
+    border-color: var(--atlas-line) !important;
+    color: var(--atlas-ink-secondary) !important;
+}
+
+.message.success {
+    background: rgba(240, 253, 244, 0.92) !important;
+    border-color: rgba(34, 197, 94, 0.45) !important;
+    color: #15803d !important;
+}
+
+.message.warning {
+    background: rgba(255, 251, 235, 0.92) !important;
+    border-color: rgba(245, 158, 11, 0.45) !important;
+    color: #b45309 !important;
+}
+
+.message.error {
+    background: rgba(254, 242, 242, 0.92) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    color: #b91c1c !important;
+}
+
+html[data-ielts-theme="ascii-flower"] .message.info,
+html.dark .message.info {
+    background: rgba(39, 39, 46, 0.82) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #d4d4d8 !important;
+}
+
+html[data-ielts-theme="ascii-flower"] .message.success,
+html.dark .message.success {
+    background: rgba(20, 83, 45, 0.72) !important;
+    border-color: rgba(74, 222, 128, 0.35) !important;
+    color: #bbf7d0 !important;
+}
+
+html[data-ielts-theme="ascii-flower"] .message.warning,
+html.dark .message.warning {
+    background: rgba(120, 53, 15, 0.72) !important;
+    border-color: rgba(251, 191, 36, 0.35) !important;
+    color: #fde68a !important;
+}
+
+html[data-ielts-theme="ascii-flower"] .message.error,
+html.dark .message.error {
+    background: rgba(127, 29, 29, 0.72) !important;
+    border-color: rgba(251, 113, 133, 0.35) !important;
+    color: #fecdd3 !important;
+}
+
+/* ============================================================================
+ * Floating Glass Footer Dock & Gradient Progress Bar
+ * ========================================================================== */
+.footer-wrap {
+    padding-bottom: 6px;
+}
+
+.footer .bottom {
+    border-radius: 22px !important;
+    background: var(--atlas-nav-bg) !important;
+    border: 1px solid var(--atlas-glass-border) !important;
+    box-shadow: var(--atlas-nav-shadow) !important;
+    backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    padding: 0.65rem 1.1rem !important;
+}
+
+.footer .bottom .stat .row {
+    color: var(--atlas-ink-muted) !important;
+}
+
+.footer .bottom .stat .row .num,
+.footer .bottom .stat .row strong {
+    color: var(--atlas-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-bar {
+    background-color: var(--color-progress-bar) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.progress-bar .progress-bar-inner {
+    background: var(--atlas-accent-gradient) !important;
+    border-radius: 999px !important;
+}
+
+/* Icon hover polish inside footer & word controls */
+.icon-wrapper,
+.footer button,
+.footer .base-icon {
+    border-radius: 12px;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+/* ============================================================================
+ * Side Word-List Panel, Cards, Modals, Statistics & Mini-Modals
+ * ========================================================================== */
+.panel-wrap {
+    top: calc(var(--ielts-bar-height) + 0.5rem) !important;
+    height: calc(100vh - var(--ielts-bar-height) - 1.25rem) !important;
+}
+
+.panel {
+    background: var(--atlas-card-bg-strong) !important;
+    border: 1px solid var(--atlas-glass-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--atlas-card-shadow) !important;
+    backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+}
+
+.common-list-item {
+    background: var(--atlas-surface-subtle) !important;
+    border: 1px solid transparent;
+    border-radius: 14px !important;
+    padding: 0.6rem 0.75rem !important;
+    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.common-list-item:hover {
+    background: var(--atlas-control-hover) !important;
+    border-color: var(--atlas-line);
+}
+
+.card-white,
+.modal-root .window,
+.mini-modal {
+    background: var(--atlas-card-bg-strong) !important;
+    border: 1px solid var(--atlas-glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--atlas-card-shadow) !important;
+    backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--atlas-blur)) saturate(175%);
+    color: var(--atlas-ink);
+}
+
+.modal-root .modal-mask {
+    background: rgba(15, 23, 42, 0.36) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* Buttons inside TypeWords (Statistics, Settings, Confirmations) */
+.base-button {
+    border-radius: 999px !important;
+    font-family: var(--atlas-font-sans) !important;
+    font-weight: 600 !important;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease !important;
+}
+
+.base-button:hover:not(.disabled) {
+    transform: translateY(-1px);
+}
+
+/* Empty / Loading / Error / Mastered List State Card */
+.ielts-state {
+    margin: 2.5rem auto !important;
+    max-width: min(44rem, calc(100vw - 2rem)) !important;
+    padding: clamp(1.5rem, 3vw, 2.25rem) !important;
+    border-radius: 26px;
+    background: var(--atlas-card-bg);
+    border: 1px solid var(--atlas-glass-border);
+    box-shadow: var(--atlas-card-shadow);
+    backdrop-filter: blur(var(--atlas-blur)) saturate(170%);
+    -webkit-backdrop-filter: blur(var(--atlas-blur)) saturate(170%);
+    color: var(--atlas-ink);
+}
+
+.ielts-state h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    color: var(--atlas-ink);
+}
+
+.ielts-mastered li {
+    padding: 12px 14px !important;
+    margin-bottom: 8px;
+    border: 1px solid var(--atlas-line) !important;
+    border-radius: 14px;
+    background: var(--atlas-surface-subtle);
+}
+
+.ielts-save-error {
+    max-width: min(40rem, calc(100vw - 2rem));
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(254, 226, 226, 0.85);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    color: #9f1239;
+    font-weight: 600;
+}
+
+html[data-ielts-theme="ascii-flower"] .ielts-save-error,
+html.dark .ielts-save-error {
+    background: rgba(136, 19, 55, 0.55);
+    color: #fecdd3;
+}
+
+/* ============================================================================
+ * Library Picker Dialog — Matches IELTS Atlas Modals & Segmented Controls
+ * ========================================================================== */
+dialog.library-picker {
+    border-radius: 26px !important;
+    padding: 1.5rem !important;
+    background: var(--atlas-card-bg-strong) !important;
+    border: 1px solid var(--atlas-glass-border) !important;
+    box-shadow: var(--atlas-card-shadow) !important;
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    color: var(--atlas-ink) !important;
+}
+
+dialog.library-picker::backdrop {
+    background: rgba(15, 23, 42, 0.42) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+dialog.library-picker h2 {
+    font-size: 1.25rem !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.015em;
+    color: var(--atlas-ink);
+}
+
+dialog.library-picker input[type="search"] {
+    border-radius: 999px !important;
+    padding: 0.65rem 1.1rem !important;
+    background: var(--atlas-control-bg) !important;
+    border: 1px solid var(--atlas-line) !important;
+    color: var(--atlas-ink) !important;
+    font-family: var(--atlas-font-sans);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+dialog.library-picker input[type="search"]:focus {
+    background: var(--atlas-control-hover) !important;
+    border-color: var(--atlas-accent) !important;
+    box-shadow: 0 0 0 3px var(--atlas-accent-ring);
+}
+
+dialog.library-picker .library-close,
+dialog.library-picker nav button {
+    border-radius: 999px !important;
+    padding: 0.45rem 0.95rem !important;
+    background: var(--atlas-control-bg) !important;
+    border: 1px solid var(--atlas-line) !important;
+    color: var(--atlas-ink-secondary) !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+dialog.library-picker .library-close:hover:not(:disabled),
+dialog.library-picker nav button:hover {
+    background: var(--atlas-control-hover) !important;
+    color: var(--atlas-ink) !important;
+    transform: translateY(-1px);
+}
+
+dialog.library-picker nav button[aria-pressed="true"] {
+    background: var(--atlas-accent-gradient) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+}
+
+dialog.library-picker .library-local {
+    border-radius: 16px !important;
+    padding: 0.85rem 1rem !important;
+    background: var(--atlas-surface-subtle) !important;
+    border: 1px solid var(--atlas-line) !important;
+    font-weight: 600;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+dialog.library-picker .library-choice:hover:not(:disabled) .library-local,
+dialog.library-picker .library-choice:hover:not(:disabled) .book {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+dialog.library-picker .book {
+    border-radius: 16px !important;
+    border: 1px solid var(--book-border) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease !important;
+}
+
+dialog.library-picker .library-choice[aria-current="true"] .book,
+dialog.library-picker .library-choice[aria-current="true"] .library-local {
+    border-color: var(--atlas-accent) !important;
+    box-shadow: 0 0 0 2px var(--atlas-accent-ring), 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+dialog.library-picker .library-choice small {
+    color: var(--atlas-ink-muted);
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+/* ============================================================================
+ * Sleek Scrollbars & Responsive Mobile Layout
+ * ========================================================================== */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar);
+    border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+    :root {
+        --ielts-bar-height: 118px;
+        --toolbar-width: calc(100vw - 1.2rem);
+    }
+
+    .ielts-bar {
+        top: 8px;
+        width: calc(100vw - 16px);
+        border-radius: 20px;
+        padding: 8px 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .ielts-bar__filters {
+        flex: 1 1 100%;
+        order: 2;
+    }
+
+    .ielts-bar button,
+    .ielts-bar select {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+    }
+
+    #PracticeArea .typing-word {
+        margin: 2.35rem auto 0;
+        max-height: calc(100vh - var(--ielts-bar-height) - 9.25rem);
+        padding: 1.15rem 1rem;
+        border-radius: 20px;
+    }
+
+    .footer .bottom {
+        border-radius: 18px !important;
+        padding: 0.5rem 0.75rem !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .ielts-bar,
+    #PracticeArea .typing-word,
+    #PracticeArea .practice-word > div > .fixed.top-4 .center.gap-2.cursor-pointer,
+    .footer .bottom,
+    .panel,
+    .card-white,
+    .modal-root .window,
+    .mini-modal,
+    .ielts-state,
+    dialog.library-picker {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    :root {
+        --atlas-nav-bg: rgba(255, 255, 255, 0.96);
+        --atlas-card-bg: rgba(255, 255, 255, 0.96);
+        --atlas-card-bg-strong: #ffffff;
+    }
+
+    html[data-ielts-theme="ascii-flower"],
+    html.dark {
+        --atlas-nav-bg: #18181c;
+        --atlas-card-bg: #18181c;
+        --atlas-card-bg-strong: #1c1c22;
+    }
+}

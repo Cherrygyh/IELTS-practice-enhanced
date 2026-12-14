@@ -2551,7 +2551,7 @@ class ExamSystemApp {
             const initialView = urlView || 'overview';
             this.navigateToView(initialView);
         },
-        navigateToView(viewName) {
+        navigateToView(viewName, viewOptions) {
             const navigationIntentGeneration = ++this._navigationIntentGeneration;
             let sharedNavigationIntentGeneration = null;
             if (typeof window.__markAppNavigationIntent === 'function') {
@@ -2591,7 +2591,7 @@ class ExamSystemApp {
                 url.searchParams.set('view', viewName);
                 window.history.replaceState({}, '', url);
                 const activate = () => this.onViewActivated(
-                    viewName, navigationIntentGeneration, sharedNavigationIntentGeneration
+                    viewName, navigationIntentGeneration, sharedNavigationIntentGeneration, viewOptions
                 );
                 if (window.AppEntry && typeof window.AppEntry.scheduleViewActivation === 'function') {
                     const pendingActivation = { viewName, navigationIntentGeneration };
@@ -2613,7 +2613,8 @@ class ExamSystemApp {
             navigationIntentGeneration = this._navigationIntentGeneration,
             sharedNavigationIntentGeneration = (typeof window.__getAppNavigationIntentGeneration === 'function'
                 ? window.__getAppNavigationIntentGeneration()
-                : null)
+                : null),
+            viewOptions
         ) {
             switch (viewName) {
                 case 'overview':
@@ -2784,6 +2785,23 @@ class ExamSystemApp {
                             console.warn('[App] 激活更多视图时加载工具模块失败:', error);
                         });
                     break;
+                case 'cet6':
+                    return Promise.resolve(window.CET6View?.activate?.())
+                        .catch((error) => {
+                            console.warn('[App] 激活六级视图失败:', error);
+                        });
+                case 'vocab':
+                    return Promise.resolve(window.AppLazyLoader?.ensureGroup('vocabulary-tools'))
+                        .then(() => {
+                            if (this.currentView !== 'vocab' || navigationIntentGeneration !== this._navigationIntentGeneration) return;
+                            const view = document.getElementById('vocab-view');
+                            if (!view || view.classList.contains('typewords-active')) return;
+                            window.TypeWordsView?.mount(view, viewOptions);
+                        })
+                        .catch((error) => {
+                            console.warn('[App] 打开 TypeWords 失败:', error);
+                            window.showMessage?.('单词练习加载失败，请重试', 'warning');
+                        });
                 case 'bookshelf':
                     Promise.resolve()
                         .then(() => {

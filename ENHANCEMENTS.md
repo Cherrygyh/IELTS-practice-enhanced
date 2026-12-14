@@ -1,4 +1,15 @@
-# 个人改良版说明
+# V2.0 · 2026-12-14
+
+- 在题库浏览中选择考研英语一。Part A 和 Part B 自动判分。Part C 交卷时暂停计时，逐句查看自己的译文、参考译文和翻译要点，每题自评 0 至 2 分。练习记录保留得分与原答案，背题不会写入正式成绩。
+- [六级练习](CET6Practice/README.md)加入计时、高亮、答案定位和历史复盘。复盘中可将高亮单词加入生词本。
+- [TypeWords](developer/typewords/README.md)提供键入练习与词库切换。原雅思词表保留进度，各词库的学习记录单独保存。
+- 本版本以 GitHub 标签 v2.0 对应的完整 ZIP 为离线分发包。下载后保留目录结构，直接打开 index.html。开发者可用 node scripts/build-bundles.mjs --check 核验构建产物。
+
+## V2.0 验证
+
+发布副本通过构建一致性检查、数据重置、套题、单篇阅读、考研英语一、六级阅读复盘和 TypeWords 集成测试。阅读审查覆盖 344 篇数据和 111 个页面流程。静态套件通过 135/139 项，未通过项为首页 CSS 清单、数据架构入口、E2E 快照脚本清单和听力静态桥接覆盖检查。
+
+# 2026-11-03 初版记录
 
 修改日期：2026-11-03。发布者：Cherrygyh。基于 [sallowayma-git/IELTS-practice](https://github.com/sallowayma-git/IELTS-practice) 的本地版本，保留原作者与 GPL v3 许可。
 

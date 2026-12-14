@@ -3782,7 +3782,13 @@ class VirtualScroller {
         }
         actions.appendChild(startBtn);
 
-        if (actionConfig.includePdfButton) {
+        if (actionConfig.includePdfButton && exam.category === '考研英语一') {
+            actions.appendChild(this._createElement('button', {
+                className: 'btn btn-secondary exam-item-action-btn',
+                dataset: { action: 'reading-memorize-select', examId: exam.id },
+                type: 'button'
+            }, '背题'));
+        } else if (actionConfig.includePdfButton) {
             var pdfBtn = this._createElement('button', {
                 className: 'btn btn-secondary exam-item-action-btn',
                 dataset: { action: 'pdf', examId: exam.id },
@@ -5359,6 +5365,10 @@ class VirtualScroller {
         return { activeCategory: 'all', activeExamType: 'all' };
     }
 
+    function kaoyanPart(exam) {
+        return /-([bc])$/.exec(exam.id)?.[1] || 'a';
+    }
+
     function filterExamsWithLegacyFallback(exams, state) {
         const inputList = Array.isArray(exams) ? exams : [];
         const safeState = state && typeof state === 'object' ? state : {};
@@ -5380,11 +5390,10 @@ class VirtualScroller {
         const preferredMap = safeState.preferredFirstExamByCategory && typeof safeState.preferredFirstExamByCategory === 'object'
             ? safeState.preferredFirstExamByCategory
             : preferredFirstExamByCategory;
-        let list = inputList.slice();
-
-        if (activeExamType !== 'all') {
-            list = list.filter(exam => exam.type === activeExamType);
-        }
+        const ieltsOnly = activeExamType === 'reading' && activeCategory === 'all' && isReadingMemorizeBrowseMode();
+        let list = activeExamType === 'all' ? inputList.slice() : inputList.filter(exam =>
+            exam.type === activeExamType && !(ieltsOnly && exam.category === '考研英语一')
+        );
         if (activeCategory !== 'all') {
             const filteredByCategory = list.filter(exam => exam.category === activeCategory);
             if (filteredByCategory.length > 0 || !basePathFilter) {
@@ -5395,6 +5404,10 @@ class VirtualScroller {
             list = list.filter((exam) => typeof exam?.path === 'string' && exam.path.includes(basePathFilter));
         }
 
+        if (activeCategory === '考研英语一') {
+            const part = global.document?.getElementById('kaoyan-part-filter')?.value;
+            if (part) list = list.filter(exam => kaoyanPart(exam) === part);
+        }
         if (activeCategory !== 'all' && activeExamType !== 'all') {
             const key = `${activeCategory}_${activeExamType}`;
             const preferred = preferredMap[key];
@@ -5414,7 +5427,7 @@ class VirtualScroller {
             }
         }
 
-        return applyBrowsePostFilters(list, sortMode, frequencyFilter);
+        return applyBrowsePostFilters(list, sortMode, activeCategory === '考研英语一' ? 'all' : frequencyFilter);
     }
 
     function formatFrequencyLabel(frequency) {
@@ -5451,6 +5464,20 @@ class VirtualScroller {
 
     if (typeof global.formatExamMetaText !== 'function') {
         global.formatExamMetaText = function formatExamMetaText(exam) {
+            if (exam?.category === '考研英语一') {
+                const part = kaoyanPart(exam);
+                if (part === 'b') return '阅读理解 Part B · 41–45 题 · 新题型';
+                if (part === 'c') return '阅读理解 Part C · 46–50 题 · 翻译自评';
+                return '阅读理解 Part A · 5 题 · 单项选择';
+            }
+            if (exam && exam.isCet6Reading) {
+                return [
+                    exam.year ? `${exam.year} 年` : '',
+                    '六级阅读',
+                    exam.questionCount ? `${exam.questionCount} 题` : '',
+                    exam.savedScoreText || ''
+                ].filter(Boolean).join(' · ');
+            }
             const parts = [];
             if (exam && typeof exam.sequenceNumber === 'number') {
                 parts.push(String(exam.sequenceNumber));
@@ -5553,15 +5580,20 @@ class VirtualScroller {
     }
 
     function isReadingMemorizeExam(exam) {
+        if (!exam || !exam.id) {
+            return false;
+        }
+        if (exam.isCet6Reading === true
+            || exam.sourceKind === 'cet6-reading'
+            || (global.CET6View && typeof global.CET6View.isCet6ExamId === 'function' && global.CET6View.isCet6ExamId(exam.id))) {
+            return true;
+        }
         if (global.isReadingMemorizeCandidate && global.isReadingMemorizeCandidate !== isReadingMemorizeExam) {
             try {
                 return global.isReadingMemorizeCandidate(exam) === true;
             } catch (_) {
                 // fallback below
             }
-        }
-        if (!exam || !exam.id) {
-            return false;
         }
         if (exam.type && String(exam.type).toLowerCase() === 'listening') {
             return false;
@@ -5582,6 +5614,13 @@ class VirtualScroller {
     }
 
     async function launchReadingMemorizeExam(examId, examIndex = null) {
+        if (global.CET6View
+            && typeof global.CET6View.isCet6ExamId === 'function'
+            && global.CET6View.isCet6ExamId(examId)
+            && typeof global.CET6View.openMemorize === 'function') {
+            global.CET6View.openMemorize(examId, { returnTo: 'browse-memorize' });
+            return;
+        }
         const list = Array.isArray(examIndex)
             ? examIndex
             : await global.resolveActiveLibraryIndex();
@@ -6048,17 +6087,20 @@ class VirtualScroller {
         const normalizedFilter = normalizeUnavailableListeningFilter(activeCategory, activeExamType, examIndexSnapshot);
         activeCategory = normalizedFilter.activeCategory;
         activeExamType = normalizedFilter.activeExamType;
+        const cet6MemorizeActive = memorizeSelectionActive
+            && (activeExamType === 'cet6-reading'
+                || (global.browseController && global.browseController.activeFilter === 'cet6-reading'));
         if (memorizeSelectionActive) {
-            activeCategory = 'all';
-            activeExamType = 'reading';
+            if (activeCategory !== '考研英语一' || cet6MemorizeActive) activeCategory = 'all';
+            activeExamType = cet6MemorizeActive ? 'cet6-reading' : 'reading';
             global.__browseFilterMode = 'default';
             global.__browsePath = null;
             if (global.browseController) {
                 global.browseController.currentMode = 'default';
-                global.browseController.activeFilter = 'reading';
+                global.browseController.activeFilter = activeCategory === '考研英语一' ? 'kaoyan-reading' : activeExamType;
             }
             if (typeof global.setBrowseFilterState === 'function') {
-                global.setBrowseFilterState('all', 'reading');
+                global.setBrowseFilterState(activeCategory, activeExamType);
             }
         }
 
@@ -6069,19 +6111,44 @@ class VirtualScroller {
             ? global.__browsePath.trim()
             : null;
 
-        let examsToShow = filterExamsWithLegacyFallback(examIndexSnapshot, {
-            activeCategory,
-            activeExamType,
-            browseFilterMode: global.__browseFilterMode,
-            basePathFilter,
-            browsePath: global.__browsePath,
-            sortMode: global.__browseSortMode,
-            preferredFirstExamByCategory
-        });
-        if (memorizeSelectionActive) {
-            examsToShow = filterReadingMemorizeExams(examsToShow);
+        let examsToShow;
+        if (cet6MemorizeActive) {
+            examsToShow = global.CET6View && typeof global.CET6View.getReadingMemorizeCatalog === 'function'
+                ? global.CET6View.getReadingMemorizeCatalog()
+                : [];
+            if (!examsToShow.length && global.CET6View && typeof global.CET6View.ensureBankLoaded === 'function') {
+                Promise.all([
+                    global.CET6View.ensureBankLoaded(),
+                    typeof global.CET6View.refreshReadingRecords === 'function'
+                        ? global.CET6View.refreshReadingRecords()
+                        : Promise.resolve()
+                ]).then(() => {
+                    const stillCet6Memorize = isReadingMemorizeBrowseMode()
+                        && ((global.browseController && global.browseController.activeFilter === 'cet6-reading')
+                            || (typeof global.getCurrentExamType === 'function' && global.getCurrentExamType() === 'cet6-reading'));
+                    if (stillCet6Memorize && global.CET6View.getReadingMemorizeCatalog().length) {
+                        loadExamList(examIndexSnapshot);
+                    }
+                }).catch(() => {});
+            }
             if (typeof global.setBrowseTitle === 'function') {
-                global.setBrowseTitle('阅读背题选题');
+                global.setBrowseTitle('六级阅读背题');
+            }
+        } else {
+            examsToShow = filterExamsWithLegacyFallback(examIndexSnapshot, {
+                activeCategory,
+                activeExamType,
+                browseFilterMode: global.__browseFilterMode,
+                basePathFilter,
+                browsePath: global.__browsePath,
+                sortMode: global.__browseSortMode,
+                preferredFirstExamByCategory
+            });
+            if (memorizeSelectionActive) {
+                examsToShow = filterReadingMemorizeExams(examsToShow);
+                if (typeof global.setBrowseTitle === 'function') {
+                    global.setBrowseTitle(activeCategory === '考研英语一' ? '考研英语一背题' : '阅读背题选题');
+                }
             }
         }
         const customSuiteDraft = getCustomSuiteDraft();
@@ -6920,11 +6987,11 @@ class VirtualScroller {
         const pdfBtn = document.createElement('button');
         pdfBtn.className = 'btn btn-outline exam-item-action-btn';
         pdfBtn.type = 'button';
-        pdfBtn.dataset.action = 'pdf';
+        pdfBtn.dataset.action = exam.category === '考研英语一' ? 'reading-memorize-select' : 'pdf';
         if (exam.id) {
             pdfBtn.dataset.examId = exam.id;
         }
-        pdfBtn.textContent = 'PDF';
+        pdfBtn.textContent = exam.category === '考研英语一' ? '背题' : 'PDF';
         if (isSelecting) {
             pdfBtn.disabled = true;
             pdfBtn.setAttribute('aria-disabled', 'true');
@@ -13589,6 +13656,10 @@ class VirtualScroller {
         },
 
         async openPracticeRecordReplay(record) {
+            if (window.CET6View?.isCet6Record?.(record)) {
+                await window.CET6View.ensureBankLoaded?.();
+            }
+            if (window.CET6View?.openReview?.(record)) return;
             const session = this._buildReviewSession(record);
             if (!session) {
                 throw new Error('该练习记录缺少可回放的题目映射');
@@ -15777,7 +15848,9 @@ class VirtualScroller {
                 ? 'default'
                 : mode;
             this.currentMode = nextMode;
-            this.activeFilter = isReadingMemorizeBrowseMode() ? 'reading' : 'all';
+            this.activeFilter = isReadingMemorizeBrowseMode()
+                ? (['cet6-reading', 'kaoyan-reading'].includes(this.activeFilter) ? this.activeFilter : 'reading')
+                : 'all';
 
             // 保存到全局状态
             this.saveMode();
@@ -15887,17 +15960,19 @@ class VirtualScroller {
 
         getVisibleFilters(config, examIndex = []) {
             const normalized = config || this.getCurrentModeConfig();
-            const filters = Array.isArray(normalized.filters) ? normalized.filters : [];
-            if (isReadingMemorizeBrowseMode()) {
-                return BROWSE_MODES.default.filters.filter((filter) => filter.type === 'reading');
+            const memorize = isReadingMemorizeBrowseMode();
+            const listening = hasActiveListeningLibrary(examIndex);
+            if (!memorize && normalized.id !== 'default' && !(isListeningMode(normalized.id) && !listening)) {
+                return (normalized.filters || []).slice();
             }
-            if (normalized.id === 'default' && !hasActiveListeningLibrary(examIndex)) {
-                return filters.filter((filter) => filter.type !== 'listening');
+            const filters = memorize ? [
+                { id: 'reading', label: '雅思阅读', type: 'reading' },
+                { id: 'cet6-reading', label: '六级阅读', type: 'cet6-reading' }
+            ] : BROWSE_MODES.default.filters.filter(filter => listening || filter.type !== 'listening');
+            if (examIndex.some(exam => exam?.category === '考研英语一' && exam.type === 'reading')) {
+                filters.push({ id: 'kaoyan-reading', label: '考研英语一', type: 'reading' });
             }
-            if (isListeningMode(normalized.id) && !hasActiveListeningLibrary(examIndex)) {
-                return BROWSE_MODES.default.filters.filter((filter) => filter.type !== 'listening');
-            }
-            return filters.slice();
+            return filters;
         }
 
         /**
@@ -16160,7 +16235,8 @@ class VirtualScroller {
             }
 
             if (isReadingMemorizeBrowseMode()) {
-                titleElement.textContent = '阅读背题选题';
+                titleElement.textContent = this.activeFilter === 'kaoyan-reading' ? '考研英语一背题'
+                    : (this.activeFilter === 'cet6-reading' ? '六级阅读背题' : '阅读背题选题');
                 return;
             }
 
@@ -19671,7 +19747,7 @@ window.BrowseStateManager = BrowseStateManager;
     }
 
     function decorateCard(exam, title) {
-        if (!exam || exam.type !== 'reading') return;
+        if (!exam || exam.type !== 'reading' || exam.isCet6Reading) return;
         const key = global.BrowseLearningState.identity(exam, true);
         if (!key) return;
         const button = document.createElement('button');
@@ -19947,6 +20023,7 @@ window.BrowseStateManager = BrowseStateManager;
         'reading-highlights': '阅读高亮生词'
     };
     const QUALITY_NAMES = { easy: '熟悉', good: '认识', hard: '困难', wrong: '遗忘' };
+    const TYPEWORDS_MODES = { follow: '跟写', spell: '拼写', listen: '听写', identify: '自测', dictation: '默写' };
     let snapshot = null;
     let selectedList = null;
     let page = 0;
@@ -19970,7 +20047,8 @@ window.BrowseStateManager = BrowseStateManager;
         Object.entries(collections || {}).forEach(([id, collection]) => {
             if (id === 'default') return;
             lists.push({ id, name: collection?.name || LIST_NAMES[id] || id,
-                words: Array.isArray(collection) ? collection : collection?.words });
+                words: Array.isArray(collection) ? collection : collection?.words,
+                totalWords: collection?.totalWords });
         });
         const reviews = (Array.isArray(history) ? history : [])
             .filter(row => row && Number.isFinite(timestamp(row.reviewedAt)))
@@ -19983,13 +20061,13 @@ window.BrowseStateManager = BrowseStateManager;
         });
         const progress = lists.map(list => {
             const entries = (Array.isArray(list.words) ? list.words : []).filter(word => word && typeof word === 'object');
-            const learned = word => Number.isFinite(timestamp(word.lastReviewed))
+            const learned = word => word.typeWordsMastered === true || Number.isFinite(timestamp(word.lastReviewed))
                 || positive(word.correctCount) || positive(word.repetitions);
-            const total = entries.length;
+            const total = Number.isSafeInteger(list.totalWords) ? Math.max(entries.length, list.totalWords) : entries.length;
             const studied = entries.filter(learned).length;
             return { id: list.id, name: String(list.name), total, learned: studied,
-                mastered: entries.filter(word => positive(word.correctCount) && Number(word.correctCount) >= masteryCount).length,
-                due: entries.filter(word => learned(word) && Number.isFinite(timestamp(word.nextReview))
+                mastered: entries.filter(word => word.typeWordsMastered === true || (positive(word.correctCount) && Number(word.correctCount) >= masteryCount)).length,
+                due: entries.filter(word => word.typeWordsMastered !== true && learned(word) && Number.isFinite(timestamp(word.nextReview))
                     && timestamp(word.nextReview) <= nowTime).length,
                 today: reviews.filter(row => row.listId === list.id && new Date(row.reviewedAt).toDateString() === today).length,
                 percent: total ? Math.round(studied / total * 100) : 0 };
@@ -20119,9 +20197,11 @@ window.BrowseStateManager = BrowseStateManager;
             const word = create('td'); word.appendChild(create('strong', '', row.word || '未命名单词'));
             if (row.meaning) word.appendChild(create('small', '', row.meaning));
             tr.appendChild(word);
-            tr.appendChild(create('td', '', row.listName));
+            const list = create('td', '', row.listName);
+            if (TYPEWORDS_MODES[row.typeWordsMode]) list.appendChild(create('small', '', 'TypeWords · ' + TYPEWORDS_MODES[row.typeWordsMode]));
+            tr.appendChild(list);
             tr.appendChild(create('td', '', QUALITY_NAMES[row.quality] || '未记录'));
-            const spelling = row.skipped ? '已跳过' : row.spellingCorrect === true ? '拼写正确'
+            const spelling = row.skipped ? '已跳过' : row.spellingCorrect === null && row.typeWordsMode === 'identify' ? '自测认识' : row.spellingCorrect === true ? '拼写正确'
                 : row.spellingCorrect === false ? `拼写有误（${Number(row.spellingAttempts) || 0} 次）` : '未记录';
             tr.appendChild(create('td', '', spelling)); body.appendChild(tr);
         });
@@ -20157,7 +20237,7 @@ window.BrowseStateManager = BrowseStateManager;
             ]);
             if (request !== generation) return;
             snapshot = summarize({ words, collections, config, history });
-            if (selectedList === null) selectedList = config?.activeListId || 'default';
+            if (selectedList === null) selectedList = config?.typeWordsListId || config?.activeListId || 'default';
             if (selectedList !== 'all' && !snapshot.lists.some(list => list.id === selectedList)) selectedList = 'default';
             render(container);
         } catch (error) {
@@ -22951,6 +23031,15 @@ window.__captureBrowseForegroundRenderEpoch = captureBrowseForegroundRenderEpoch
 window.__markBrowseRenderCommitReceipt = markBrowseRenderCommitReceipt;
 window.__commitForegroundBrowseResults = commitForegroundBrowseResults;
 
+async function prepareCet6Reading() {
+    try {
+        await Promise.all([
+            window.CET6View.ensureBankLoaded?.(),
+            window.CET6View.refreshReadingRecords?.()
+        ]);
+    } catch (_) { /* The list renderer retries if the bank is still empty. */ }
+}
+
 async function filterByType(type, examIndexOverride = null, renderRequestId = null, options = {}) {
     const userRequestId = renderRequestId == null
         ? beginBrowseUserResultsRequest()
@@ -22977,6 +23066,10 @@ async function filterByType(type, examIndexOverride = null, renderRequestId = nu
             return false;
         }
 
+        if (type === 'cet6-reading' && isReadingMemorizeBrowseMode() && window.CET6View) {
+            await prepareCet6Reading();
+        }
+
         if (!isBrowseResultsRequestCurrent(activeRequestId)
             || !isBrowseForegroundRenderEpochCurrent(foregroundEpoch)) {
             return false;
@@ -22987,8 +23080,15 @@ async function filterByType(type, examIndexOverride = null, renderRequestId = nu
 
         // 重置筛选器状态
         browseInitialFilterHydrationConsumed = true;
-        setBrowseFilterState('all', type);
-        setBrowseTitle(formatBrowseTitle('all', type));
+        const category = type === 'kaoyan-reading' ? '考研英语一' : 'all';
+        setBrowseFilterState(category, category === 'all' ? type : 'reading');
+        if (category === '考研英语一') {
+            setBrowseTitle(isReadingMemorizeBrowseMode() ? '考研英语一背题' : '考研英语一阅读');
+        } else if (isReadingMemorizeBrowseMode()) {
+            setBrowseTitle(type === 'cet6-reading' ? '六级阅读背题' : '阅读背题选题');
+        } else {
+            setBrowseTitle(formatBrowseTitle('all', type));
+        }
 
         // 重置浏览模式和路径（清除频率模式残留）
         window.__browseFilterMode = 'default';
@@ -23002,6 +23102,9 @@ async function filterByType(type, examIndexOverride = null, renderRequestId = nu
             typeof window.browseController.resetToDefault === 'function') {
             window.browseController.resetToDefault(examIndex, activeRequestId, { skipApply: true });
         }
+        if (window.browseController && window.browseController.currentMode === 'default') {
+            window.browseController.activeFilter = type;
+        }
 
         // 更新题库浏览筛选按钮的 active 状态
         var container = document.getElementById('type-filter-buttons');
@@ -23009,7 +23112,7 @@ async function filterByType(type, examIndexOverride = null, renderRequestId = nu
             var buttons = container.querySelectorAll('.shui-segmented-btn');
             for (var i = 0; i < buttons.length; i++) {
                 var btn = buttons[i];
-                if (btn.dataset.filterType === type || btn.dataset.filterId === type) {
+                if ((btn.dataset.filterId || btn.dataset.filterType) === type) {
                     btn.classList.add('active');
                     btn.setAttribute('aria-pressed', 'true');
                 } else {
@@ -23075,10 +23178,20 @@ async function applyBrowseFilter(
         }
         const memorizeSelectionActive = isReadingMemorizeBrowseMode();
         if (memorizeSelectionActive) {
+            const requestedCet6Memorize = type === 'cet6-reading'
+                || (!type && window.browseController && window.browseController.activeFilter === 'cet6-reading');
             category = 'all';
-            type = 'reading';
+            type = requestedCet6Memorize ? 'cet6-reading' : 'reading';
             filterMode = null;
             path = null;
+            if (type === 'cet6-reading' && window.CET6View) {
+                await prepareCet6Reading();
+                if (!isBrowseResultsRequestCurrent(activeRequestId)
+                    || !isNavigationIntentCurrent()
+                    || !isBrowseForegroundRenderEpochCurrent(foregroundEpoch)) {
+                    return false;
+                }
+            }
         }
         // 归一化输入：兼容 "P1 阅读"/"P2 听力" 这类文案
         const raw = String(category || 'all');
@@ -23102,7 +23215,9 @@ async function applyBrowseFilter(
             } catch (_) { type = 'all'; }
         }
 
-        const normalizedType = normalizeExamType(type);
+        const normalizedType = (memorizeSelectionActive && type === 'cet6-reading')
+            ? 'cet6-reading'
+            : normalizeExamType(type);
         const normalizedPath = (typeof path === 'string' && path.trim()) ? path.trim() : null;
         const listeningAvailable = typeof window.hasActiveListeningLibrary === 'function'
             ? window.hasActiveListeningLibrary(indexSnapshot)
@@ -23155,9 +23270,18 @@ async function applyBrowseFilter(
         // 2. 再应用具体的分类和类型筛选（确保不被重置覆盖）
         browseInitialFilterHydrationConsumed = true;
         setBrowseFilterState(normalizedCategory, effectiveType);
+        if (memorizeSelectionActive && window.browseController) {
+            window.browseController.activeFilter = effectiveType;
+            if (typeof window.browseController.renderFilterButtons === 'function') {
+                window.browseController.renderFilterButtons(indexSnapshot);
+            } else if (typeof window.browseController.updateButtonStates === 'function') {
+                window.browseController.updateButtonStates();
+            }
+        }
 
-
-        setBrowseTitle(memorizeSelectionActive ? '阅读背题选题' : formatBrowseTitle(normalizedCategory, effectiveType));
+        setBrowseTitle(memorizeSelectionActive
+            ? (effectiveType === 'cet6-reading' ? '六级阅读背题' : '阅读背题选题')
+            : formatBrowseTitle(normalizedCategory, effectiveType));
 
         // 3. 统一刷新，确保活动搜索继续约束分类/路径结果。
         const renderResult = await renderBrowseResultsForState(indexSnapshot, activeRequestId, {
@@ -23334,6 +23458,10 @@ async function initializeBrowseView(options = {}) {
             }
         }
 
+        if (window.browseController?.currentMode === 'default' && getCurrentCategory() === '考研英语一') {
+            window.browseController.activeFilter = 'kaoyan-reading';
+            window.browseController.updateButtonStates();
+        }
         setupBrowseFrequencyFilterControl();
         if (!isBrowseResultsRequestCurrent(activeRequestId)
             || !isBrowseForegroundRenderEpochCurrent(foregroundEpoch)) {
@@ -23724,15 +23852,20 @@ function isReadingMemorizeBrowseMode() {
 }
 
 function isReadingMemorizeCandidateFallback(exam) {
+    if (!exam || !exam.id) {
+        return false;
+    }
+    if (exam.isCet6Reading === true
+        || exam.sourceKind === 'cet6-reading'
+        || (window.CET6View && typeof window.CET6View.isCet6ExamId === 'function' && window.CET6View.isCet6ExamId(exam.id))) {
+        return true;
+    }
     if (typeof window.isReadingMemorizeCandidate === 'function') {
         try {
             return window.isReadingMemorizeCandidate(exam) === true;
         } catch (_) {
             // Fall back to local checks below.
         }
-    }
-    if (!exam || !exam.id) {
-        return false;
     }
     if (exam.type && String(exam.type).toLowerCase() === 'listening') {
         return false;
@@ -23764,6 +23897,12 @@ function clearReadingMemorizeBrowseMode() {
 }
 
 async function selectReadingMemorizeExam(examId) {
+    if (window.CET6View
+        && typeof window.CET6View.isCet6ExamId === 'function'
+        && window.CET6View.isCet6ExamId(examId)
+        && typeof window.CET6View.openMemorize === 'function') {
+        return window.CET6View.openMemorize(examId, { returnTo: 'browse-memorize' });
+    }
     if (window.ExamActions && typeof window.ExamActions.launchReadingMemorizeExam === 'function') {
         return window.ExamActions.launchReadingMemorizeExam(examId);
     }
@@ -23852,9 +23991,11 @@ function createFallbackExamCard(exam, options = {}) {
         const pdfBtn = document.createElement('button');
         pdfBtn.className = 'btn btn-outline exam-item-action-btn';
         pdfBtn.type = 'button';
-        pdfBtn.textContent = 'PDF';
+        const isKaoyan = exam.category === '考研英语一';
+        pdfBtn.textContent = isKaoyan ? '背题' : 'PDF';
         pdfBtn.addEventListener('click', function () {
-            viewPDF(exam.id);
+            if (isKaoyan) selectReadingMemorizeExam(exam.id);
+            else viewPDF(exam.id);
         });
         actions.appendChild(pdfBtn);
 
@@ -23941,16 +24082,19 @@ function loadExamListFallback(examIndexSnapshot = [], options = {}) {
         if (typeof window.syncReadingMemorizeBrowseModeUI === 'function') {
             window.syncReadingMemorizeBrowseModeUI();
         }
+        const cet6MemorizeActive = memorizeSelectionActive
+            && (currentType === 'cet6-reading'
+                || (window.browseController && window.browseController.activeFilter === 'cet6-reading'));
         if (memorizeSelectionActive) {
-            currentCategory = 'all';
-            currentType = 'reading';
+            if (currentCategory !== '考研英语一' || cet6MemorizeActive) currentCategory = 'all';
+            currentType = cet6MemorizeActive ? 'cet6-reading' : 'reading';
             window.__browseFilterMode = 'default';
             window.__browsePath = null;
             if (typeof setBrowseFilterState === 'function') {
-                setBrowseFilterState('all', 'reading');
+                setBrowseFilterState(currentCategory, currentType);
             }
             if (typeof setBrowseTitle === 'function') {
-                setBrowseTitle('阅读背题选题');
+                setBrowseTitle(currentCategory === '考研英语一' ? '考研英语一背题' : (cet6MemorizeActive ? '六级阅读背题' : '阅读背题选题'));
             }
         }
         const hasListening = examIndex.some(function (exam) { return exam && exam.type === 'listening'; });
@@ -23970,24 +24114,29 @@ function loadExamListFallback(examIndexSnapshot = [], options = {}) {
             ? window.__browsePath.trim()
             : null;
 
-        let filtered = Array.from(examIndex);
-        if (currentType !== 'all') {
+        let filtered = cet6MemorizeActive
+            ? (window.CET6View && typeof window.CET6View.getReadingMemorizeCatalog === 'function'
+                ? window.CET6View.getReadingMemorizeCatalog()
+                : [])
+            : Array.from(examIndex);
+        if (!cet6MemorizeActive && currentType !== 'all') {
             filtered = filtered.filter(function (exam) { return exam.type === currentType; });
         }
-        if (currentCategory !== 'all') {
+        if (!cet6MemorizeActive && currentCategory !== 'all') {
             filtered = filtered.filter(function (exam) { return exam.category === currentCategory; });
         }
-        if (basePathFilter) {
+        if (!cet6MemorizeActive && basePathFilter) {
             filtered = filtered.filter(function (exam) {
                 return typeof exam?.path === 'string' && exam.path.includes(basePathFilter);
             });
         }
-        if (memorizeSelectionActive) {
+        if (memorizeSelectionActive && !cet6MemorizeActive) {
+            if (currentCategory === 'all') filtered = filtered.filter(exam => exam.category !== '考研英语一');
             filtered = filterReadingMemorizeExamsFallback(filtered);
         }
 
         if (window.ExamActions && typeof window.ExamActions.applyBrowsePostFilters === 'function') {
-            filtered = window.ExamActions.applyBrowsePostFilters(filtered);
+            filtered = window.ExamActions.applyBrowsePostFilters(filtered, undefined, currentCategory === '考研英语一' ? 'all' : undefined);
         } else {
             if (window.ExamActions && typeof window.ExamActions.deduplicateExams === 'function') {
                 filtered = window.ExamActions.deduplicateExams(filtered);
@@ -24427,10 +24576,17 @@ function clearSearch() {
 }
 
 function getBrowseFilteredExamBase(examIndexSnapshot = []) {
-    const examIndex = Array.isArray(examIndexSnapshot) ? examIndexSnapshot : [];
-    const folderScopedExamIndex = applyActiveBrowseFolderFilter(examIndex);
     const activeCategory = typeof getCurrentCategory === 'function' ? getCurrentCategory() : 'all';
     const activeExamType = typeof getCurrentExamType === 'function' ? getCurrentExamType() : 'all';
+    if (isReadingMemorizeBrowseMode()
+        && (activeExamType === 'cet6-reading'
+            || (window.browseController && window.browseController.activeFilter === 'cet6-reading'))) {
+        return window.CET6View && typeof window.CET6View.getReadingMemorizeCatalog === 'function'
+            ? window.CET6View.getReadingMemorizeCatalog()
+            : [];
+    }
+    const examIndex = Array.isArray(examIndexSnapshot) ? examIndexSnapshot : [];
+    const folderScopedExamIndex = applyActiveBrowseFolderFilter(examIndex);
     const isFrequencyMode = window.__browseFilterMode && window.__browseFilterMode !== 'default';
     const basePathFilter = isFrequencyMode && typeof window.__browsePath === 'string' && window.__browsePath.trim()
         ? window.__browsePath.trim()

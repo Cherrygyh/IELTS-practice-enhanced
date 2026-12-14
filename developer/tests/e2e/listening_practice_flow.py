@@ -442,6 +442,7 @@ async def test_vocab_practice_flow(browser: Browser, console_log: List[ConsoleEn
 
     vocab_view = page.locator("#vocab-view")
     await vocab_view.wait_for(state="visible", timeout=10000)
+    await page.frame_locator(".typewords-host iframe").get_by_role("button", name="词表管理", exact=True).click()
     await page.locator(".vocab-topbar").wait_for(state="visible", timeout=5000)
     recognition = page.locator(".vocab-card--recognition")
     await recognition.wait_for(state="visible", timeout=30000)

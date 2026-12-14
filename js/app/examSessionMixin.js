@@ -4992,6 +4992,10 @@
         },
 
         async openPracticeRecordReplay(record) {
+            if (window.CET6View?.isCet6Record?.(record)) {
+                await window.CET6View.ensureBankLoaded?.();
+            }
+            if (window.CET6View?.openReview?.(record)) return;
             const session = this._buildReviewSession(record);
             if (!session) {
                 throw new Error('该练习记录缺少可回放的题目映射');

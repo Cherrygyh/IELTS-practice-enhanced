@@ -504,6 +504,11 @@
         if (!exam || !exam.id) {
             return false;
         }
+        if (exam.isCet6Reading === true
+            || exam.sourceKind === 'cet6-reading'
+            || (global.CET6View && typeof global.CET6View.isCet6ExamId === 'function' && global.CET6View.isCet6ExamId(exam.id))) {
+            return true;
+        }
         if (exam.type && String(exam.type).toLowerCase() === 'listening') {
             return false;
         }

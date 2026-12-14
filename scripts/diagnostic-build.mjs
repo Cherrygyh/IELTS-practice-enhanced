@@ -11,13 +11,14 @@ const FOUNDATION = 'js/bundles/core-foundation.bundle.js';
 const READING = 'assets/generated/reading-exams/reading-practice-unified.html';
 const LISTENING = 'assets/generated/listening-exams/listening-practice-unified.html';
 const requiredResources = [
-    'css/main.css', 'js/bundles/runtime-entry.bundle.js', FOUNDATION,
+    'css/incident-center.css', 'css/main.css', 'js/bundles/runtime-entry.bundle.js', FOUNDATION,
     'js/bundles/ui-shell.bundle.js', 'js/bundles/legacy-app.bundle.js'
 ];
 const optionalResources = [
     'assets/vendor/three.min.js', 'assets/images/favicon.svg', 'assets/images/logo.svg',
     'css/heroui-bridge.css', 'css/theme-switcher-scroll.css', 'css/onboarding.css', 'css/vocab-reader.css',
-    'assets/generated/listening-exams/manifest.js', 'assets/generated/listening-exams/listening-index.compat.js'
+    'assets/generated/listening-exams/manifest.js', 'assets/generated/listening-exams/listening-index.compat.js',
+    'CET6Practice/bank.js'
 ];
 const digest = (text) => createHash('sha256').update(text).digest('hex');
 const entryOptions = {

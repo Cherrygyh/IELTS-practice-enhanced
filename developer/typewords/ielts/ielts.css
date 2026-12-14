@@ -1,0 +1,62 @@
+:root {
+  --aside-width: 0rem;
+  --ielts-bar-height: 60px;
+  --toolbar-width: min(50rem, calc(100vw - 2rem));
+}
+
+body { margin: 0; background: var(--color-primary); color: var(--color-main-text); }
+#typewords { min-height: 100vh; padding-top: var(--ielts-bar-height); }
+.ielts-bar {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 990;
+  inset: 0 0 auto;
+  min-height: var(--ielts-bar-height);
+  padding: 9px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-second);
+  border-bottom: 1px solid var(--color-line);
+}
+.ielts-bar__left, .ielts-bar__filters, .ielts-bar__right { display: flex; align-items: center; gap: 8px; }
+.ielts-bar strong { color: var(--color-translate-main); }
+.ielts-bar button, .ielts-bar select, .ielts-state button, .ielts-save-error button, .ielts-input-actions button, .ielts-collect-lookup {
+  color: var(--color-translate-main);
+  background: var(--color-primary2);
+  border: 1px solid var(--color-line);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.ielts-bar select { max-width: 100%; min-width: 0; }
+.ielts-book-switch { display: inline-flex; align-items: center; gap: .4em; min-width: 0; max-width: 18rem; }
+.ielts-book-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ielts-bar :disabled { opacity: .55; cursor: default; }
+.ielts-state { margin: 5rem auto; max-width: 42rem; padding: 1rem; text-align: center; }
+.ielts-state button { margin-top: 12px; }
+.ielts-save-error { margin: 8px auto; text-align: center; color: #b33c22; }
+.ielts-mastered { list-style: none; padding: 0; text-align: left; }
+.ielts-mastered li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--color-line); padding: 8px; }
+.ielts-mastered span { overflow-wrap: anywhere; min-width: 0; }
+.ielts-mastered button { white-space: nowrap; }
+#PracticeArea .practice-word > div > .fixed.top-4 { top: calc(var(--ielts-bar-height) + 1rem); }
+#PracticeArea .typing-word > div > .mt-10 { margin-top: 3.25rem; }
+#PracticeArea #word-wrap { text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+#PracticeArea #word-wrap:focus { outline: none; }
+.ielts-input-actions { display: none; }
+
+@media (max-width: 740px) {
+  :root { --ielts-bar-height: 103px; }
+  .ielts-bar { padding: 8px 10px; flex-wrap: wrap; gap: 6px; }
+  .ielts-bar__filters { flex: 1 1 100%; order: 2; }
+  .ielts-bar__filters select { flex: 1; }
+  .ielts-bar__filters .ielts-book-switch { flex: 1.4; }
+  .ielts-bar button, .ielts-bar select { padding: 6px; font-size: .85rem; }
+  #PracticeArea .typing-word > div > .mt-10 { margin-top: 1.4rem; }
+  #PracticeArea #word-wrap { font-size: min(2.6rem, 10vw) !important; }
+  .ielts-state { margin-top: 2rem; }
+  .ielts-input-actions { display: flex; gap: 8px; justify-content: center; }
+}

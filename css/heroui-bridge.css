@@ -1745,6 +1745,7 @@ body.hero-body {
     min-width: 280px;
 }
 
+#browse-view #kaoyan-part-filter,
 #browse-view .search-input,
 #browse-view .browse-frequency-filter {
     min-height: 52px;
@@ -1770,6 +1771,40 @@ body.hero-body {
     padding: 0 48px 0 26px;
     font-size: 0.96rem;
     font-weight: 650;
+}
+
+#kaoyan-part-filter {
+    display: none;
+    padding: 0 20px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#browse-view:has([data-filter-id="kaoyan-reading"].active) #kaoyan-part-filter {
+    display: block;
+}
+
+#browse-view:has([data-filter-id="kaoyan-reading"].active) .browse-frequency-filter {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #type-filter-buttons:has([data-filter-id="kaoyan-reading"]) {
+        flex-wrap: nowrap;
+        gap: 0;
+        max-width: 100%;
+    }
+
+    #type-filter-buttons:has([data-filter-id="kaoyan-reading"]) .shui-segmented-btn {
+        font-size: 13px;
+        padding-inline: 6px;
+        white-space: nowrap;
+    }
+
+    #browse-view #kaoyan-part-filter {
+        min-height: 38px;
+        width: 100%;
+    }
 }
 
 #browse-view .search-input:hover,

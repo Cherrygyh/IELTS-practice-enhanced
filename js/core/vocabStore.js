@@ -261,7 +261,10 @@
             'confidence',
             'tokenIndex',
             'metadata',
-            'spellingNote'
+            'spellingNote',
+            'typeWordsFavorite',
+            'typeWordsWrong',
+            'typeWordsMastered'
         ].forEach((key) => {
             if (entry[key] !== undefined) {
                 record[key] = entry[key];
@@ -870,7 +873,7 @@
             sourceParts.push(`题目 ${questionId}`);
         }
         const sourceNote = sourceParts.join(' - ');
-        const note = [spellingNote, sourceNote].filter(Boolean).join('；');
+        const note = typeof error.note === 'string' ? error.note : [spellingNote, sourceNote].filter(Boolean).join('；');
 
         const existingMeaning = typeof error.meaning === 'string' && error.meaning.trim() && !isSpellingFallbackMeaning(error.meaning)
             ? error.meaning.trim()

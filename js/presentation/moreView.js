@@ -217,6 +217,10 @@
         if (event && typeof event.preventDefault === 'function') {
             event.preventDefault();
         }
+        if (global.app && typeof global.app.navigateToView === 'function') {
+            global.app.navigateToView('vocab');
+            return;
+        }
         const navigation = global.__getAppNavigationIntentGeneration?.();
         try { await global.AppLazyLoader?.ensureGroup('vocabulary-tools'); }
         catch (error) { global.showMessage?.('词汇模块加载失败，请重试', 'warning'); return; }
@@ -230,16 +234,6 @@
         var vocabView = document.getElementById('vocab-view');
         if (vocabView) {
             vocabView.removeAttribute('hidden');
-        }
-
-        if (global.app && typeof global.app.navigateToView === 'function') {
-            global.app.navigateToView('vocab');
-            var moreNavBtn = document.querySelector('.nav-btn[data-view="more"]');
-            if (moreNavBtn) {
-                moreNavBtn.classList.add('active');
-            }
-            mountView();
-            return;
         }
 
         var moreView = document.getElementById('more-view');

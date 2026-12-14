@@ -242,6 +242,7 @@
                             </div>
                         </div>
                         <div class="reading-notebook-actions">
+                            <button type="button" class="shui-glass-btn" data-action="notebook-practice" ${disabled}>用 TypeWords 练习</button>
                             <button type="button" class="shui-glass-btn" data-action="notebook-export" ${disabled} title="导出全部精读生词 TXT">
                                 ↓ 导出全部精读生词 TXT
                             </button>
@@ -362,6 +363,10 @@
                 }
                 if (action === 'notebook-speak') {
                     speakWord(event.target.closest('[data-action="notebook-speak"]').dataset.word);
+                    return;
+                }
+                if (action === 'notebook-practice') {
+                    global.app?.navigateToView('vocab', { initialListId: 'reading-highlights', returnView: 'reading-notebook' });
                     return;
                 }
                 if (action === 'notebook-export') {

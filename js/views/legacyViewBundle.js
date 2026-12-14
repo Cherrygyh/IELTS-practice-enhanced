@@ -3044,7 +3044,13 @@
         }
         actions.appendChild(startBtn);
 
-        if (actionConfig.includePdfButton) {
+        if (actionConfig.includePdfButton && exam.category === '考研英语一') {
+            actions.appendChild(this._createElement('button', {
+                className: 'btn btn-secondary exam-item-action-btn',
+                dataset: { action: 'reading-memorize-select', examId: exam.id },
+                type: 'button'
+            }, '背题'));
+        } else if (actionConfig.includePdfButton) {
             var pdfBtn = this._createElement('button', {
                 className: 'btn btn-secondary exam-item-action-btn',
                 dataset: { action: 'pdf', examId: exam.id },

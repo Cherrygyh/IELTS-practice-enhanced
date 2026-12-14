@@ -67,6 +67,7 @@
         'js/diagnostics/practiceDiagnosticBootstrap.js', 'js/diagnostics/practiceDiagnostics.js',
         'assets/generated/reading-exams/reading-practice-unified.html',
         'assets/generated/listening-exams/listening-practice-unified.html',
+        'CET6Practice/bank.js',
         ...['runtime-entry', 'core-foundation', 'ui-shell', 'legacy-app', 'browse',
             'diagnostics', 'practice', 'session', 'reading-page', 'practice-page-enhancer',
             'listening-record-bridge', 'listening-wrapper', 'vocabulary', 'reading-tools',

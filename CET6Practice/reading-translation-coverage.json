@@ -1,0 +1,300 @@
+{
+  "source": "https://english-exam.lazynote.cn/cet6/sections/",
+  "dates": [
+    "2016-06-1",
+    "2016-06-2",
+    "2016-06-3",
+    "2016-12-1",
+    "2016-12-2",
+    "2016-12-3",
+    "2017-06-1",
+    "2017-06-2",
+    "2017-06-3",
+    "2017-12-1",
+    "2017-12-2",
+    "2017-12-3",
+    "2018-06-1",
+    "2018-06-2",
+    "2018-06-3",
+    "2018-12-1",
+    "2018-12-2",
+    "2018-12-3",
+    "2019-06-1",
+    "2019-06-2",
+    "2019-06-3",
+    "2019-12-1",
+    "2019-12-2",
+    "2019-12-3",
+    "2020-07-1",
+    "2020-07-2",
+    "2020-07-3",
+    "2020-09-1",
+    "2020-09-2",
+    "2020-09-3",
+    "2020-12-1",
+    "2020-12-2",
+    "2020-12-3",
+    "2021-06-1",
+    "2021-06-2",
+    "2021-06-3",
+    "2021-12-1",
+    "2021-12-2",
+    "2021-12-3",
+    "2022-06-1",
+    "2022-06-2",
+    "2022-06-3",
+    "2022-09-1",
+    "2022-09-2",
+    "2022-09-3",
+    "2022-12-1",
+    "2022-12-2",
+    "2022-12-3",
+    "2023-03-1",
+    "2023-03-2",
+    "2023-03-3",
+    "2023-06-1",
+    "2023-06-2",
+    "2023-06-3",
+    "2023-12-1",
+    "2023-12-2",
+    "2023-12-3",
+    "2024-06-1",
+    "2024-06-2",
+    "2024-06-3",
+    "2024-12-1",
+    "2024-12-2",
+    "2024-12-3",
+    "2025-06-1",
+    "2025-06-2",
+    "2025-06-3",
+    "2025-12-1",
+    "2025-12-2",
+    "2025-12-3",
+    "2026-06-1",
+    "2026-06-2",
+    "2026-06-3"
+  ],
+  "records": 316,
+  "missing": [
+    [
+      "2020-07-2",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2020-07-2",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2020-07-2",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2020-07-2",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2020-07-2",
+      "part-iv",
+      "source absent"
+    ],
+    [
+      "2020-07-3",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2020-07-3",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2020-07-3",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2020-07-3",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2020-07-3",
+      "part-iv",
+      "source absent"
+    ],
+    [
+      "2020-09-3",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2020-09-3",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2020-09-3",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2020-09-3",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2021-12-3",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2022-06-3",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2022-06-3",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2022-06-3",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2022-06-3",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2022-09-2",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2022-09-2",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2022-09-2",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2022-09-2",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2022-09-3",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2022-09-3",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2022-09-3",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2022-09-3",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2023-03-2",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2023-03-2",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2023-03-2",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2023-03-2",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2023-03-3",
+      "part3-section-a",
+      "source absent"
+    ],
+    [
+      "2023-03-3",
+      "part3-section-b",
+      "source absent"
+    ],
+    [
+      "2023-03-3",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2023-03-3",
+      "part3-section-c-2",
+      "source absent"
+    ],
+    [
+      "2024-12-1",
+      "part3-section-a",
+      "incomplete word bank"
+    ],
+    [
+      "2025-06-1",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2025-06-2",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2025-12-1",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2025-12-2",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2025-12-3",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2026-06-1",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2026-06-2",
+      "part3-section-c-1",
+      "source absent"
+    ],
+    [
+      "2026-06-3",
+      "part3-section-c-1",
+      "source absent"
+    ]
+  ]
+}

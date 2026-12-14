@@ -1352,24 +1352,9 @@
     }
 
     async function ensureDataset() {
-        const manifest = await ensureManifest();
-        const entry = manifest[state.dataKey] || manifest[state.examId];
-        const registry = global.__READING_EXAM_DATA__;
-        if (!entry) {
-            throw new Error(`reading_exam_manifest_entry_missing:${state.examId}`);
-        }
-        if (!registry || typeof registry.get !== 'function') {
-            throw new Error('reading_exam_registry_missing');
-        }
-        if (!registry.has(entry.dataKey)) {
-            await loadScript(entry.script);
-        }
-        const dataset = registry.get(entry.dataKey);
-        if (!dataset) {
-            throw new Error(`reading_exam_dataset_missing:${entry.dataKey}`);
-        }
+        const { dataset, dataKey } = await loadDatasetByEntry(state);
         state.dataset = dataset;
-        state.dataKey = entry.dataKey;
+        state.dataKey = dataKey;
         return dataset;
     }
 
@@ -3069,6 +3054,8 @@
             .reading-locator-highlight.is-review-jump-target,.reading-locator-overlap.is-review-jump-target { outline:2px solid rgba(37,99,235,.45); outline-offset:2px; }
             .reading-locator-block { display:inline-block;width:1px;height:1em;overflow:hidden;opacity:0;pointer-events:none;vertical-align:baseline; }
             .reading-passage-locator-target.is-review-jump-target { border-radius:4px;outline:2px solid rgba(37,99,235,.38);background:rgba(96,165,250,.12); }
+            .reading-explanation-card__label .question-jump-btn { float:right; }
+            .reading-explanation-card__label .question-jump-btn,
             .results-table .question-jump-btn { border:0;padding:0;background:transparent;color:#2563eb;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px; }
         `;
         document.head.appendChild(style);
@@ -3300,10 +3287,15 @@
             let partName = 'Part 1';
             if (category === 'P2') partName = 'Part 2';
             else if (category === 'P3') partName = 'Part 3';
-            partEl.textContent = partName;
+            partEl.textContent = state.dataset?.meta?.partLabel || partName;
+            if (category === '考研英语一') {
+                const brand = document.querySelector('.ielts-brand');
+                if (brand) brand.textContent = '英语一';
+            }
             
             const range = getQuestionRangeText();
-            instEl.textContent = range ? `Read the text and answer questions ${range}.` : '';
+            instEl.textContent = isTranslation() ? 'Translate the underlined segments into Chinese (46–50).'
+                : range ? `Read the text and answer questions ${range}.` : '';
         }
     }
 
@@ -3343,6 +3335,9 @@
     function resolveComparisonNavStatus(comparison, answered = false) {
         if (!comparison || typeof comparison !== 'object') {
             return answered ? 'answered' : '';
+        }
+        if (isTranslation() && comparison.partialCorrectCount === 1) {
+            return 'partial';
         }
         if (comparison.isCorrect === true) {
             return 'correct';
@@ -3552,74 +3547,38 @@
             }).join('');
         };
         
-        const p1Status = document.getElementById('part1-status-text');
-        const p1QuestionsContainer = document.getElementById('part1-questions');
-        if (p1Status) p1Status.textContent = `${info.p1.answeredCount} of ${info.p1.total}`;
-        if (p1QuestionsContainer) {
-            p1QuestionsContainer.innerHTML = renderQuestionsHtml('p1', info.p1.questions, currentPart === 'p1');
-        }
-        
-        const p2Status = document.getElementById('part2-status-text');
-        const p2QuestionsContainer = document.getElementById('part2-questions');
-        if (p2Status) p2Status.textContent = `${info.p2.answeredCount} of ${info.p2.total}`;
-        if (p2QuestionsContainer) {
-            p2QuestionsContainer.innerHTML = renderQuestionsHtml('p2', info.p2.questions, currentPart === 'p2');
-        }
-        
-        const p3Status = document.getElementById('part3-status-text');
-        const p3QuestionsContainer = document.getElementById('part3-questions');
-        if (p3Status) p3Status.textContent = `${info.p3.answeredCount} of ${info.p3.total}`;
-        if (p3QuestionsContainer) {
-            p3QuestionsContainer.innerHTML = renderQuestionsHtml('p3', info.p3.questions, currentPart === 'p3');
-        }
-
-        const isSingleMode = !state.suiteSessionId;
         const canSwitchParts = state.suite?.inline || state.simulationMode;
-        const p1Section = document.getElementById('part-section-1');
-        if (p1Section) {
-            const canSwitchToPart = canSwitchParts && currentPart !== 'p1';
-            p1Section.dataset.part = 'p1';
-            p1Section.classList.toggle('active', currentPart === 'p1');
-            p1Section.classList.toggle('is-switchable', canSwitchToPart);
-            p1Section.tabIndex = canSwitchToPart ? 0 : -1;
-            p1Section.setAttribute('role', canSwitchToPart ? 'button' : 'group');
-            p1Section.setAttribute('aria-label', canSwitchToPart ? 'Go to Part 1' : 'Part 1 questions');
-            p1Section.setAttribute('aria-expanded', currentPart === 'p1' ? 'true' : 'false');
-        }
-        const p1Name = document.querySelector('#part-section-1 .part-nav-name');
-        if (p1Name) {
-            p1Name.classList.toggle('inactive', isSingleMode && currentPart !== 'p1');
-        }
-        const p2Section = document.getElementById('part-section-2');
-        if (p2Section) {
-            const canSwitchToPart = canSwitchParts && currentPart !== 'p2';
-            p2Section.dataset.part = 'p2';
-            p2Section.classList.toggle('active', currentPart === 'p2');
-            p2Section.classList.toggle('is-switchable', canSwitchToPart);
-            p2Section.tabIndex = canSwitchToPart ? 0 : -1;
-            p2Section.setAttribute('role', canSwitchToPart ? 'button' : 'group');
-            p2Section.setAttribute('aria-label', canSwitchToPart ? 'Go to Part 2' : 'Part 2 questions');
-            p2Section.setAttribute('aria-expanded', currentPart === 'p2' ? 'true' : 'false');
-        }
-        const p2Name = document.querySelector('#part-section-2 .part-nav-name');
-        if (p2Name) {
-            p2Name.classList.toggle('inactive', isSingleMode && currentPart !== 'p2');
-        }
-        const p3Section = document.getElementById('part-section-3');
-        if (p3Section) {
-            const canSwitchToPart = canSwitchParts && currentPart !== 'p3';
-            p3Section.dataset.part = 'p3';
-            p3Section.classList.toggle('active', currentPart === 'p3');
-            p3Section.classList.toggle('is-switchable', canSwitchToPart);
-            p3Section.tabIndex = canSwitchToPart ? 0 : -1;
-            p3Section.setAttribute('role', canSwitchToPart ? 'button' : 'group');
-            p3Section.setAttribute('aria-label', canSwitchToPart ? 'Go to Part 3' : 'Part 3 questions');
-            p3Section.setAttribute('aria-expanded', currentPart === 'p3' ? 'true' : 'false');
-        }
-        const p3Name = document.querySelector('#part-section-3 .part-nav-name');
-        if (p3Name) {
-            p3Name.classList.toggle('inactive', isSingleMode && currentPart !== 'p3');
-        }
+        const partLabel = state.dataset?.meta?.partLabel;
+        PART_ORDER.forEach((key, index) => {
+            const n = index + 1;
+            const active = currentPart === key;
+            const section = document.getElementById(`part-section-${n}`);
+            if (section && partLabel && !active && !canSwitchParts) {
+                section.style.display = 'none';
+                return;
+            }
+            const status = document.getElementById(`part${n}-status-text`);
+            const questions = document.getElementById(`part${n}-questions`);
+            if (status) status.textContent = `${info[key].answeredCount} of ${info[key].total}`;
+            if (questions) questions.innerHTML = renderQuestionsHtml(key, info[key].questions, active);
+            if (!section) return;
+
+            const label = partLabel || `Part ${n}`;
+            const switchable = canSwitchParts && !active;
+            section.style.display = '';
+            section.dataset.part = key;
+            section.classList.toggle('active', active);
+            section.classList.toggle('is-switchable', switchable);
+            section.tabIndex = switchable ? 0 : -1;
+            section.setAttribute('role', switchable ? 'button' : 'group');
+            section.setAttribute('aria-label', switchable ? `Go to ${label}` : `${label} questions`);
+            section.setAttribute('aria-expanded', String(active));
+            const name = section.querySelector('.part-nav-name');
+            if (name) {
+                if (name.textContent !== label) name.textContent = label;
+                name.classList.toggle('inactive', !state.suiteSessionId && !active);
+            }
+        });
 
         const prevBtn = document.getElementById('float-prev-btn');
         const nextBtn = document.getElementById('float-next-btn');
@@ -4212,7 +4171,7 @@
         (section?.items || []).forEach((item) => {
             const number = Number(item?.questionNumber);
             if (!Number.isFinite(number)) return;
-            itemMap.set(number, item.text || '');
+            itemMap.set(number, item);
         });
         if (!itemMap.size) {
             renderGroupExplanation(groupEl, section, questionPairs.map((pair) => pair.number));
@@ -4221,11 +4180,23 @@
 
         const fallback = [];
         questionPairs.forEach(({ questionId, number }) => {
-            const text = itemMap.get(number);
+            const item = itemMap.get(number);
+            const text = item?.text;
             if (!text) return;
             const container = locateQuestionContainer(groupEl, questionId);
             if (container) {
-                const card = createExplanationCard(`Q${number} 讲解`, text, 'reading-question-explanation');
+                const detail = isTranslation() && !state.memorizeMode
+                    ? `参考译文　${state.dataset.answerKey[questionId]}\n${text}` : text;
+                const card = createExplanationCard(`Q${number} 讲解`, detail, 'reading-question-explanation');
+                if (item.evidence) {
+                    const jump = document.createElement('button');
+                    jump.type = 'button';
+                    jump.className = 'question-jump-btn';
+                    jump.textContent = '定位原文';
+                    jump.setAttribute('aria-label', `第 ${number} 题定位原文`);
+                    jump.addEventListener('click', () => jumpToQuestionEvidence(questionId));
+                    card.querySelector('.reading-explanation-card__label').appendChild(jump);
+                }
                 container.appendChild(card);
             } else {
                 fallback.push({ number, text });
@@ -4319,7 +4290,7 @@
 
         const label = document.createElement('div');
         label.className = 'reading-answer-key-card__label';
-        label.textContent = `Q${displayLabel(questionId)} 答案`;
+        label.textContent = `Q${displayLabel(questionId)} ${isTranslation() ? '参考译文' : '答案'}`;
 
         const value = document.createElement('div');
         value.className = 'reading-answer-key-card__value';
@@ -4488,7 +4459,8 @@
             const items = Array.isArray(section?.items) ? section.items : [];
             items.forEach((item) => {
                 const questionId = resolveExplanationItemQuestionId(item, numberMap);
-                extractQuotedLocatorSnippets(item?.text).forEach((snippet) => {
+                const snippets = item?.evidence ? [item.evidence] : extractQuotedLocatorSnippets(item?.text);
+                snippets.forEach((snippet) => {
                     addLocatorSnippet(snippetsByQuestionId, questionId, snippet);
                 });
             });
@@ -5669,7 +5641,51 @@
         return hasAnswerInDataset(questionId, collectAnswers(), state.dataset);
     }
 
-    function buildResultsFromAnswers(dataset, answers = {}) {
+    function isTranslation(dataset = state.dataset) {
+        return dataset?.meta?.selfAssessment === 'translation';
+    }
+
+    async function assessTranslations() {
+        const answers = collectAnswers();
+        const notes = await ensureExplanationDataset();
+        const items = notes?.questionExplanations?.[0]?.items || [];
+        const dialog = document.createElement('dialog');
+        dialog.className = 'translation-review';
+        dialog.setAttribute('aria-labelledby', 'translation-review-title');
+        const rows = state.dataset.questionOrder.map((id) => {
+            const item = items.find(entry => entry.questionId === id);
+            const number = escapeHtml(displayLabel(id));
+            return `<section>
+                <select aria-label="第 ${number} 题自评" name="${escapeHtml(id)}" required ${answers[id] ? '' : 'disabled'}>
+                    ${answers[id] ? '<option value="">待评分</option>' : ''}
+                    <option value="0">0 分</option><option value="1">1 分</option><option value="2">2 分</option>
+                </select>
+                <strong>${number}</strong> ${escapeHtml(item?.evidence)}
+                <p>你的译文　${escapeHtml(answers[id] || '未作答')}</p>
+                <p class="reference">参考译文　${escapeHtml(state.dataset.answerKey[id])}</p>
+                <p class="hint">${escapeHtml(item?.text)}</p>
+            </section>`;
+        }).join('');
+        dialog.innerHTML = `<form method="dialog">
+            <header>
+                <h2 id="translation-review-title">英译汉自评</h2>
+                <p>主干意思准确得 1 分，修饰和逻辑关系准确再得 1 分。意思相同的译法均可。未作答计 0 分。</p>
+            </header>
+            ${rows}
+            <footer><button type="button">返回修改</button>
+                <button type="submit" value="save">确认自评并交卷</button></footer>
+        </form>`;
+        document.body.appendChild(dialog);
+        dialog.querySelector('button[type="button"]').onclick = () => dialog.close();
+        const closed = new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }));
+        dialog.showModal();
+        await closed;
+        const scores = dialog.returnValue === 'save' ? Object.fromEntries(new FormData(dialog.querySelector('form'))) : null;
+        dialog.remove();
+        return scores;
+    }
+
+    function buildResultsFromAnswers(dataset, answers = {}, selfScores = {}) {
         const answerKey = dataset?.answerKey || {};
         const questionOrder = Array.isArray(dataset?.questionOrder) ? dataset.questionOrder : Object.keys(answerKey);
         const questionTypeMap = buildQuestionTypeMap(dataset);
@@ -5705,7 +5721,12 @@
             let weight = questionWeight(correctAnswer, questionGroup);
             let partialCorrectCount = isCorrect ? weight : 0;
 
-            if (isSplitMultiChoiceGroup) {
+            if (isTranslation(dataset)) {
+                weight = 2;
+                const score = Number(selfScores[questionId]);
+                partialCorrectCount = userAnswer && (score === 1 || score === 2) ? score : 0;
+                isCorrect = partialCorrectCount === weight;
+            } else if (isSplitMultiChoiceGroup) {
                 const splitSelection = resolveSplitMultiChoiceSelection(answers, answerKey, questionGroup, normalizedQuestionId);
                 displayUserAnswer = splitSelection.displayUserAnswer || userAnswer;
                 if (!splitSelection.expectedToken) {
@@ -5787,10 +5808,6 @@
         };
     }
 
-    function buildResults() {
-        return buildResultsFromAnswers(state.dataset, collectAnswers());
-    }
-
     function resultEntryOrderNumber(entry) {
         const number = questionNumberFromId(entry && entry.questionId);
         return Number.isFinite(number) ? number : null;
@@ -5819,6 +5836,7 @@
 
     function renderResults(results) {
         if (!dom.results) return;
+        const translation = isTranslation();
         const rows = orderResultEntries(Object.values(results.answerComparison || {})).map((entry) => {
             const label = escapeHtml(displayLabel(entry.questionId));
             const userAnswer = escapeHtml(displayAnswerValue(entry.userAnswer));
@@ -5827,7 +5845,7 @@
             const weight = Number(entry.weight) || 1;
             const correctnessKnown = entry.isCorrect === true || entry.isCorrect === false;
             const isPartial = entry.isCorrect === false && partial > 0 && weight > 1;
-            const status = entry.isCorrect === true
+            const status = translation ? `${partial}/${weight}` : entry.isCorrect === true
                 ? '✓'
                 : (isPartial ? `${partial}/${weight}` : (correctnessKnown ? '✗' : '—'));
             const statusClass = entry.isCorrect === true
@@ -5846,16 +5864,16 @@
             <div class="results-header-bar">
                 <div class="results-header-summary">
                     <h4>答题结果</h4>
-                    <p class="results-score-text">得分 ${results.scoreInfo.correct} / ${results.scoreInfo.totalQuestions} · ${results.scoreInfo.percentage}%</p>
+                    <p class="results-score-text">${translation ? '自评得分' : '得分'} ${results.scoreInfo.correct} / ${results.scoreInfo.totalQuestions} · ${results.scoreInfo.percentage}%</p>
                 </div>
             </div>
             <table class="results-table">
                 <thead>
                     <tr>
                         <th>题号</th>
-                        <th>你的答案</th>
-                        <th>正确答案</th>
-                        <th>结果</th>
+                        <th>${translation ? '你的译文' : '你的答案'}</th>
+                        <th>${translation ? '参考译文' : '正确答案'}</th>
+                        <th>${translation ? '自评' : '结果'}</th>
                     </tr>
                 </thead>
                 <tbody>${rows}</tbody>
@@ -6074,6 +6092,14 @@
                 ? comparisonEntry.userAnswer
                 : (Object.prototype.hasOwnProperty.call(normalizedAnswers, questionId) ? normalizedAnswers[questionId] : '');
         });
+
+        if (isTranslation()) {
+            const scores = {};
+            state.dataset.questionOrder.forEach(id => {
+                scores[id] = rawComparison[id]?.partialCorrectCount ?? entry.scoreInfo?.details?.[id]?.partialCorrectCount;
+            });
+            return buildResultsFromAnswers(state.dataset, replayAnswers, scores);
+        }
 
         const hasUsableCorrectAnswer = (questionId) => (
             Object.prototype.hasOwnProperty.call(normalizedCorrectAnswers, questionId)
@@ -6891,7 +6917,7 @@
                     dom.submitBtn.setAttribute('type', dom.submitBtn.dataset.defaultType);
                 }
                 if (!state.readOnly || canResetSubmittedSingle) {
-                    setSubmitLabel(dom.submitBtn.dataset.defaultLabel || 'Submit');
+                    setSubmitLabel(isTranslation() ? '核对译文并自评' : dom.submitBtn.dataset.defaultLabel || 'Submit');
                 }
                 dom.submitBtn.disabled = state.readOnly || state.submissionStatus === 'submitting';
             }
@@ -7771,8 +7797,8 @@
         }, callback);
     }
 
-    function buildSubmissionSnapshot() {
-        const results = buildResults();
+    function buildSubmissionSnapshot(selfScores) {
+        const results = buildResultsFromAnswers(state.dataset, collectAnswers(), selfScores);
         const timerSnapshot = getPracticeTimerSnapshot();
         return {
             readingTiming: readingTimingController?.snapshot() || null,
@@ -8021,7 +8047,17 @@
             return;
         }
         state.timingSubmitPending = true;
+        let selfScores;
+        const wasRunning = interaction.timerRunning;
         try {
+            if (isTranslation()) {
+                setTimerRunning(false);
+                selfScores = await assessTranslations();
+                if (!selfScores) {
+                    if (wasRunning) setTimerRunning(true);
+                    return;
+                }
+            }
             const passages = state.suite?.inline ? state.suite.sequence.map((entry, sequenceIndex) => {
                 const slot = getSuiteSlot(entry.examId);
                 return { context: { ...readingTimingContext(), examId: entry.examId, sequenceIndex,
@@ -8029,13 +8065,14 @@
             }) : [];
             await readingTimingController?.freezeAll(passages);
         } catch (error) {
+            if (isTranslation() && wasRunning) setTimerRunning(true);
             readingFailure('RECOVERY_SAVE_FAILED', 'save-draft', error);
             global.alert?.('计时保存失败，请稍后重试提交。作答仍然保留。');
             return;
         } finally { state.timingSubmitPending = false; }
         const submissionSnapshot = state.suite?.inline
             ? buildInlineSuiteSubmissionSnapshot()
-            : buildSubmissionSnapshot();
+            : buildSubmissionSnapshot(selfScores);
         if (state.simulationMode) {
             syncSimulationDraftSnapshot('submit');
         }
